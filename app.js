@@ -15,26 +15,13 @@ const firebaseConfig = {
     measurementId: "G-75J8W4QMZH"
   };
   
-  // Prevent "Firebase App already exists" if the script is accidentally loaded twice.
-  if (!firebase.apps || firebase.apps.length === 0) {
-    firebase.initializeApp(firebaseConfig);
-  }
+  firebase.initializeApp(firebaseConfig);
   
   const auth = firebase.auth();
   const db = firebase.firestore();
   const $ = id => document.getElementById(id);
   
   const STORAGE = { settings: "messa_settings" };
-
-  function readSavedSettings() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
-      return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
-    } catch (error) {
-      console.warn("Saved settings could not be read; defaults will be used.", error);
-      return {};
-    }
-  }
 
   const MEDIA_WORKER_URL = "https://messa-b2-upload.godotdev625.workers.dev";
   const MAX_VIDEO_SIZE = 400 * 1024 * 1024;
@@ -43,7 +30,7 @@ const firebaseConfig = {
   let currentUser = null;
   let userData = null;
   let contacts = [];
-  let settings = readSavedSettings();
+  let settings = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
   
   let authMode = "login";
   let zIndex = 10;
@@ -77,21 +64,15 @@ const firebaseConfig = {
   ========================================= */
   
   function showError(message) {
-    const target = $("authError");
-    if (target) target.textContent = message || "";
+    $("authError").textContent = message;
   }
   
   function setConnection(message) {
-    const target = $("connectionStatus");
-    if (target) target.textContent = message || "";
+    $("connectionStatus").textContent = message;
   }
   
   function saveSettings() {
-    try {
-      localStorage.setItem(STORAGE.settings, JSON.stringify(settings));
-    } catch (error) {
-      console.warn("Could not save settings:", error);
-    }
+    localStorage.setItem(STORAGE.settings, JSON.stringify(settings));
   }
   
   function makeAvatar(element, photo, emoji) {
@@ -437,10 +418,6 @@ const firebaseConfig = {
     selectedContact = null;
   
     minimizedWindows.clear();
-    activeWindow = null;
-    if ($("contactList")) $("contactList").innerHTML = "";
-    if ($("friendCount")) $("friendCount").textContent = "0 Contacts";
-    if ($("connectionStatus")) setConnection("Disconnected");
   
     $("chatWindows").innerHTML = "";
     $("taskbarApps").innerHTML = "";
@@ -556,11 +533,9 @@ const firebaseConfig = {
   }
   
   async function changeStatus(status) {
-    if (!currentUser || !statusLabels[status]) return;
+    if (!currentUser) return;
   
     await updatePresence(status);
-    if (userData) userData.status = status;
-    refreshDesktop();
     playSound("status");
   }
   
@@ -570,10 +545,6 @@ const firebaseConfig = {
   
   function startContactsListener() {
     if (!currentUser) return;
-    if (contactsUnsubscribe) {
-      contactsUnsubscribe();
-      contactsUnsubscribe = null;
-    }
   
     contactsUnsubscribe = db.collection("users")
       .doc(currentUser.uid)
@@ -586,9 +557,7 @@ const firebaseConfig = {
           try {
             const userDoc = await db.collection("users").doc(uid).get();
   
-            if (userDoc.exists) {
-              updated.push({ uid: userDoc.id, ...userDoc.data() });
-            }
+            if (userDoc.exists) updated.push(userDoc.data());
           } catch (error) {
             console.warn(error);
           }
@@ -607,7 +576,7 @@ const firebaseConfig = {
     if (!currentUser || !$("contactList")) return;
   
     const list = $("contactList");
-    const query = ($("contactSearch")?.value || "").trim().toLowerCase();
+    const query = $("contactSearch").value.toLowerCase();
   
     list.innerHTML = "";
   
@@ -650,8 +619,7 @@ const firebaseConfig = {
       list.appendChild(item);
     });
   
-    const count = $("friendCount");
-    if (count) count.textContent = `${contacts.length} Contacts`;
+    $("friendCount").textContent = `${contacts.length} Contacts`;
   }
   
   async function addContact() {
@@ -667,7 +635,7 @@ const firebaseConfig = {
       return;
     }
   
-    if (clean === (userData?.usernameLower || "").toLowerCase()) {
+    if (clean === userData.usernameLower) {
       alert("You cannot add yourself.");
       return;
     }
@@ -683,15 +651,7 @@ const firebaseConfig = {
         return;
       }
   
-      const friend = { uid: result.docs[0].id, ...result.docs[0].data() };
-      if (!friend.uid) throw new Error("Data akun teman tidak valid.");
-
-      const alreadyAdded = await db.collection("users")
-        .doc(currentUser.uid).collection("contacts").doc(friend.uid).get();
-      if (alreadyAdded.exists) {
-        alert("Teman ini sudah ada di daftar kontak.");
-        return;
-      }
+      const friend = result.docs[0].data();
   
       const ownContact = db.collection("users")
         .doc(currentUser.uid)
@@ -1133,48 +1093,11 @@ const firebaseConfig = {
     messageListeners.set(uid, unsubscribe);
   }
   
-  function appendTextWithLinks(container, value) {
-    const text = String(value || "");
-    const urlPattern = /(https?:\/\/[^\s<]+)/gi;
-    let lastIndex = 0;
-    let match;
-
-    while ((match = urlPattern.exec(text)) !== null) {
-      if (match.index > lastIndex) {
-        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-      }
-
-      const rawUrl = match[0].replace(/[),.!?;:]+$/, "");
-      const trailing = match[0].slice(rawUrl.length);
-      try {
-        const parsed = new URL(rawUrl);
-        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-          const link = document.createElement("a");
-          link.href = parsed.href;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = rawUrl;
-          container.appendChild(link);
-        } else {
-          container.appendChild(document.createTextNode(rawUrl));
-        }
-      } catch (_) {
-        container.appendChild(document.createTextNode(rawUrl));
-      }
-      if (trailing) container.appendChild(document.createTextNode(trailing));
-      lastIndex = match.index + match[0].length;
-    }
-
-    if (lastIndex < text.length) {
-      container.appendChild(document.createTextNode(text.slice(lastIndex)));
-    }
-  }
-
   function addMessageContent(container, msg) {
     if (msg.text) {
       const content = document.createElement("div");
       content.className = "message-text";
-      appendTextWithLinks(content, msg.text);
+      content.textContent = msg.text;
       container.appendChild(content);
     }
 
@@ -1729,9 +1652,14 @@ const firebaseConfig = {
   }
   
   function applySettings() {
-    setTheme(settings.theme || "win8");
-    const soundToggle = $("soundToggle");
-    if (soundToggle) soundToggle.checked = settings.sound !== false;
+    // One-time migration: older Messa builds could leave Windows XP saved.
+    // The requested default is Windows 8.1, so migrate the old XP setting.
+    if (!settings.theme || settings.theme === "xp") {
+      settings.theme = "win8";
+      saveSettings();
+    }
+    setTheme(settings.theme);
+    $("soundToggle").checked = settings.sound !== false;
   }
   
   /* =========================================
@@ -1790,9 +1718,7 @@ const firebaseConfig = {
   ========================================= */
   
   function updateClock() {
-    const clock = $("clock");
-    if (!clock) return;
-    clock.textContent = new Date().toLocaleTimeString([], {
+    $("clock").textContent = new Date().toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit"
     });
@@ -1806,11 +1732,4 @@ const firebaseConfig = {
   
   updateClock();
   showAuth("login");
-
-  window.addEventListener("online", () => {
-    if (currentUser) setConnection("● Reconnected");
-  });
-  window.addEventListener("offline", () => {
-    setConnection("● No internet connection");
-  });
   
