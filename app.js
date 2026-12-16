@@ -1,0 +1,1543 @@
+
+/* =========================================
+   MESSA - FIREBASE MESSENGER
+   FREE PHOTO + VOICE NOTE
+   NO FIREBASE STORAGE REQUIRED
+========================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAH3xiAjtJ6XkuzEsrzqUxFO_h3Yiuv0RQ",
+    authDomain: "messa-instant-messaging-c1cc3.firebaseapp.com",
+    projectId: "messa-instant-messaging-c1cc3",
+    storageBucket: "messa-instant-messaging-c1cc3.firebasestorage.app",
+    messagingSenderId: "222618502491",
+    appId: "1:222618502491:web:5b8097d9943ad5abb2867e",
+    measurementId: "G-75J8W4QMZH"
+  };
+  
+  firebase.initializeApp(firebaseConfig);
+  
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const $ = id => document.getElementById(id);
+  
+  const STORAGE = { settings: "messa_settings" };
+  
+  let currentUser = null;
+  let userData = null;
+  let contacts = [];
+  let settings = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
+  
+  let authMode = "login";
+  let zIndex = 10;
+  let activeWindow = null;
+  let selectedContact = null;
+  let minimizedWindows = new Set();
+  let audioContext = null;
+  
+  let contactsUnsubscribe = null;
+  let profileUnsubscribe = null;
+  let publicRoomUnsubscribe = null;
+  
+  const messageListeners = new Map();
+  
+  const statusIcons = {
+    online: "🟢",
+    busy: "🔴",
+    away: "🟡",
+    offline: "⚫"
+  };
+  
+  const statusLabels = {
+    online: "Online",
+    busy: "Busy",
+    away: "Away",
+    offline: "Offline"
+  };
+  
+  /* =========================================
+     GENERAL
+  ========================================= */
+  
+  function showError(message) {
+    $("authError").textContent = message;
+  }
+  
+  function setConnection(message) {
+    $("connectionStatus").textContent = message;
+  }
+  
+  function saveSettings() {
+    localStorage.setItem(STORAGE.settings, JSON.stringify(settings));
+  }
+  
+  function makeAvatar(element, photo, emoji) {
+    if (!element) return;
+  
+    element.innerHTML = "";
+  
+    if (photo) {
+      const img = document.createElement("img");
+      img.src = photo;
+      img.alt = "Profile photo";
+      element.appendChild(img);
+    } else {
+      element.textContent = emoji || "😎";
+    }
+  }
+  
+  function makePhotoData(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith("image/")) {
+        reject(new Error("Pilih file gambar."));
+        return;
+      }
+  
+      if (file.size > 8 * 1024 * 1024) {
+        reject(new Error("Ukuran foto maksimal 8 MB."));
+        return;
+      }
+  
+      const reader = new FileReader();
+  
+      reader.onerror = () => reject(new Error("Gagal membaca foto."));
+  
+      reader.onload = () => {
+        const image = new Image();
+  
+        image.onerror = () => reject(new Error("File gambar tidak valid."));
+  
+        image.onload = () => {
+          const canvas = document.createElement("canvas");
+          const max = 256;
+  
+          let width = image.width;
+          let height = image.height;
+  
+          if (width > height && width > max) {
+            height = Math.round(height * max / width);
+            width = max;
+          } else if (height > max) {
+            width = Math.round(width * max / height);
+            height = max;
+          }
+  
+          canvas.width = width;
+          canvas.height = height;
+  
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0, width, height);
+  
+          const result = canvas.toDataURL("image/jpeg", 0.72);
+  
+          if (result.length > 250000) {
+            reject(new Error("Foto terlalu besar setelah dikompres. Coba gambar lain."));
+            return;
+          }
+  
+          resolve(result);
+        };
+  
+        image.src = reader.result;
+      };
+  
+      reader.readAsDataURL(file);
+    });
+  }
+  
+  function blobToDataURL(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Gagal memproses rekaman."));
+      reader.readAsDataURL(blob);
+    });
+  }
+  
+  /* =========================================
+     AUTHENTICATION
+  ========================================= */
+  
+  function showAuth(mode) {
+    authMode = mode;
+  
+    $("loginTab").classList.toggle("active", mode === "login");
+    $("registerTab").classList.toggle("active", mode === "register");
+  
+    $("authSubmit").textContent =
+      mode === "login" ? "Sign In" : "Create Account";
+  
+    $("usernameField").classList.toggle("hidden", mode !== "register");
+    $("authUsername").required = mode === "register";
+    $("authPassword").value = "";
+  
+    showError("");
+  }
+  
+  $("authForm").addEventListener("submit", async event => {
+    event.preventDefault();
+  
+    const email = $("authEmail").value.trim().toLowerCase();
+    const password = $("authPassword").value;
+    const username = $("authUsername").value.trim().toLowerCase();
+  
+    if (password.length < 6) {
+      showError("Password minimal 6 karakter.");
+      return;
+    }
+  
+    try {
+      $("authSubmit").disabled = true;
+      showError("Please wait...");
+  
+      if (authMode === "register") {
+        if (!/^[a-z0-9_]{3,18}$/.test(username)) {
+          throw new Error("Username harus 3-18 karakter: huruf, angka, underscore.");
+        }
+  
+        const existing = await db.collection("users")
+          .where("usernameLower", "==", username)
+          .limit(1)
+          .get();
+  
+        if (!existing.empty) {
+          throw new Error("Username sudah digunakan.");
+        }
+  
+        const result = await auth.createUserWithEmailAndPassword(email, password);
+  
+        await db.collection("users").doc(result.user.uid).set({
+          uid: result.user.uid,
+          username,
+          usernameLower: username,
+          displayName: username,
+          avatar: "😎",
+          photoData: "",
+          message: "Hey there! I'm using Messa.",
+          status: "online",
+          guest: false,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        });
+  
+      } else {
+        await auth.signInWithEmailAndPassword(email, password);
+      }
+  
+    } catch (error) {
+      showError(authErrorMessage(error));
+    } finally {
+      $("authSubmit").disabled = false;
+    }
+  });
+  
+  async function guestLogin() {
+    try {
+      $("guestButton").disabled = true;
+      showError("Creating guest session...");
+  
+      const result = await auth.signInAnonymously();
+      const uid = result.user.uid;
+      const guestName = "Guest_" + uid.substring(0, 6);
+  
+      const userRef = db.collection("users").doc(uid);
+      const existing = await userRef.get();
+  
+      if (!existing.exists) {
+        await userRef.set({
+          uid,
+          username: guestName.toLowerCase(),
+          usernameLower: guestName.toLowerCase(),
+          displayName: guestName,
+          avatar: "👤",
+          photoData: "",
+          message: "I'm visiting Messa as a guest!",
+          status: "online",
+          guest: true,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+  
+    } catch (error) {
+      showError(authErrorMessage(error));
+    } finally {
+      $("guestButton").disabled = false;
+    }
+  }
+  
+  function authErrorMessage(error) {
+    const messages = {
+      "auth/email-already-in-use": "Email sudah terdaftar.",
+      "auth/invalid-email": "Email tidak valid.",
+      "auth/weak-password": "Password terlalu lemah.",
+      "auth/user-not-found": "Akun tidak ditemukan.",
+      "auth/wrong-password": "Password salah.",
+      "auth/invalid-credential": "Email atau password salah.",
+      "auth/network-request-failed": "Periksa koneksi internet.",
+      "auth/operation-not-allowed": "Metode login belum diaktifkan di Firebase.",
+      "auth/too-many-requests": "Terlalu banyak percobaan."
+    };
+  
+    return messages[error.code] || error.message || "Terjadi kesalahan.";
+  }
+  
+  /* =========================================
+     AUTH STATE
+  ========================================= */
+  
+  auth.onAuthStateChanged(async user => {
+    cleanupListeners();
+  
+    if (!user) {
+      currentUser = null;
+      userData = null;
+  
+      $("desktop").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      return;
+    }
+  
+    try {
+      currentUser = user;
+  
+      const userRef = db.collection("users").doc(user.uid);
+      let snapshot = await userRef.get();
+  
+      if (!snapshot.exists) {
+        const guestName = "Guest_" + user.uid.substring(0, 6);
+  
+        await userRef.set({
+          uid: user.uid,
+          username: guestName.toLowerCase(),
+          usernameLower: guestName.toLowerCase(),
+          displayName: guestName,
+          avatar: "👤",
+          photoData: "",
+          message: "Hello from Messa!",
+          status: "online",
+          guest: user.isAnonymous,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        });
+  
+        snapshot = await userRef.get();
+      }
+  
+      userData = snapshot.data();
+  
+      await updatePresence("online");
+  
+      $("loginScreen").classList.add("hidden");
+      $("desktop").classList.remove("hidden");
+  
+      applySettings();
+      installProfilePhotoControls();
+      refreshDesktop();
+      startContactsListener();
+      installPublicRoomButton();
+  
+      openWindow("messengerWindow");
+      setConnection("● Connected to Messa");
+  
+      profileUnsubscribe = userRef.onSnapshot(doc => {
+        if (!doc.exists) return;
+        userData = doc.data();
+        refreshDesktop();
+      });
+  
+    } catch (error) {
+      console.error(error);
+      setConnection("● Connection error");
+      alert("Could not load your Messa profile: " + error.message);
+    }
+  });
+  
+  async function updatePresence(status) {
+    if (!currentUser) return;
+  
+    try {
+      await db.collection("users").doc(currentUser.uid).update({
+        status,
+        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } catch (error) {
+      console.warn("Presence update failed:", error);
+    }
+  }
+  
+  /* =========================================
+     CLEANUP
+  ========================================= */
+  
+  function stopMessageListener(uid) {
+    const unsubscribe = messageListeners.get(uid);
+  
+    if (unsubscribe) {
+      unsubscribe();
+      messageListeners.delete(uid);
+    }
+  }
+  
+  function cleanupListeners() {
+    if (contactsUnsubscribe) {
+      contactsUnsubscribe();
+      contactsUnsubscribe = null;
+    }
+  
+    if (profileUnsubscribe) {
+      profileUnsubscribe();
+      profileUnsubscribe = null;
+    }
+  
+    if (publicRoomUnsubscribe) {
+      publicRoomUnsubscribe();
+      publicRoomUnsubscribe = null;
+    }
+  
+    messageListeners.forEach(unsubscribe => unsubscribe());
+    messageListeners.clear();
+  }
+  
+  async function logout() {
+    try {
+      await updatePresence("offline");
+      cleanupListeners();
+      await auth.signOut();
+    } catch (error) {
+      alert(error.message);
+    }
+  
+    currentUser = null;
+    userData = null;
+    contacts = [];
+    selectedContact = null;
+  
+    minimizedWindows.clear();
+  
+    $("chatWindows").innerHTML = "";
+    $("taskbarApps").innerHTML = "";
+    $("startMenu").classList.add("hidden");
+  }
+  
+  /* =========================================
+     PROFILE PHOTO
+  ========================================= */
+  
+  function installProfilePhotoControls() {
+    if ($("profilePhotoInput")) return;
+  
+    const emojiInput = $("profileEmoji");
+  
+    const wrapper = document.createElement("div");
+    wrapper.className = "photo-upload";
+  
+    const label = document.createElement("label");
+    label.textContent = "Profile Photo";
+  
+    const input = document.createElement("input");
+    input.id = "profilePhotoInput";
+    input.type = "file";
+    input.accept = "image/*";
+  
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "📷 Upload Profile Photo";
+  
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove Photo";
+    remove.style.color = "#333";
+    remove.style.background = "linear-gradient(white,#ddd)";
+    remove.style.borderColor = "#999";
+  
+    button.addEventListener("click", () => input.click());
+  
+    input.addEventListener("change", async () => {
+      const file = input.files[0];
+      if (!file) return;
+  
+      try {
+        const data = await makePhotoData(file);
+  
+        makeAvatar($("profileAvatar"), data, userData?.avatar);
+        input.dataset.photo = data;
+  
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+  
+    remove.addEventListener("click", () => {
+      input.dataset.photo = "";
+      input.value = "";
+      makeAvatar($("profileAvatar"), "", $("profileEmoji").value || "😎");
+    });
+  
+    wrapper.append(label, input, button, remove);
+    emojiInput.parentNode.insertBefore(wrapper, emojiInput.nextSibling);
+  }
+  
+  function refreshDesktop() {
+    if (!userData) return;
+  
+    $("sidebarUsername").textContent =
+      userData.displayName || userData.username;
+  
+    makeAvatar($("sidebarAvatar"), userData.photoData, userData.avatar);
+    $("statusSelect").value = userData.status || "online";
+  
+    $("profileUsername").value = userData.username || "";
+    $("profileName").value = userData.displayName || "";
+    $("profileEmoji").value = userData.avatar || "😎";
+    $("profileMessage").value = userData.message || "";
+  
+    makeAvatar($("profileAvatar"), userData.photoData, userData.avatar);
+  
+    const photoInput = $("profilePhotoInput");
+    if (photoInput) photoInput.dataset.photo = userData.photoData || "";
+  
+    renderContacts();
+  }
+  
+  async function saveProfile() {
+    if (!currentUser || !userData) return;
+  
+    const name = $("profileName").value.trim();
+    const avatar = $("profileEmoji").value.trim();
+    const message = $("profileMessage").value.trim();
+    const photoInput = $("profilePhotoInput");
+  
+    if (!name || !avatar) {
+      alert("Isi display name dan avatar.");
+      return;
+    }
+  
+    try {
+      await db.collection("users").doc(currentUser.uid).update({
+        displayName: name,
+        avatar,
+        message,
+        photoData: photoInput?.dataset.photo || ""
+      });
+  
+      alert("Profile updated!");
+  
+    } catch (error) {
+      alert("Could not update profile: " + error.message);
+    }
+  }
+  
+  async function changeStatus(status) {
+    if (!currentUser) return;
+  
+    await updatePresence(status);
+    playSound("status");
+  }
+  
+  /* =========================================
+     CONTACTS
+  ========================================= */
+  
+  function startContactsListener() {
+    if (!currentUser) return;
+  
+    contactsUnsubscribe = db.collection("users")
+      .doc(currentUser.uid)
+      .collection("contacts")
+      .onSnapshot(async snapshot => {
+        const ids = snapshot.docs.map(doc => doc.id);
+        const updated = [];
+  
+        for (const uid of ids) {
+          try {
+            const userDoc = await db.collection("users").doc(uid).get();
+  
+            if (userDoc.exists) updated.push(userDoc.data());
+          } catch (error) {
+            console.warn(error);
+          }
+        }
+  
+        contacts = updated;
+        renderContacts();
+  
+      }, error => {
+        console.error(error);
+        setConnection("● Contacts unavailable");
+      });
+  }
+  
+  function renderContacts() {
+    if (!currentUser || !$("contactList")) return;
+  
+    const list = $("contactList");
+    const query = $("contactSearch").value.toLowerCase();
+  
+    list.innerHTML = "";
+  
+    const filtered = contacts.filter(contact =>
+      (contact.displayName || contact.username || "")
+        .toLowerCase().includes(query)
+    );
+  
+    filtered.forEach(contact => {
+      const item = document.createElement("div");
+      item.className = "contact-item";
+  
+      if (selectedContact === contact.uid) {
+        item.classList.add("selected");
+      }
+  
+      const avatar = document.createElement("div");
+      avatar.className = "contact-avatar";
+      makeAvatar(avatar, contact.photoData, contact.avatar || "🙂");
+  
+      const details = document.createElement("div");
+      details.className = "contact-details";
+  
+      const name = document.createElement("strong");
+      name.textContent = contact.displayName || contact.username;
+  
+      const status = document.createElement("small");
+      status.textContent =
+        contact.message || statusLabels[contact.status] || "Offline";
+  
+      details.append(name, status);
+  
+      const dot = document.createElement("span");
+      dot.className = "online-dot";
+      dot.textContent = statusIcons[contact.status] || "⚫";
+  
+      item.append(avatar, details, dot);
+      item.addEventListener("click", () => openChat(contact.uid));
+  
+      list.appendChild(item);
+    });
+  
+    $("friendCount").textContent = `${contacts.length} Contacts`;
+  }
+  
+  async function addContact() {
+    if (!currentUser) return;
+  
+    const username = prompt("Enter your friend's username:");
+    if (!username) return;
+  
+    const clean = username.trim().toLowerCase();
+  
+    if (!/^[a-z0-9_]{3,18}$/.test(clean)) {
+      alert("Enter a valid username.");
+      return;
+    }
+  
+    if (clean === userData.usernameLower) {
+      alert("You cannot add yourself.");
+      return;
+    }
+  
+    try {
+      const result = await db.collection("users")
+        .where("usernameLower", "==", clean)
+        .limit(1)
+        .get();
+  
+      if (result.empty) {
+        alert("User not found.");
+        return;
+      }
+  
+      const friend = result.docs[0].data();
+  
+      const ownContact = db.collection("users")
+        .doc(currentUser.uid)
+        .collection("contacts")
+        .doc(friend.uid);
+  
+      const friendContact = db.collection("users")
+        .doc(friend.uid)
+        .collection("contacts")
+        .doc(currentUser.uid);
+  
+      const batch = db.batch();
+  
+      batch.set(ownContact, {
+        uid: friend.uid,
+        addedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+  
+      batch.set(friendContact, {
+        uid: currentUser.uid,
+        addedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+  
+      await batch.commit();
+  
+      alert(`${friend.displayName} added to contacts!`);
+  
+    } catch (error) {
+      alert("Could not add friend: " + error.message);
+    }
+  }
+  
+  /* =========================================
+     VOICE RECORDER
+  ========================================= */
+  
+  async function recordVoice(onComplete, button, status) {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      alert("Browser ini tidak mendukung perekaman suara. Coba Chrome melalui HTTPS.");
+      return;
+    }
+  
+    let stream;
+  
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  
+      const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : "audio/webm";
+  
+      const recorder = new MediaRecorder(stream, { mimeType: mime });
+      const chunks = [];
+  
+      let stopped = false;
+      let timer;
+  
+      recorder.ondataavailable = event => {
+        if (event.data.size) chunks.push(event.data);
+      };
+  
+      recorder.onstop = async () => {
+        clearTimeout(timer);
+        stream.getTracks().forEach(track => track.stop());
+  
+        button.classList.remove("recording");
+        button.textContent = "🎙️";
+        status.textContent = "";
+  
+        if (stopped) return;
+        stopped = true;
+  
+        const blob = new Blob(chunks, { type: recorder.mimeType });
+  
+        if (blob.size > 500000) {
+          alert("Voice note terlalu besar. Coba rekam lebih singkat.");
+          return;
+        }
+  
+        try {
+          const data = await blobToDataURL(blob);
+          await onComplete(data);
+        } catch (error) {
+          alert(error.message);
+        }
+      };
+  
+      recorder.start();
+  
+      button.classList.add("recording");
+      button.textContent = "⏹";
+      status.textContent = "Recording... max 15s";
+  
+      const stopRecording = () => {
+        if (recorder.state === "recording") recorder.stop();
+      };
+  
+      button.onclick = stopRecording;
+      timer = setTimeout(stopRecording, 15000);
+  
+    } catch (error) {
+      if (stream) stream.getTracks().forEach(track => track.stop());
+      alert("Tidak bisa mengakses mikrofon: " + error.message);
+    }
+  }
+  
+  function addVoiceControls(compose, sendVoice) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "record-button";
+    button.textContent = "🎙️";
+    button.title = "Record voice note";
+  
+    const status = document.createElement("span");
+    status.className = "record-status";
+  
+    button.addEventListener("click", () => {
+      if (button.classList.contains("recording")) return;
+      recordVoice(sendVoice, button, status);
+    });
+  
+    compose.append(button, status);
+  }
+  
+  /* =========================================
+     PRIVATE CHAT
+  ========================================= */
+  
+  function chatIdFor(uid) {
+    return [currentUser.uid, uid].sort().join("_");
+  }
+  
+  function openChat(uid) {
+    if (!currentUser) return;
+  
+    const contact = contacts.find(item => item.uid === uid);
+    if (!contact) return;
+  
+    selectedContact = uid;
+  
+    const windowId = "chat_" + uid;
+    let chatWindow = $(windowId);
+  
+    if (!chatWindow) {
+      createChatWindow(contact);
+      chatWindow = $(windowId);
+    }
+  
+    minimizedWindows.delete(windowId);
+    chatWindow.classList.remove("hidden");
+  
+    renderContacts();
+    openWindow(windowId);
+    listenToMessages(uid);
+  }
+  
+  function createChatWindow(contact) {
+    const windowId = "chat_" + contact.uid;
+  
+    const win = document.createElement("section");
+    win.id = windowId;
+    win.className = "window chat-window";
+  
+    const offset = document.querySelectorAll(".chat-window").length * 22;
+  
+    win.style.left = `${Math.max(10, 180 + offset)}px`;
+    win.style.top = `${Math.max(40, 70 + offset)}px`;
+  
+    const titlebar = document.createElement("header");
+    titlebar.className = "titlebar";
+  
+    const title = document.createElement("span");
+    title.textContent = `💬 Chat with ${contact.displayName || contact.username}`;
+  
+    const controls = document.createElement("div");
+    controls.className = "window-controls";
+  
+    const minimize = document.createElement("button");
+    minimize.textContent = "_";
+    minimize.addEventListener("click", () => minimizeWindow(windowId));
+  
+    const maximize = document.createElement("button");
+    maximize.textContent = "□";
+    maximize.addEventListener("click", () => toggleMaximize(windowId));
+  
+    const close = document.createElement("button");
+    close.className = "close-btn";
+    close.textContent = "×";
+    close.addEventListener("click", () => closeWindow(windowId));
+  
+    controls.append(minimize, maximize, close);
+    titlebar.append(title, controls);
+  
+    titlebar.addEventListener("mousedown", event => startDrag(event, windowId));
+  
+    const header = document.createElement("div");
+    header.className = "chat-header";
+  
+    const headerAvatar = document.createElement("span");
+    if (contact.photoData) {
+      const img = document.createElement("img");
+      img.src = contact.photoData;
+      img.style.width = "30px";
+      img.style.height = "30px";
+      img.style.objectFit = "cover";
+      img.style.borderRadius = "5px";
+      headerAvatar.appendChild(img);
+    } else {
+      headerAvatar.textContent = contact.avatar || "🙂";
+    }
+  
+    const headerText = document.createElement("span");
+    headerText.textContent =
+      ` ${contact.displayName || contact.username} — ${statusLabels[contact.status] || "Offline"}`;
+  
+    header.append(headerAvatar, headerText);
+  
+    const chatMessages = document.createElement("div");
+    chatMessages.className = "chat-messages";
+    chatMessages.id = "messages_" + contact.uid;
+  
+    const compose = document.createElement("form");
+    compose.className = "chat-compose";
+  
+    const input = document.createElement("input");
+    input.placeholder = "Type a message...";
+    input.maxLength = 1000;
+    input.autocomplete = "off";
+  
+    const send = document.createElement("button");
+    send.type = "submit";
+    send.textContent = "Send";
+  
+    compose.append(input, send);
+  
+    addVoiceControls(compose, async audioData => {
+      await sendMessage(contact.uid, "", audioData);
+    });
+  
+    compose.addEventListener("submit", async event => {
+      event.preventDefault();
+  
+      const value = input.value.trim();
+      if (!value) return;
+  
+      input.value = "";
+      send.disabled = true;
+  
+      try {
+        await sendMessage(contact.uid, value);
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  
+    win.append(titlebar, header, chatMessages, compose);
+    $("chatWindows").appendChild(win);
+  }
+  
+  /* =========================================
+     PRIVATE MESSAGE LISTENERS
+  ========================================= */
+  
+  function listenToMessages(uid) {
+    if (!currentUser || messageListeners.has(uid)) return;
+  
+    const chatId = chatIdFor(uid);
+  
+    const unsubscribe = db.collection("chats")
+      .doc(chatId)
+      .collection("messages")
+      .orderBy("createdAt", "asc")
+      .limit(200)
+      .onSnapshot(snapshot => {
+        renderChat(uid, snapshot.docs);
+      }, error => {
+        console.error("Message listener error:", error);
+  
+        const container = $("messages_" + uid);
+  
+        if (container) {
+          container.innerHTML = "";
+          const notice = document.createElement("p");
+          notice.textContent = "Unable to load messages. Check Firestore Rules.";
+          container.appendChild(notice);
+        }
+  
+        stopMessageListener(uid);
+      });
+  
+    messageListeners.set(uid, unsubscribe);
+  }
+  
+  function addMessageContent(container, msg) {
+    if (msg.audioData) {
+      const label = document.createElement("span");
+      label.className = "voice-label";
+      label.textContent = "🎙️ Voice note";
+  
+      const player = document.createElement("audio");
+      player.className = "voice-player";
+      player.controls = true;
+      player.src = msg.audioData;
+      player.preload = "none";
+  
+      container.append(label, player);
+    } else {
+      const content = document.createElement("div");
+      content.textContent = msg.text || "";
+      container.appendChild(content);
+    }
+  }
+  
+  function renderChat(uid, docs) {
+    const container = $("messages_" + uid);
+    if (!container) return;
+  
+    container.innerHTML = "";
+  
+    docs.forEach(doc => {
+      const msg = doc.data();
+  
+      const bubble = document.createElement("div");
+      bubble.className = "message " +
+        (msg.senderId === currentUser.uid ? "mine" : "theirs");
+  
+      const author = document.createElement("strong");
+      author.textContent =
+        msg.senderId === currentUser.uid ? "You" : (msg.senderName || "Friend");
+  
+      addMessageContent(bubble, msg);
+  
+      const time = document.createElement("small");
+  
+      if (msg.createdAt?.toDate) {
+        time.textContent = msg.createdAt.toDate().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } else {
+        time.textContent = "Sending...";
+      }
+  
+      bubble.prepend(author);
+      bubble.appendChild(time);
+      container.appendChild(bubble);
+    });
+  
+    container.scrollTop = container.scrollHeight;
+  }
+  
+  /* =========================================
+     SEND PRIVATE MESSAGE
+  ========================================= */
+  
+  async function sendMessage(uid, text, audioData = "") {
+    if (!currentUser || !userData) return;
+  
+    if (!text && !audioData) return;
+  
+    const chatId = chatIdFor(uid);
+    const chatRef = db.collection("chats").doc(chatId);
+  
+    try {
+      await chatRef.set({
+        members: [currentUser.uid, uid].sort(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+  
+      const message = {
+        senderId: currentUser.uid,
+        senderName: userData.displayName || userData.username,
+        senderAvatar: userData.avatar || "👤",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+  
+      if (audioData) {
+        message.audioData = audioData;
+      } else {
+        message.text = text;
+      }
+  
+      await chatRef.collection("messages").add(message);
+      playSound("message");
+  
+    } catch (error) {
+      alert("Message could not be sent: " + error.message);
+    }
+  }
+  
+  /* =========================================
+     PUBLIC ROOM BUTTON
+  ========================================= */
+  
+  function installPublicRoomButton() {
+    if (!currentUser) return;
+  
+    const contactList = $("contactList");
+  
+    if (!contactList || $("publicRoomButton")) return;
+  
+    const button = document.createElement("button");
+    button.id = "publicRoomButton";
+    button.type = "button";
+    button.textContent = "🌐 Public Chat Room";
+  
+    button.style.width = "calc(100% - 12px)";
+    button.style.margin = "6px";
+    button.style.padding = "10px";
+    button.style.cursor = "pointer";
+    button.style.fontWeight = "bold";
+    button.style.border = "1px solid #777";
+    button.style.borderRadius = "4px";
+  
+    button.addEventListener("click", openPublicRoom);
+  
+    contactList.parentNode.insertBefore(button, contactList);
+  }
+  
+  /* =========================================
+     PUBLIC CHAT ROOM
+  ========================================= */
+  
+  function openPublicRoom() {
+    if (!currentUser || !userData) return;
+  
+    const windowId = "publicRoomWindow";
+    let win = $(windowId);
+  
+    if (!win) {
+      createPublicRoomWindow();
+      win = $(windowId);
+    }
+  
+    minimizedWindows.delete(windowId);
+    win.classList.remove("hidden");
+  
+    openWindow(windowId);
+    listenToPublicRoom();
+  }
+  
+  function createPublicRoomWindow() {
+    const windowId = "publicRoomWindow";
+  
+    const win = document.createElement("section");
+    win.id = windowId;
+    win.className = "window chat-window";
+    win.style.left = "180px";
+    win.style.top = "65px";
+    win.style.width = "440px";
+    win.style.height = "430px";
+  
+    const titlebar = document.createElement("header");
+    titlebar.className = "titlebar";
+  
+    const title = document.createElement("span");
+    title.textContent = "🌐 Messa Public Chat Room";
+  
+    const controls = document.createElement("div");
+    controls.className = "window-controls";
+  
+    const minimize = document.createElement("button");
+    minimize.textContent = "_";
+    minimize.addEventListener("click", () => minimizeWindow(windowId));
+  
+    const maximize = document.createElement("button");
+    maximize.textContent = "□";
+    maximize.addEventListener("click", () => toggleMaximize(windowId));
+  
+    const close = document.createElement("button");
+    close.className = "close-btn";
+    close.textContent = "×";
+    close.addEventListener("click", () => closeWindow(windowId));
+  
+    controls.append(minimize, maximize, close);
+    titlebar.append(title, controls);
+  
+    titlebar.addEventListener("mousedown", event => startDrag(event, windowId));
+  
+    const header = document.createElement("div");
+    header.className = "chat-header";
+    header.textContent = "🌍 Everyone can chat here!";
+  
+    const messages = document.createElement("div");
+    messages.className = "chat-messages";
+    messages.id = "publicRoomMessages";
+  
+    const compose = document.createElement("form");
+    compose.className = "chat-compose";
+  
+    const input = document.createElement("input");
+    input.placeholder = "Message everyone...";
+    input.maxLength = 1000;
+    input.autocomplete = "off";
+  
+    const send = document.createElement("button");
+    send.type = "submit";
+    send.textContent = "Send";
+  
+    compose.append(input, send);
+  
+    addVoiceControls(compose, async audioData => {
+      await sendPublicMessage("", audioData);
+    });
+  
+    compose.addEventListener("submit", async event => {
+      event.preventDefault();
+  
+      const value = input.value.trim();
+      if (!value) return;
+  
+      input.value = "";
+      send.disabled = true;
+  
+      try {
+        await sendPublicMessage(value);
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  
+    win.append(titlebar, header, messages, compose);
+    $("chatWindows").appendChild(win);
+  }
+  
+  /* =========================================
+     PUBLIC ROOM REALTIME
+  ========================================= */
+  
+  function listenToPublicRoom() {
+    if (!currentUser || publicRoomUnsubscribe) return;
+  
+    publicRoomUnsubscribe = db.collection("rooms")
+      .doc("public")
+      .collection("messages")
+      .orderBy("createdAt", "asc")
+      .limit(200)
+      .onSnapshot(snapshot => {
+        renderPublicMessages(snapshot.docs);
+      }, error => {
+        console.error("Public room listener error:", error);
+  
+        const container = $("publicRoomMessages");
+  
+        if (container) {
+          container.innerHTML = "";
+          const notice = document.createElement("p");
+          notice.textContent = "Could not load Public Room. Check Firestore Rules.";
+          container.appendChild(notice);
+        }
+  
+        if (publicRoomUnsubscribe) {
+          publicRoomUnsubscribe();
+          publicRoomUnsubscribe = null;
+        }
+      });
+  }
+  
+  function renderPublicMessages(docs) {
+    const container = $("publicRoomMessages");
+    if (!container) return;
+  
+    container.innerHTML = "";
+  
+    if (docs.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "Welcome to Messa Public Room! Start the conversation.";
+      empty.style.textAlign = "center";
+      empty.style.padding = "20px";
+      container.appendChild(empty);
+      return;
+    }
+  
+    docs.forEach(doc => {
+      const msg = doc.data();
+  
+      const bubble = document.createElement("div");
+      bubble.className = "message " +
+        (msg.senderId === currentUser.uid ? "mine" : "theirs");
+  
+      const author = document.createElement("strong");
+  
+      if (msg.senderId === currentUser.uid) {
+        author.textContent = "You";
+      } else {
+        author.textContent = `${msg.senderAvatar || "👤"} ${msg.senderName || "Guest"}`;
+      }
+  
+      addMessageContent(bubble, msg);
+  
+      const time = document.createElement("small");
+  
+      if (msg.createdAt?.toDate) {
+        time.textContent = msg.createdAt.toDate().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } else {
+        time.textContent = "Sending...";
+      }
+  
+      bubble.prepend(author);
+      bubble.appendChild(time);
+      container.appendChild(bubble);
+    });
+  
+    container.scrollTop = container.scrollHeight;
+  }
+  
+  /* =========================================
+     SEND PUBLIC MESSAGE
+  ========================================= */
+  
+  async function sendPublicMessage(text, audioData = "") {
+    if (!currentUser || !userData) return;
+    if (!text && !audioData) return;
+  
+    try {
+      const message = {
+        senderId: currentUser.uid,
+        senderName: userData.displayName || userData.username,
+        senderAvatar: userData.avatar || "👤",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+  
+      if (audioData) {
+        message.audioData = audioData;
+      } else {
+        message.text = text;
+      }
+  
+      await db.collection("rooms")
+        .doc("public")
+        .collection("messages")
+        .add(message);
+  
+      playSound("message");
+  
+    } catch (error) {
+      console.error(error);
+      alert("Public message could not be sent: " + error.message);
+    }
+  }
+  
+  /* =========================================
+     WINDOWS
+  ========================================= */
+  
+  function openWindow(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    minimizedWindows.delete(id);
+    win.classList.remove("hidden");
+  
+    zIndex++;
+    win.style.zIndex = zIndex;
+    activeWindow = id;
+  
+    updateTaskbar();
+  }
+  
+  function closeWindow(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    win.classList.add("hidden");
+    minimizedWindows.delete(id);
+  
+    if (id.startsWith("chat_")) {
+      const uid = id.substring(5);
+      stopMessageListener(uid);
+  
+      if (selectedContact === uid) {
+        selectedContact = null;
+        renderContacts();
+      }
+    }
+  
+    if (id === "publicRoomWindow" && publicRoomUnsubscribe) {
+      publicRoomUnsubscribe();
+      publicRoomUnsubscribe = null;
+    }
+  
+    if (activeWindow === id) activeWindow = null;
+  
+    updateTaskbar();
+  }
+  
+  function minimizeWindow(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    win.classList.add("hidden");
+    minimizedWindows.add(id);
+  
+    if (activeWindow === id) activeWindow = null;
+  
+    updateTaskbar();
+  }
+  
+  function toggleMaximize(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    if (win.dataset.maximized === "true") {
+      win.style.left = win.dataset.oldLeft;
+      win.style.top = win.dataset.oldTop;
+      win.style.width = win.dataset.oldWidth;
+      win.style.height = win.dataset.oldHeight;
+      win.dataset.maximized = "false";
+  
+    } else {
+      win.dataset.oldLeft = win.style.left || win.offsetLeft + "px";
+      win.dataset.oldTop = win.style.top || win.offsetTop + "px";
+      win.dataset.oldWidth = win.style.width || win.offsetWidth + "px";
+      win.dataset.oldHeight = win.style.height || win.offsetHeight + "px";
+  
+      win.style.left = "5px";
+      win.style.top = "5px";
+      win.style.width = "calc(100vw - 10px)";
+      win.style.height = "calc(100vh - 46px)";
+      win.dataset.maximized = "true";
+    }
+  
+    openWindow(id);
+  }
+  
+  function startDrag(event, id) {
+    if (event.button !== 0) return;
+  
+    const win = $(id);
+  
+    if (!win || win.dataset.maximized === "true") return;
+    if (event.target.closest(".window-controls")) return;
+  
+    event.preventDefault();
+    openWindow(id);
+  
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const initialLeft = win.offsetLeft;
+    const initialTop = win.offsetTop;
+  
+    function move(e) {
+      win.style.left = Math.max(0, initialLeft + e.clientX - startX) + "px";
+      win.style.top = Math.max(0, initialTop + e.clientY - startY) + "px";
+    }
+  
+    function stop() {
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseup", stop);
+    }
+  
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", stop);
+  }
+  
+  function updateTaskbar() {
+    const taskbar = $("taskbarApps");
+    taskbar.innerHTML = "";
+  
+    document.querySelectorAll(".window").forEach(win => {
+      const title = win.querySelector(".titlebar span")?.textContent;
+      if (!title) return;
+  
+      const button = document.createElement("button");
+      button.className = "taskbar-app";
+  
+      if (!win.classList.contains("hidden") && win.id === activeWindow) {
+        button.classList.add("active");
+      }
+  
+      button.textContent = title;
+  
+      button.addEventListener("click", () => {
+        if (win.classList.contains("hidden")) {
+          openWindow(win.id);
+        } else if (win.id === activeWindow) {
+          minimizeWindow(win.id);
+        } else {
+          openWindow(win.id);
+        }
+      });
+  
+      taskbar.appendChild(button);
+    });
+  }
+  
+  /* =========================================
+     START MENU
+  ========================================= */
+  
+  function toggleStart() {
+    $("startMenu").classList.toggle("hidden");
+  }
+  
+  /* =========================================
+     THEMES
+  ========================================= */
+  
+  function setTheme(theme) {
+    const valid = ["msn", "yahoo", "xp", "silver"];
+    if (!valid.includes(theme)) return;
+  
+    document.body.classList.remove("theme-yahoo", "theme-xp", "theme-silver");
+  
+    if (theme !== "msn") {
+      document.body.classList.add("theme-" + theme);
+    }
+  
+    settings.theme = theme;
+    saveSettings();
+  }
+  
+  function applySettings() {
+    setTheme(settings.theme || "msn");
+    $("soundToggle").checked = settings.sound !== false;
+  }
+  
+  /* =========================================
+     SOUND
+  ========================================= */
+  
+  function toggleSound(enabled) {
+    settings.sound = enabled;
+    saveSettings();
+  
+    if (enabled) playSound("message");
+  }
+  
+  function playSound(type = "message") {
+    if (settings.sound === false) return;
+  
+    try {
+      const AudioClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioClass) return;
+  
+      audioContext ||= new AudioClass();
+  
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+  
+      const notes = type === "status" ? [660] : [660, 880];
+  
+      notes.forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+  
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+  
+        const start = audioContext.currentTime + index * 0.13;
+  
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.12, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
+  
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+  
+        oscillator.start(start);
+        oscillator.stop(start + 0.2);
+      });
+  
+    } catch (error) {
+      console.warn("Sound unavailable:", error);
+    }
+  }
+  
+  /* =========================================
+     CLOCK
+  ========================================= */
+  
+  function updateClock() {
+    $("clock").textContent = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+  
+  setInterval(updateClock, 1000);
+  
+  /* =========================================
+     INITIALIZATION
+  ========================================= */
+  
+  updateClock();
+  showAuth("login");
+  
