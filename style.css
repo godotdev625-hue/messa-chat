@@ -2315,3 +2315,171 @@ body.theme-win8 .status-dot { box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
   body.theme-win8 .taskbar { height: 42px; }
   body.theme-win8 .start-menu { bottom: 42px; }
 }
+
+
+/* =====================================================
+   MESSA — WINDOWS 8.1 DESKTOP / METRO UI
+   Visual override for the existing MESSA markup.
+   Keeps all existing IDs, classes and JavaScript hooks.
+===================================================== */
+:root{
+  --w81-blue:#0078d7;--w81-blue2:#0063b1;--w81-cyan:#00a4ef;
+  --w81-ink:#202020;--w81-muted:#737373;--w81-line:#d9d9d9;
+  --w81-paper:#fff;--w81-panel:#f2f2f2;--w81-shadow:0 12px 34px rgba(0,0,0,.22)
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;font-family:"Segoe UI",SegoeUI,Arial,sans-serif;font-size:14px;color:var(--w81-ink)}
+body.theme-win8{background:#087dbb}
+button,input,select,textarea{font-family:"Segoe UI",SegoeUI,Arial,sans-serif}
+button{font-weight:400;transition:background .12s ease,border-color .12s ease}
+.hidden{display:none!important}
+
+/* Desktop: Windows 8.1 blue geometric wallpaper */
+body.theme-win8 .desktop{
+ position:fixed;inset:0;padding:24px 18px 58px;overflow:hidden;
+ background-color:#087dbb;
+ background-image:linear-gradient(135deg,transparent 0 47%,rgba(0,37,80,.13) 47% 53%,transparent 53%),linear-gradient(45deg,transparent 0 67%,rgba(255,255,255,.07) 67% 73%,transparent 73%),linear-gradient(120deg,#087dbb 0%,#006eaa 52%,#07558e 100%);
+}
+body.theme-win8 .desktop:before{content:"Messa";position:absolute;right:5vw;top:5vh;color:rgba(255,255,255,.10);font-size:clamp(70px,15vw,190px);font-weight:200;letter-spacing:-9px;pointer-events:none}
+body.theme-win8 .desktop-icons{position:absolute;z-index:1;top:18px;left:18px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,86px);gap:8px;padding:0}
+body.theme-win8 .desktop-icon{width:82px;min-height:78px;padding:8px 5px;color:#fff;background:transparent;border:1px solid transparent;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-shadow:0 1px 2px #16435d}
+body.theme-win8 .desktop-icon:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.22)}
+body.theme-win8 .desktop-icon:focus{outline:1px dotted #fff}
+body.theme-win8 .desktop-icon span{font-size:31px;line-height:1.1}
+body.theme-win8 .desktop-icon small{font-size:12px;color:#fff}
+
+/* Window frame — clean Windows 8.1 app chrome */
+body.theme-win8 .window{
+ position:absolute;z-index:3;display:flex;flex-direction:column;overflow:hidden;
+ background:#fff;border:1px solid rgba(0,0,0,.25);border-radius:0;
+ box-shadow:var(--w81-shadow);color:#222
+}
+body.theme-win8 .messenger-window{left:50%;top:50%;width:min(1000px,calc(100vw - 100px));height:min(650px,calc(100vh - 112px));transform:translate(-50%,-50%);max-width:none;max-height:none}
+body.theme-win8 .titlebar{height:38px;min-height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 14px;background:#fff;color:#333;border-bottom:1px solid #e5e5e5;font-size:13px;font-weight:600;cursor:move}
+body.theme-win8 .window-controls{height:100%;display:flex;align-items:stretch;gap:0}
+body.theme-win8 .window-controls button{width:44px;height:37px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#444;font-size:15px}
+body.theme-win8 .window-controls button:hover{background:#e5e5e5}
+body.theme-win8 .window-controls .close-btn:hover{background:#e81123;color:#fff}
+body.theme-win8 .messenger-content{display:flex;flex:1;min-height:0;background:#fff;overflow:hidden}
+
+/* Contact pane */
+body.theme-win8 .sidebar{width:280px;min-width:250px;display:flex;flex-direction:column;padding:0;background:#f3f3f3;border-right:1px solid #ddd;overflow:hidden}
+body.theme-win8 .user-card{display:flex;align-items:center;gap:12px;padding:18px 16px;background:#0078d7;color:#fff;min-height:86px}
+body.theme-win8 .avatar{width:48px;height:48px;min-width:48px;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.65);border-radius:50%;font-size:25px;overflow:hidden}
+body.theme-win8 .user-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+body.theme-win8 .user-info strong{font-size:16px;font-weight:400;color:#fff;overflow:hidden;text-overflow:ellipsis}
+body.theme-win8 #statusSelect{max-width:135px;padding:3px 5px;color:#fff;background:rgba(0,0,0,.13);border:1px solid rgba(255,255,255,.35);border-radius:0;font-size:11px}
+body.theme-win8 #statusSelect option{color:#222;background:#fff}
+body.theme-win8 .sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:17px 16px 9px;color:#555;font-size:12px;font-weight:600;letter-spacing:1px}
+body.theme-win8 .sidebar-heading button{width:28px;height:28px;padding:0;background:#0078d7;color:#fff;border:0;border-radius:0;font-size:21px;line-height:1}
+body.theme-win8 .sidebar-heading button:hover{background:#005a9e}
+body.theme-win8 .search-input{height:36px;margin:0 12px 10px;padding:7px 10px;background:#fff;border:1px solid #c8c8c8;border-radius:0;font-size:13px}
+body.theme-win8 .contact-list{flex:1;min-height:0;overflow:auto;padding:0 7px 8px}
+body.theme-win8 .contact-item{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 9px;margin:2px 0;background:transparent;border:1px solid transparent;border-radius:0;cursor:pointer}
+body.theme-win8 .contact-item:hover{background:#e5f3fb;border-color:#d1eafa}
+body.theme-win8 .contact-item.selected{background:#d9effb;border-left:3px solid #0078d7;padding-left:7px}
+body.theme-win8 .contact-avatar{width:40px;height:40px;min-width:40px;display:grid;place-items:center;background:#d7eaf5;border-radius:50%;font-size:21px;overflow:hidden}
+body.theme-win8 .contact-details{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+body.theme-win8 .contact-details strong{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.theme-win8 .contact-details small{font-size:11px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.theme-win8 .online-dot{font-size:11px}
+body.theme-win8 .sidebar-bottom{display:flex;gap:0;padding:7px;background:#e7e7e7;border-top:1px solid #d5d5d5}
+body.theme-win8 .sidebar-bottom button{flex:1;min-width:0;padding:8px 3px;background:transparent;color:#444;border:0;border-radius:0;font-size:11px}
+body.theme-win8 .sidebar-bottom button:hover{background:#d4eaf7;color:#005a9e}
+
+/* Empty / welcome state */
+body.theme-win8 .welcome-panel{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px;text-align:center;background:#fff}
+body.theme-win8 .welcome-art{width:94px;height:94px;display:grid;place-items:center;margin-bottom:22px;background:#0078d7;color:#fff;font-size:48px;border-radius:0;box-shadow:10px 10px 0 #d8edf8}
+body.theme-win8 .welcome-panel h2{margin:0 0 9px;color:#333;font-size:29px;font-weight:300}
+body.theme-win8 .welcome-panel p{margin:0;color:#777;font-size:14px}
+body.theme-win8 .welcome-tip{margin-top:24px;padding:10px 16px;background:#f2f8fb;color:#39718e;border-left:3px solid #00a4ef;font-size:12px}
+body.theme-win8 .messenger-statusbar{height:28px;min-height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#f4f4f4;border-top:1px solid #ddd;color:#777;font-size:11px}
+
+/* Chat windows */
+body.theme-win8 .chat-window{width:min(560px,calc(100vw - 30px));height:min(570px,calc(100vh - 90px));min-width:280px;min-height:280px;display:flex;flex-direction:column}
+body.theme-win8 .chat-header{min-height:54px;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0078d7;color:#fff;font-size:14px;font-weight:400;border:0}
+body.theme-win8 .chat-header img{border-radius:50%!important;border:2px solid rgba(255,255,255,.7)}
+body.theme-win8 .chat-messages{flex:1;min-height:0;overflow:auto;padding:18px;background:#fff;background-image:linear-gradient(#fff,#fff)}
+body.theme-win8 .chat-compose{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px;background:#f2f2f2;border-top:1px solid #ddd}
+body.theme-win8 .chat-compose input{flex:1;min-width:100px;height:38px;padding:8px 11px;background:#fff;border:1px solid #c8c8c8;border-radius:0;font-size:13px}
+body.theme-win8 .chat-compose button{min-height:36px;padding:0 16px;background:#0078d7;color:#fff;border:1px solid #0078d7;border-radius:0;font-size:13px}
+body.theme-win8 .chat-compose button:hover{background:#005a9e;border-color:#005a9e}
+body.theme-win8 .chat-compose button:disabled{opacity:.5}
+
+/* Message bubbles, media */
+body.theme-win8 .message{max-width:78%;margin:8px 0;padding:9px 12px;border-radius:0;line-height:1.45;overflow-wrap:anywhere}
+body.theme-win8 .message-video{max-width:100%;border-radius:0}
+body.theme-win8 .media-button{border-radius:0}
+
+/* Login — Windows 8.1 account panel */
+body.theme-win8 .login-screen{background:linear-gradient(135deg,#0078d7 0%,#0063a9 55%,#004b87 100%);}
+body.theme-win8 .login-box{width:390px;max-width:calc(100vw - 30px);padding:34px 38px;background:#fff;border:0;border-radius:0;box-shadow:0 18px 48px rgba(0,0,0,.25)}
+body.theme-win8 .login-logo{display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:24px}
+body.theme-win8 .login-logo .logo-icon{font-size:42px}
+body.theme-win8 .login-box h1{margin:0;color:#0078d7;font-size:38px;font-weight:300;letter-spacing:-1.5px;text-align:left}
+body.theme-win8 .login-box small{color:#777;font-size:11px}
+body.theme-win8 .login-box label{display:block;margin:12px 0 5px;color:#555;font-size:12px;font-weight:600}
+body.theme-win8 .login-box input{width:100%;height:40px;margin:0 0 8px;padding:9px 11px;border:1px solid #c8c8c8;border-radius:0;background:#fff}
+body.theme-win8 .login-box input:focus,body.theme-win8 input:focus,body.theme-win8 textarea:focus,body.theme-win8 select:focus{outline:1px solid #0078d7;border-color:#0078d7;box-shadow:none}
+body.theme-win8 .login-tabs{display:flex;gap:0;margin-bottom:18px;border-bottom:2px solid #e5e5e5}
+body.theme-win8 .login-tabs button{flex:1;margin:0;padding:10px;background:transparent;color:#555;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:13px}
+body.theme-win8 .login-tabs button.active{color:#0078d7;border-bottom-color:#0078d7}
+body.theme-win8 .login-box .primary-btn{width:100%;min-height:40px;margin-top:12px;padding:9px 14px;background:#0078d7;color:#fff;border:0;border-radius:0;font-size:14px}
+body.theme-win8 .login-box .primary-btn:hover{background:#005a9e}
+body.theme-win8 .login-box .secondary-btn{width:100%;min-height:38px;margin-top:9px;background:#fff;color:#0078d7;border:1px solid #0078d7;border-radius:0}
+body.theme-win8 .login-box .secondary-btn:hover{background:#eaf6fd}
+body.theme-win8 .login-hint{margin:18px 0 0;color:#888;text-align:center;font-size:12px}
+body.theme-win8 .login-footer{position:absolute;bottom:18px;left:0;right:0;color:rgba(255,255,255,.85);text-align:center;font-size:11px}
+
+/* Secondary windows */
+body.theme-win8 .small-window{width:min(430px,calc(100vw - 24px));max-height:calc(100vh - 80px)}
+body.theme-win8 .window-body{flex:1;overflow:auto;padding:22px;background:#fff}
+body.theme-win8 .window-body h2{margin:0 0 16px;color:#333;font-size:22px;font-weight:300}
+body.theme-win8 .window-body label{display:block;margin:12px 0 5px;color:#555;font-size:12px}
+body.theme-win8 .window-body input:not([type=checkbox]){width:100%;height:38px;padding:8px 10px;border:1px solid #c8c8c8;border-radius:0}
+body.theme-win8 .window-body button,.theme-win8 .theme-grid button{border-radius:0}
+body.theme-win8 .primary-btn{padding:9px 16px;background:#0078d7;color:#fff;border:0;border-radius:0}
+body.theme-win8 .secondary-btn{padding:8px 14px;background:#fff;color:#0078d7;border:1px solid #0078d7;border-radius:0}
+body.theme-win8 .theme-grid button{padding:10px;background:#f7f7f7;color:#333;border:1px solid #ddd}
+body.theme-win8 .theme-grid button:hover{background:#e5f4fc;border-color:#0078d7}
+body.theme-win8 .profile-avatar{width:76px;height:76px;display:grid;place-items:center;margin:8px auto 18px;background:#e5f4fc;font-size:38px}
+body.theme-win8 .about-body{text-align:center}
+body.theme-win8 .about-logo{font-size:54px}
+
+/* Start menu and taskbar */
+body.theme-win8 .taskbar{position:absolute;z-index:1000;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;gap:8px;padding:4px 8px;background:rgba(24,34,43,.97);border:0;border-top:1px solid rgba(255,255,255,.2);box-shadow:0 -2px 10px rgba(0,0,0,.18)}
+body.theme-win8 .start-button{height:38px;min-width:82px;padding:0 14px;background:#0078d7;color:#fff;border:0;border-radius:0;font-size:13px}
+body.theme-win8 .start-button:hover{background:#1595e5}
+body.theme-win8 .taskbar-apps{display:flex;flex:1;gap:4px;min-width:0}
+body.theme-win8 .taskbar-app{height:36px;max-width:180px;padding:0 13px;background:rgba(255,255,255,.09);color:#fff;border:0;border-bottom:2px solid transparent;border-radius:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.theme-win8 .taskbar-app.active,body.theme-win8 .taskbar-app:hover{background:rgba(0,120,215,.9);border-bottom-color:#51c5ff}
+body.theme-win8 .system-tray{display:flex;align-items:center;gap:12px;padding:0 12px;color:#fff;background:transparent;border:0;font-size:12px}
+body.theme-win8 .start-menu{position:absolute;z-index:1100;left:8px;bottom:54px;width:310px;padding:12px;background:#0878bd;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+body.theme-win8 .start-header{padding:12px;font-size:21px;font-weight:300}
+body.theme-win8 .start-menu button{display:block;width:100%;padding:12px;background:transparent;color:#fff;border:0;border-radius:0;text-align:left;font-size:14px}
+body.theme-win8 .start-menu button:hover{background:rgba(255,255,255,.17)}
+body.theme-win8 .start-menu hr{border:0;border-top:1px solid rgba(255,255,255,.3)}
+
+/* Scrollbars and focus */
+body.theme-win8 ::-webkit-scrollbar{width:10px;height:10px}
+body.theme-win8 ::-webkit-scrollbar-track{background:#f2f2f2}
+body.theme-win8 ::-webkit-scrollbar-thumb{background:#c7c7c7;border:2px solid #f2f2f2}
+body.theme-win8 ::-webkit-scrollbar-thumb:hover{background:#999}
+body.theme-win8 button:focus-visible{outline:2px solid #0078d7;outline-offset:1px}
+
+@media(max-width:760px){
+ body.theme-win8 .desktop{padding:8px 8px 54px}
+ body.theme-win8 .desktop-icons{top:8px;left:8px;grid-template-rows:repeat(2,76px);grid-auto-flow:column}
+ body.theme-win8 .desktop-icon{width:68px;min-height:70px}
+ body.theme-win8 .desktop-icon span{font-size:26px}
+ body.theme-win8 .messenger-window{left:5px;top:5px;transform:none;width:calc(100vw - 10px);height:calc(100vh - 62px)}
+ body.theme-win8 .sidebar{width:39%;min-width:120px}
+ body.theme-win8 .sidebar-bottom{flex-wrap:wrap}
+ body.theme-win8 .sidebar-bottom button{font-size:10px}
+ body.theme-win8 .welcome-panel{padding:15px}
+ body.theme-win8 .welcome-panel h2{font-size:22px}
+ body.theme-win8 .chat-window{left:5px!important;top:5px!important;width:calc(100vw - 10px);height:calc(100vh - 62px)}
+ body.theme-win8 .taskbar{height:44px}
+ body.theme-win8 .start-menu{bottom:50px}
+}
+@media(max-width:420px){body.theme-win8 .sidebar{width:42%;min-width:112px}body.theme-win8 .user-card{padding:10px 8px;gap:7px}body.theme-win8 .avatar{width:36px;height:36px;min-width:36px;font-size:19px}body.theme-win8 .user-info strong{font-size:13px}body.theme-win8 .contact-item{gap:6px;padding:7px 4px}body.theme-win8 .contact-avatar{width:32px;height:32px;min-width:32px}body.theme-win8 .welcome-art{width:66px;height:66px;font-size:34px}body.theme-win8 .welcome-panel h2{font-size:18px}}
