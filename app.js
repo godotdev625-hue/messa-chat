@@ -22,6 +22,10 @@ const firebaseConfig = {
   const $ = id => document.getElementById(id);
   
   const STORAGE = { settings: "messa_settings" };
+
+  const MEDIA_WORKER_URL = "https://messa-b2-upload.godotdev625.workers.dev";
+  const MAX_VIDEO_SIZE = 400 * 1024 * 1024;
+  const ALLOWED_VIDEO_TYPES = ["video/mp4", "video/3gpp", "video/3gpp2"];
   
   let currentUser = null;
   let userData = null;
@@ -772,6 +776,128 @@ const firebaseConfig = {
     compose.append(button, status);
   }
   
+
+  function addMediaControls(compose, sendVideo) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".mp4,.3gp,.3g2,video/mp4,video/3gpp,video/3gpp2";
+    input.hidden = true;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "media-button";
+    button.textContent = "📎";
+    button.title = "Kirim video MP4 / 3GP (maksimal 400 MB)";
+
+    const status = document.createElement("span");
+    status.className = "media-status";
+    status.setAttribute("aria-live", "polite");
+
+    button.addEventListener("click", () => input.click());
+
+    input.addEventListener("change", async () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      if (!ALLOWED_VIDEO_TYPES.includes(file.type.toLowerCase())) {
+        alert("Format tidak didukung. Pilih video MP4 atau 3GP.");
+        input.value = "";
+        return;
+      }
+      if (file.size <= 0 || file.size > MAX_VIDEO_SIZE) {
+        alert("Ukuran video maksimal 400 MB.");
+        input.value = "";
+        return;
+      }
+
+      button.disabled = true;
+      input.disabled = true;
+      status.textContent = "Mengunggah video...";
+
+      try {
+        const uploaded = await uploadVideoToB2(file);
+        const sent = await sendVideo({
+          videoObjectKey: uploaded.objectKey,
+          videoName: file.name.slice(0, 180),
+          videoType: file.type.toLowerCase(),
+          videoSize: file.size
+        });
+        if (sent === false) {
+          throw new Error("Video terunggah, tetapi pesan gagal disimpan ke Firestore.");
+        }
+        status.textContent = "Video terkirim";
+      } catch (error) {
+        console.error("Video upload failed:", error);
+        alert("Video gagal dikirim: " + error.message);
+        status.textContent = "Gagal";
+      } finally {
+        button.disabled = false;
+        input.disabled = false;
+        input.value = "";
+        setTimeout(() => {
+          if (status.isConnected) status.textContent = "";
+        }, 4000);
+      }
+    });
+
+    compose.append(button, input, status);
+  }
+
+  async function mediaWorkerRequest(path, body) {
+    if (!currentUser) throw new Error("Silakan login terlebih dahulu.");
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch(MEDIA_WORKER_URL + path, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify(body)
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || "Worker media tidak merespons dengan benar.");
+    }
+    return data;
+  }
+
+  async function uploadVideoToB2(file) {
+    const signed = await mediaWorkerRequest("/create-upload", {
+      size: file.size,
+      contentType: file.type.toLowerCase()
+    });
+    if (!signed.uploadUrl || !signed.objectKey) {
+      throw new Error("Worker tidak memberikan alamat upload.");
+    }
+
+    const response = await fetch(signed.uploadUrl, {
+      method: "PUT",
+      headers: { "Content-Type": file.type.toLowerCase() },
+      body: file
+    });
+    if (!response.ok) {
+      throw new Error("Upload ke Backblaze gagal (HTTP " + response.status + "). Periksa CORS bucket B2.");
+    }
+    return signed;
+  }
+
+  async function loadVideoPlayer(video, objectKey) {
+    try {
+      const result = await mediaWorkerRequest("/create-download", { objectKey });
+      if (!result.downloadUrl) throw new Error("Worker tidak memberikan alamat download.");
+      video.src = result.downloadUrl;
+      video.load();
+    } catch (error) {
+      console.error("Video download failed:", error);
+      const notice = document.createElement("span");
+      notice.className = "media-error";
+      notice.textContent = "Video tidak dapat dimuat: " + error.message;
+      video.replaceWith(notice);
+    }
+  }
+
   /* =========================================
      PRIVATE CHAT
   ========================================= */
@@ -886,6 +1012,10 @@ const firebaseConfig = {
     addVoiceControls(compose, async audioData => {
       await sendMessage(contact.uid, "", audioData);
     });
+
+    addMediaControls(compose, async media => {
+      return await sendMessage(contact.uid, "", "", media);
+    });
   
     compose.addEventListener("submit", async event => {
       event.preventDefault();
@@ -943,25 +1073,43 @@ const firebaseConfig = {
   }
   
   function addMessageContent(container, msg) {
+    if (msg.text) {
+      const content = document.createElement("div");
+      content.className = "message-text";
+      content.textContent = msg.text;
+      container.appendChild(content);
+    }
+
+    if (msg.videoObjectKey) {
+      const label = document.createElement("span");
+      label.className = "video-label";
+      label.textContent = "🎬 " + (msg.videoName || "Video");
+
+      const player = document.createElement("video");
+      player.className = "message-video";
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = "metadata";
+      player.setAttribute("aria-label", msg.videoName || "Video message");
+      container.append(label, player);
+      loadVideoPlayer(player, msg.videoObjectKey);
+      return;
+    }
+
     if (msg.audioData) {
       const label = document.createElement("span");
       label.className = "voice-label";
       label.textContent = "🎙️ Voice note";
-  
+
       const player = document.createElement("audio");
       player.className = "voice-player";
       player.controls = true;
       player.src = msg.audioData;
       player.preload = "none";
-  
       container.append(label, player);
-    } else {
-      const content = document.createElement("div");
-      content.textContent = msg.text || "";
-      container.appendChild(content);
     }
   }
-  
+
   function renderChat(uid, docs) {
     const container = $("messages_" + uid);
     if (!container) return;
@@ -1004,10 +1152,10 @@ const firebaseConfig = {
      SEND PRIVATE MESSAGE
   ========================================= */
   
-  async function sendMessage(uid, text, audioData = "") {
+  async function sendMessage(uid, text, audioData = "", media = null) {
     if (!currentUser || !userData) return;
   
-    if (!text && !audioData) return;
+    if (!text && !audioData && !media) return;
   
     const chatId = chatIdFor(uid);
     const chatRef = db.collection("chats").doc(chatId);
@@ -1025,7 +1173,9 @@ const firebaseConfig = {
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       };
   
-      if (audioData) {
+      if (media) {
+        Object.assign(message, media);
+      } else if (audioData) {
         message.audioData = audioData;
       } else {
         message.text = text;
@@ -1033,9 +1183,11 @@ const firebaseConfig = {
   
       await chatRef.collection("messages").add(message);
       playSound("message");
+      return true;
   
     } catch (error) {
       alert("Message could not be sent: " + error.message);
+      return false;
     }
   }
   
@@ -1153,6 +1305,10 @@ const firebaseConfig = {
     addVoiceControls(compose, async audioData => {
       await sendPublicMessage("", audioData);
     });
+
+    addMediaControls(compose, async media => {
+      return await sendPublicMessage("", "", media);
+    });
   
     compose.addEventListener("submit", async event => {
       event.preventDefault();
@@ -1263,9 +1419,9 @@ const firebaseConfig = {
      SEND PUBLIC MESSAGE
   ========================================= */
   
-  async function sendPublicMessage(text, audioData = "") {
+  async function sendPublicMessage(text, audioData = "", media = null) {
     if (!currentUser || !userData) return;
-    if (!text && !audioData) return;
+    if (!text && !audioData && !media) return;
   
     try {
       const message = {
@@ -1275,7 +1431,9 @@ const firebaseConfig = {
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       };
   
-      if (audioData) {
+      if (media) {
+        Object.assign(message, media);
+      } else if (audioData) {
         message.audioData = audioData;
       } else {
         message.text = text;
@@ -1287,10 +1445,12 @@ const firebaseConfig = {
         .add(message);
   
       playSound("message");
+      return true;
   
     } catch (error) {
       console.error(error);
       alert("Public message could not be sent: " + error.message);
+      return false;
     }
   }
   
