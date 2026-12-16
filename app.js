@@ -1612,10 +1612,10 @@ const firebaseConfig = {
   ========================================= */
   
   function setTheme(theme) {
-    const valid = ["msn", "yahoo", "xp", "silver"];
+    const valid = ["msn", "yahoo", "xp", "silver", "win8"];
     if (!valid.includes(theme)) return;
   
-    document.body.classList.remove("theme-yahoo", "theme-xp", "theme-silver");
+    document.body.classList.remove("theme-yahoo", "theme-xp", "theme-silver", "theme-win8");
   
     if (theme !== "msn") {
       document.body.classList.add("theme-" + theme);
@@ -1626,7 +1626,7 @@ const firebaseConfig = {
   }
   
   function applySettings() {
-    setTheme(settings.theme || "msn");
+    setTheme(settings.theme || "win8");
     $("soundToggle").checked = settings.sound !== false;
   }
   
