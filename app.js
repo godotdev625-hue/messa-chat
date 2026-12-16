@@ -777,6 +777,22 @@ const firebaseConfig = {
   }
   
 
+  function getSupportedVideoType(file) {
+    const name = (file?.name || "").toLowerCase();
+    const extension = name.includes(".") ? name.split(".").pop() : "";
+    const mime = (file?.type || "").toLowerCase();
+    const byExtension = {
+      mp4: "video/mp4",
+      "3gp": "video/3gpp",
+      "3g2": "video/3gpp2"
+    };
+
+    // Some browsers report an empty or generic MIME type for 3GP files.
+    if (byExtension[extension]) return byExtension[extension];
+    if (ALLOWED_VIDEO_TYPES.includes(mime)) return mime;
+    return "";
+  }
+
   function addMediaControls(compose, sendVideo) {
     const input = document.createElement("input");
     input.type = "file";
@@ -799,8 +815,9 @@ const firebaseConfig = {
       const file = input.files && input.files[0];
       if (!file) return;
 
-      if (!ALLOWED_VIDEO_TYPES.includes(file.type.toLowerCase())) {
-        alert("Format tidak didukung. Pilih video MP4 atau 3GP.");
+      const videoType = getSupportedVideoType(file);
+      if (!videoType) {
+        alert("Format tidak didukung. Pilih video MP4, 3GP, atau 3G2.");
         input.value = "";
         return;
       }
@@ -815,11 +832,11 @@ const firebaseConfig = {
       status.textContent = "Mengunggah video...";
 
       try {
-        const uploaded = await uploadVideoToB2(file);
+        const uploaded = await uploadVideoToB2(file, videoType);
         const sent = await sendVideo({
           videoObjectKey: uploaded.objectKey,
           videoName: file.name.slice(0, 180),
-          videoType: file.type.toLowerCase(),
+          videoType,
           videoSize: file.size
         });
         if (sent === false) {
@@ -863,10 +880,14 @@ const firebaseConfig = {
     return data;
   }
 
-  async function uploadVideoToB2(file) {
+  async function uploadVideoToB2(file, contentType = getSupportedVideoType(file)) {
+    if (!contentType || !ALLOWED_VIDEO_TYPES.includes(contentType)) {
+      throw new Error("Tipe video tidak didukung.");
+    }
+
     const signed = await mediaWorkerRequest("/create-upload", {
       size: file.size,
-      contentType: file.type.toLowerCase()
+      contentType
     });
     if (!signed.uploadUrl || !signed.objectKey) {
       throw new Error("Worker tidak memberikan alamat upload.");
@@ -874,7 +895,7 @@ const firebaseConfig = {
 
     const response = await fetch(signed.uploadUrl, {
       method: "PUT",
-      headers: { "Content-Type": file.type.toLowerCase() },
+      headers: { "Content-Type": contentType },
       body: file
     });
     if (!response.ok) {
@@ -1604,7 +1625,12 @@ const firebaseConfig = {
   ========================================= */
   
   function toggleStart() {
-    $("startMenu").classList.toggle("hidden");
+    const menu = $("startMenu");
+    if (!menu) return;
+
+    const willOpen = menu.classList.contains("hidden");
+    menu.classList.toggle("hidden", !willOpen);
+    menu.classList.toggle("show", willOpen);
   }
   
   /* =========================================
