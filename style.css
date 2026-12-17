@@ -2864,3 +2864,41 @@ body.mobile-mode .login-box { width:min(100%,420px) !important; margin:auto !imp
   body.mobile-mode .chat-window { animation:messaMobileIn .16s ease-out; }
   @keyframes messaMobileIn { from { transform:translateX(18px); opacity:.7; } to { transform:translateX(0); opacity:1; } }
 }
+
+
+/* =========================================================
+   MESSA — FULL-SCREEN WINDOWS 8.1 START + UI SOUNDS
+   Start opens edge-to-edge; explicit exit returns to desktop.
+========================================================= */
+body.theme-win8 .metro-start-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  z-index: 5000 !important;
+  box-sizing: border-box !important;
+  padding: clamp(24px, 5vh, 58px) clamp(18px, 6vw, 88px) 28px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+body.theme-win8 .metro-start-screen.hidden { display: none !important; }
+body.theme-win8.start-screen-open .taskbar {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.theme-win8 .metro-start-footer button {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  min-height: 46px !important; padding: 0 20px !important;
+  color: #fff !important; background: #005a9e !important;
+  border: 2px solid rgba(255,255,255,.8) !important;
+  font-size: 14px !important; font-weight: 600 !important; cursor: pointer;
+}
+body.theme-win8 .metro-start-footer button:hover { background: #004578 !important; }
+body.theme-win8 .metro-start-footer button:focus-visible,
+body.theme-win8 .start-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  body.theme-win8 .metro-start-screen { inset: 0 !important; height: 100dvh !important; padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) !important; }
+  body.theme-win8 .metro-start-footer { flex-direction: column; align-items: stretch; }
+  body.theme-win8 .metro-start-footer button { width: 100% !important; min-height: 48px !important; }
+}
