@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Messa - Instant Messaging Since 2000</title>
-  <link rel="stylesheet" href="style.css?v=windows81-fix-4">
+  <link rel="stylesheet" href="style.css?v=messa-windows81-hybrid-5">
 </head>
 <body class="theme-win8">
   <section id="loginScreen" class="login-screen">
@@ -159,11 +159,7 @@
         <h2>Appearance</h2>
         <label>Choose Messenger Theme</label>
         <div class="theme-grid">
-          <button onclick="setTheme('msn')"><span class="theme-preview msn-preview"></span>MSN Blue</button>
-          <button onclick="setTheme('yahoo')"><span class="theme-preview yahoo-preview"></span>Yahoo Purple</button>
-          <button onclick="setTheme('xp')"><span class="theme-preview xp-preview"></span>Windows XP</button>
-          <button onclick="setTheme('silver')"><span class="theme-preview silver-preview"></span>Silver</button>
-          <button onclick="setTheme('win8')"><span class="theme-preview win8-preview"></span>Windows 8</button>
+          <button class="theme-choice-active" onclick="setTheme('win8')"><span class="theme-preview win8-preview"></span>Windows 8.1 Metro <strong>✓ Active</strong></button>
         </div>
         <hr>
         <h2>Sound Settings</h2>
@@ -195,17 +191,25 @@
 
     <div id="chatWindows"></div>
 
-    <div id="startMenu" class="start-menu hidden">
-      <div class="start-header">💬 Messa Messenger</div>
-      <button onclick="openWindow('messengerWindow');toggleStart()">💬 Messenger</button>
-      <button onclick="openWindow('profileWindow');toggleStart()">👤 My Profile</button>
-      <button onclick="openWindow('settingsWindow');toggleStart()">⚙️ Settings</button>
-      <hr>
-      <button onclick="logout()">🚪 Log Off</button>
-    </div>
+    <section id="startMenu" class="start-menu metro-start-screen hidden" aria-label="Messa Start Screen">
+      <header class="metro-start-header">
+        <div><div class="metro-eyebrow">START</div><h1>Messa</h1><p>Stay connected with your friends.</p></div>
+        <div class="metro-account"><span class="metro-account-icon">👤</span><span id="startScreenUser">Your account</span><button onclick="logout()" title="Sign out">↪</button></div>
+      </header>
+      <div class="metro-section-title">MESSA</div>
+      <div class="metro-tiles">
+        <button class="metro-tile tile-messenger" onclick="openWindow('messengerWindow');toggleStart()"><span class="metro-tile-icon">💬</span><strong>Messenger</strong><small>Private & public chats</small></button>
+        <button class="metro-tile tile-profile" onclick="openWindow('profileWindow');toggleStart()"><span class="metro-tile-icon">👤</span><strong>My Profile</strong><small>Photo and status</small></button>
+        <button class="metro-tile tile-settings" onclick="openWindow('settingsWindow');toggleStart()"><span class="metro-tile-icon">⚙</span><strong>Settings</strong><small>Personalize Messa</small></button>
+        <button class="metro-tile tile-about" onclick="openWindow('aboutWindow');toggleStart()"><span class="metro-tile-icon">ⓘ</span><strong>About</strong><small>Messa version 2.0</small></button>
+        <button class="metro-tile tile-public" onclick="openWindow('messengerWindow');toggleStart();setTimeout(()=>document.querySelector('.public-room-button, #publicRoomButton')?.click(),150)"><span class="metro-tile-icon">◎</span><strong>Public Room</strong><small>Chat with everyone</small></button>
+        <button class="metro-tile tile-signout" onclick="logout()"><span class="metro-tile-icon">⏻</span><strong>Sign out</strong><small>End this session</small></button>
+      </div>
+      <footer class="metro-start-footer"><span>Windows 8.1 inspired interface</span><button onclick="toggleStart()">Back to desktop ×</button></footer>
+    </section>
 
     <footer class="taskbar">
-      <button class="start-button" onclick="toggleStart()">🪟 Start</button>
+      <button class="start-button" onclick="toggleStart()"><span class="start-mark">▦</span> Start</button>
       <div id="taskbarApps" class="taskbar-apps"></div>
       <div class="system-tray">
         <span>🔊</span>
@@ -218,6 +222,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="app.js?v=windows81-fix-4"></script>
+  <script src="app.js?v=messa-windows81-hybrid-5"></script>
 </body>
 </html>
