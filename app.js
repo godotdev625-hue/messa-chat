@@ -487,6 +487,8 @@ const firebaseConfig = {
   
     $("sidebarUsername").textContent =
       userData.displayName || userData.username;
+    const startUser = $("startScreenUser");
+    if (startUser) startUser.textContent = userData.displayName || userData.username || "Your account";
   
     makeAvatar($("sidebarAvatar"), userData.photoData, userData.avatar);
     $("statusSelect").value = userData.status || "online";
@@ -1637,28 +1639,19 @@ const firebaseConfig = {
      THEMES
   ========================================= */
   
-  function setTheme(theme) {
-    const valid = ["msn", "yahoo", "xp", "silver", "win8"];
-    if (!valid.includes(theme)) return;
-  
-    document.body.classList.remove("theme-yahoo", "theme-xp", "theme-silver", "theme-win8");
-  
-    if (theme !== "msn") {
-      document.body.classList.add("theme-" + theme);
-    }
-  
-    settings.theme = theme;
+  function setTheme(theme = "win8") {
+    // Messa now uses one consistent Windows 8.1 Metro interface.
+    document.body.classList.remove("theme-yahoo", "theme-xp", "theme-silver");
+    document.body.classList.add("theme-win8");
+    settings.theme = "win8";
     saveSettings();
   }
   
   function applySettings() {
-    // One-time migration: older Messa builds could leave Windows XP saved.
-    // The requested default is Windows 8.1, so migrate the old XP setting.
-    if (!settings.theme || settings.theme === "xp") {
-      settings.theme = "win8";
-      saveSettings();
-    }
-    setTheme(settings.theme);
+    // Replace any previously saved XP/MSN/Yahoo theme with Windows 8.1.
+    settings.theme = "win8";
+    saveSettings();
+    setTheme("win8");
     $("soundToggle").checked = settings.sound !== false;
   }
   
@@ -1732,4 +1725,3 @@ const firebaseConfig = {
   
   updateClock();
   showAuth("login");
-  
