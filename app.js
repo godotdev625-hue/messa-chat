@@ -942,28 +942,49 @@ const firebaseConfig = {
     return [currentUser.uid, uid].sort().join("_");
   }
   
-  function openChat(uid) {
+  async function openChat(uid) {
     if (!currentUser) return;
   
     const contact = contacts.find(item => item.uid === uid);
     if (!contact) return;
-  
+
+    if (uid === currentUser.uid) return;
+
     selectedContact = uid;
-  
+
     const windowId = "chat_" + uid;
     let chatWindow = $(windowId);
-  
+
     if (!chatWindow) {
       createChatWindow(contact);
       chatWindow = $(windowId);
     }
-  
+
     minimizedWindows.delete(windowId);
     chatWindow.classList.remove("hidden");
-  
     renderContacts();
     openWindow(windowId);
-    listenToMessages(uid);
+
+    // Create the parent chat document before subscribing to its messages.
+    // Firestore Rules use chats/{chatId}.members to authorize message reads.
+    try {
+      const chatRef = db.collection("chats").doc(chatIdFor(uid));
+      await chatRef.set({
+        members: [currentUser.uid, uid].sort(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+
+      listenToMessages(uid);
+    } catch (error) {
+      console.error("Could not initialize private chat:", error);
+      const container = $("messages_" + uid);
+      if (container) {
+        container.innerHTML = "";
+        const notice = document.createElement("p");
+        notice.textContent = "Chat gagal dibuka: " + error.message;
+        container.appendChild(notice);
+      }
+    }
   }
   
   function createChatWindow(contact) {
@@ -1772,3 +1793,4 @@ const firebaseConfig = {
   
   updateClock();
   showAuth("login");
+  
