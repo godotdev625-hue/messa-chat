@@ -1660,13 +1660,18 @@ const firebaseConfig = {
      START MENU
   ========================================= */
   
-  function toggleStart() {
+  function toggleStart(force) {
     const menu = $("startMenu");
     if (!menu) return;
 
-    const willOpen = menu.classList.contains("hidden");
+    const willOpen = typeof force === "boolean"
+      ? force
+      : menu.classList.contains("hidden");
+
     menu.classList.toggle("hidden", !willOpen);
     menu.classList.toggle("show", willOpen);
+    document.body.classList.toggle("start-screen-open", willOpen);
+    playSound(willOpen ? "startOpen" : "startClose");
   }
   
   /* =========================================
@@ -1702,44 +1707,45 @@ const firebaseConfig = {
   
   function playSound(type = "message") {
     if (settings.sound === false) return;
-  
+
     try {
       const AudioClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioClass) return;
-  
+
       audioContext ||= new AudioClass();
-  
-      if (audioContext.state === "suspended") {
-        audioContext.resume();
-      }
-  
-      const notes = type === "status" ? [660] : [660, 880];
-  
-      notes.forEach((frequency, index) => {
+      if (audioContext.state === "suspended") audioContext.resume();
+
+      // Original synthesized interface tones inspired by classic Windows UI sounds.
+      // No copyrighted Windows sound recordings are embedded.
+      const patterns = {
+        startOpen:  [{ f: 523, d: 0.07, t: 0 }, { f: 784, d: 0.10, t: 0.065 }],
+        startClose: [{ f: 784, d: 0.06, t: 0 }, { f: 523, d: 0.09, t: 0.055 }],
+        message:    [{ f: 660, d: 0.09, t: 0 }, { f: 880, d: 0.12, t: 0.10 }],
+        status:     [{ f: 740, d: 0.10, t: 0 }],
+        error:      [{ f: 240, d: 0.16, t: 0 }],
+        startup:    [{ f: 392, d: 0.10, t: 0 }, { f: 523, d: 0.10, t: 0.11 }, { f: 659, d: 0.16, t: 0.22 }]
+      };
+      const notes = patterns[type] || patterns.message;
+
+      notes.forEach(note => {
         const oscillator = audioContext.createOscillator();
         const gain = audioContext.createGain();
-  
+        const at = audioContext.currentTime + note.t;
         oscillator.type = "sine";
-        oscillator.frequency.value = frequency;
-  
-        const start = audioContext.currentTime + index * 0.13;
-  
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.12, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
-  
+        oscillator.frequency.setValueAtTime(note.f, at);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(0.075, at + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + note.d);
         oscillator.connect(gain);
         gain.connect(audioContext.destination);
-  
-        oscillator.start(start);
-        oscillator.stop(start + 0.2);
+        oscillator.start(at);
+        oscillator.stop(at + note.d + 0.015);
       });
-  
     } catch (error) {
       console.warn("Sound unavailable:", error);
     }
   }
-  
+
   /* =========================================
      CLOCK
   ========================================= */
@@ -1753,6 +1759,13 @@ const firebaseConfig = {
   
   setInterval(updateClock, 1000);
   
+  // Escape closes the full-screen Start Screen, just like leaving Windows Start.
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !$("startMenu")?.classList.contains("hidden")) {
+      toggleStart(false);
+    }
+  });
+
   /* =========================================
      INITIALIZATION
   ========================================= */
