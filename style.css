@@ -2483,3 +2483,210 @@ body.theme-win8 button:focus-visible{outline:2px solid #0078d7;outline-offset:1p
  body.theme-win8 .start-menu{bottom:50px}
 }
 @media(max-width:420px){body.theme-win8 .sidebar{width:42%;min-width:112px}body.theme-win8 .user-card{padding:10px 8px;gap:7px}body.theme-win8 .avatar{width:36px;height:36px;min-width:36px;font-size:19px}body.theme-win8 .user-info strong{font-size:13px}body.theme-win8 .contact-item{gap:6px;padding:7px 4px}body.theme-win8 .contact-avatar{width:32px;height:32px;min-width:32px}body.theme-win8 .welcome-art{width:66px;height:66px;font-size:34px}body.theme-win8 .welcome-panel h2{font-size:18px}}
+
+
+/* =========================================================
+   MESSA WINDOWS 8.1 HYBRID — FINAL DESIGN LAYER
+   Flat Metro desktop + full Start Screen + modern messenger.
+   Existing Firebase/chat/media hooks and element IDs retained.
+========================================================= */
+:root {
+  --metro-blue: #0078d7;
+  --metro-cyan: #00a4ef;
+  --metro-dark: #005a9e;
+  --metro-ink: #202020;
+  --metro-muted: #666;
+  --metro-line: #dedede;
+  --metro-panel: #f2f2f2;
+}
+html, body { font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif !important; }
+body.theme-win8 { background: #0878b9 !important; color: var(--metro-ink); }
+button, input, select, textarea { font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif !important; }
+button { border-radius: 0 !important; box-shadow: none !important; }
+
+/* Desktop wallpaper: clean Windows 8.1 blue, not XP gradients. */
+body.theme-win8 .desktop {
+  inset: 0; padding: 0 0 48px !important; overflow: hidden;
+  background: #0878b9 !important;
+  background-image:
+    linear-gradient(135deg, transparent 0 58%, rgba(0,35,78,.10) 58% 72%, transparent 72%),
+    linear-gradient(45deg, transparent 0 68%, rgba(255,255,255,.055) 68% 82%, transparent 82%),
+    linear-gradient(120deg, #0878b9 0%, #006eaa 55%, #07558e 100%) !important;
+}
+body.theme-win8 .desktop:before {
+  content: "Messa"; position: absolute; right: 5vw; bottom: 8vh;
+  color: rgba(255,255,255,.10); font-size: clamp(76px, 15vw, 190px);
+  font-weight: 200; letter-spacing: -8px; pointer-events: none;
+}
+/* Metro Start screen replaces the old small XP-style popup. */
+body.theme-win8 .desktop-icons { display: none !important; }
+body.theme-win8 .metro-start-screen {
+  position: absolute !important; z-index: 900 !important; inset: 0 0 48px 0 !important;
+  display: flex; flex-direction: column; overflow: auto;
+  padding: clamp(24px, 5vw, 64px) clamp(22px, 7vw, 96px) 24px !important;
+  color: #fff; background: #0878b9 !important; border: 0 !important;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+body.theme-win8 .metro-start-screen.hidden { display: none !important; }
+body.theme-win8 .metro-start-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+  width: min(1120px, 100%); margin: 0 auto 34px;
+}
+body.theme-win8 .metro-eyebrow { margin-bottom: 4px; font-size: 13px; letter-spacing: 2px; opacity: .8; }
+body.theme-win8 .metro-start-header h1 { margin: 0; font-size: clamp(36px, 5vw, 54px); line-height: 1.05; font-weight: 200; letter-spacing: -1.5px; }
+body.theme-win8 .metro-start-header p { margin: 8px 0 0; color: rgba(255,255,255,.82); font-size: 14px; }
+body.theme-win8 .metro-account { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(0,0,0,.12); font-size: 13px; }
+body.theme-win8 .metro-account-icon { display: grid; place-items: center; width: 32px; height: 32px; background: rgba(255,255,255,.2); font-size: 20px; }
+body.theme-win8 .metro-account button { width: 34px; height: 32px; margin-left: 8px; color: #fff; background: transparent; border: 0; font-size: 20px; }
+body.theme-win8 .metro-account button:hover { background: rgba(255,255,255,.16); }
+body.theme-win8 .metro-section-title { width: min(1120px, 100%); margin: 0 auto 12px; color: rgba(255,255,255,.78); font-size: 12px; letter-spacing: 1.8px; }
+body.theme-win8 .metro-tiles {
+  display: grid; grid-template-columns: repeat(4, minmax(135px, 190px));
+  grid-auto-rows: 142px; gap: 8px; width: min(1120px, 100%); margin: 0 auto;
+}
+body.theme-win8 .metro-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  min-width: 0; padding: 14px; color: #fff; text-align: left; border: 0 !important;
+  transition: filter .12s ease, transform .12s ease; overflow: hidden;
+}
+body.theme-win8 .metro-tile:hover { filter: brightness(1.12); }
+body.theme-win8 .metro-tile:active { transform: scale(.985); }
+body.theme-win8 .metro-tile-icon { position: absolute; top: 13px; left: 14px; font-size: 31px; line-height: 1; }
+body.theme-win8 .metro-tile strong { font-size: 17px; font-weight: 400; }
+body.theme-win8 .metro-tile small { margin-top: 4px; color: rgba(255,255,255,.82); font-size: 11px; }
+body.theme-win8 .tile-messenger { grid-column: span 2; grid-row: span 2; background: #0078d7; }
+body.theme-win8 .tile-messenger .metro-tile-icon { top: 24px; left: 24px; font-size: 58px; }
+body.theme-win8 .tile-messenger strong { font-size: 25px; }
+body.theme-win8 .tile-profile { background: #00a4ef; }
+body.theme-win8 .tile-settings { background: #647d8c; }
+body.theme-win8 .tile-about { background: #008a9b; }
+body.theme-win8 .tile-public { background: #68217a; }
+body.theme-win8 .tile-signout { background: #525252; }
+body.theme-win8 .metro-start-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  width: min(1120px, 100%); margin: auto auto 0; padding-top: 26px;
+  color: rgba(255,255,255,.65); font-size: 11px;
+}
+body.theme-win8 .metro-start-footer button { padding: 8px 12px; color: #fff; background: rgba(0,0,0,.16); border: 0; }
+body.theme-win8 .metro-start-footer button:hover { background: rgba(0,0,0,.28); }
+
+/* Modern Windows 8.1 application frame. */
+body.theme-win8 .window {
+  border: 1px solid rgba(0,0,0,.20) !important; border-radius: 0 !important;
+  background: #fff !important; box-shadow: 0 12px 32px rgba(0,0,0,.24) !important;
+}
+body.theme-win8 .messenger-window {
+  left: 50% !important; top: 50% !important; transform: translate(-50%, -50%);
+  width: min(1040px, calc(100vw - 80px)) !important;
+  height: min(680px, calc(100vh - 92px)) !important;
+  max-width: none !important; max-height: none !important;
+}
+body.theme-win8 .titlebar {
+  min-height: 42px !important; height: 42px !important; padding: 0 0 0 16px !important;
+  color: #333 !important; background: #fff !important; border: 0 !important;
+  border-bottom: 1px solid #e5e5e5 !important; font-size: 14px; font-weight: 600;
+}
+body.theme-win8 .window-controls { height: 42px; gap: 0 !important; }
+body.theme-win8 .window-controls button {
+  width: 44px !important; height: 42px !important; padding: 0 !important;
+  color: #444 !important; background: #fff !important; border: 0 !important;
+  border-radius: 0 !important; font-size: 15px !important; font-weight: 400 !important;
+}
+body.theme-win8 .window-controls button:hover { background: #e5e5e5 !important; }
+body.theme-win8 .window-controls button.close-btn:hover { color: #fff !important; background: #e81123 !important; }
+body.theme-win8 .messenger-content { flex: 1; min-height: 0; background: #fff; }
+body.theme-win8 .sidebar {
+  width: 290px !important; min-width: 250px !important; padding: 0 !important;
+  background: #f2f2f2 !important; border-right: 1px solid #ddd !important;
+}
+body.theme-win8 .user-card { min-height: 94px; padding: 16px !important; background: #0078d7 !important; color: #fff; }
+body.theme-win8 .avatar { width: 48px; height: 48px; min-width: 48px; border: 2px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(255,255,255,.18); }
+body.theme-win8 .user-info strong { color: #fff; font-size: 16px; font-weight: 400; }
+body.theme-win8 #statusSelect { max-width: 135px; padding: 4px 6px; color: #fff; background: rgba(0,0,0,.15); border: 1px solid rgba(255,255,255,.35); border-radius: 0; }
+body.theme-win8 #statusSelect option { color: #222; background: #fff; }
+body.theme-win8 .sidebar-heading { padding: 16px 14px 9px; color: #555; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+body.theme-win8 .sidebar-heading button { width: 30px; height: 30px; color: #fff; background: #0078d7; border: 0; font-size: 21px; }
+body.theme-win8 .search-input { height: 38px; margin: 0 12px 10px; padding: 8px 10px; border: 1px solid #c8c8c8; border-radius: 0; background: #fff; }
+body.theme-win8 .contact-list { flex: 1; min-height: 0; padding: 0 7px 8px; overflow: auto; }
+body.theme-win8 .contact-item { min-height: 62px; margin: 2px 0; padding: 8px; background: transparent; border: 1px solid transparent; border-radius: 0; }
+body.theme-win8 .contact-item:hover { background: #e5f3fb; border-color: #d1eafa; }
+body.theme-win8 .contact-item.selected { padding-left: 6px; background: #d9effb; border-left: 3px solid #0078d7; }
+body.theme-win8 .contact-avatar { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; background: #dceef7; }
+body.theme-win8 .contact-details strong { font-size: 14px; font-weight: 600; }
+body.theme-win8 .contact-details small { color: #777; font-size: 11px; }
+body.theme-win8 .sidebar-bottom { gap: 0; padding: 6px; background: #e8e8e8; border-top: 1px solid #d6d6d6; }
+body.theme-win8 .sidebar-bottom button { flex: 1; min-width: 0; padding: 9px 3px; color: #444; background: transparent; border: 0; font-size: 11px; }
+body.theme-win8 .sidebar-bottom button:hover { color: #005a9e; background: #d5edf9; }
+body.theme-win8 .welcome-panel { background: #fff !important; }
+body.theme-win8 .welcome-art { width: 88px; height: 88px; margin-bottom: 22px; color: #fff; background: #0078d7; border-radius: 0; box-shadow: 9px 9px 0 #d9effb; }
+body.theme-win8 .welcome-panel h2 { color: #333; font-size: 30px; font-weight: 300; }
+body.theme-win8 .welcome-panel p { color: #777; }
+body.theme-win8 .welcome-tip { padding: 10px 14px; color: #39718e; background: #f0f8fc; border-left: 3px solid #00a4ef; }
+body.theme-win8 .messenger-statusbar { height: 28px; background: #f3f3f3; border-top: 1px solid #ddd; color: #777; }
+
+/* Chat layout and actual message classes generated by app.js. */
+body.theme-win8 .chat-window { width: min(590px, calc(100vw - 32px)); height: min(620px, calc(100vh - 90px)); background: #fff; }
+body.theme-win8 .chat-header { min-height: 56px; padding: 10px 16px; color: #fff; background: #0078d7; border: 0; }
+body.theme-win8 .chat-messages { display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #fff; }
+body.theme-win8 .message { max-width: 78%; padding: 10px 13px; border-radius: 0 !important; line-height: 1.45; overflow-wrap: anywhere; }
+body.theme-win8 .message.mine { align-self: flex-end; color: #17384a; background: #dff3fb; border-left: 3px solid #00a4ef; }
+body.theme-win8 .message.theirs { align-self: flex-start; color: #333; background: #f1f1f1; border-left: 3px solid #c8c8c8; }
+body.theme-win8 .message strong { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; opacity: .7; }
+body.theme-win8 .message small { display: block; margin-top: 5px; color: #777; font-size: 10px; text-align: right; }
+body.theme-win8 .chat-compose { gap: 7px; padding: 10px; background: #f2f2f2; border-top: 1px solid #ddd; }
+body.theme-win8 .chat-compose input, body.theme-win8 .chat-compose textarea { min-height: 38px; padding: 8px 10px; border: 1px solid #c8c8c8; border-radius: 0; background: #fff; }
+body.theme-win8 .chat-compose button { min-height: 38px; padding: 0 14px; color: #fff; background: #0078d7; border: 0; border-radius: 0; }
+body.theme-win8 .chat-compose button:hover { background: #005a9e; }
+body.theme-win8 .message-video { max-width: 100%; }
+
+/* Login, profile, settings and taskbar use the same flat Metro language. */
+body.theme-win8 .login-screen { background: linear-gradient(135deg,#0878b9,#005a9e) !important; }
+body.theme-win8 .login-box { border: 0; border-radius: 0 !important; box-shadow: 0 16px 42px rgba(0,0,0,.24); }
+body.theme-win8 .login-box button { border-radius: 0 !important; box-shadow: none; }
+body.theme-win8 .window-body { background: #fff !important; }
+body.theme-win8 .window-body input:not([type=checkbox]) { border-radius: 0; }
+body.theme-win8 .primary-btn { color: #fff; background: #0078d7; border: 0; border-radius: 0; }
+body.theme-win8 .secondary-btn { color: #0078d7; background: #fff; border: 1px solid #0078d7; border-radius: 0; }
+body.theme-win8 .taskbar {
+  position: absolute; z-index: 1200; left: 0; right: 0; bottom: 0; height: 48px;
+  display: flex; align-items: center; gap: 7px; padding: 4px 8px;
+  background: #202a33 !important; border: 0 !important; border-top: 1px solid rgba(255,255,255,.18);
+  box-shadow: none !important;
+}
+body.theme-win8 .start-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 88px; height: 38px; padding: 0 14px; color: #fff !important;
+  background: #0078d7 !important; border: 0 !important; border-radius: 0 !important;
+  font-size: 13px; font-weight: 600;
+}
+body.theme-win8 .start-button:hover { background: #1598e5 !important; }
+body.theme-win8 .start-mark { font-size: 18px; line-height: 1; }
+body.theme-win8 .taskbar-app { height: 36px; color: #fff; background: rgba(255,255,255,.08); border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+body.theme-win8 .taskbar-app.active, body.theme-win8 .taskbar-app:hover { background: #075f99; border-bottom-color: #00a4ef; }
+body.theme-win8 .system-tray { color: #fff; background: transparent; border: 0; }
+
+@media (max-width: 760px) {
+  body.theme-win8 .metro-start-screen { inset: 0 0 44px 0 !important; padding: 22px 16px 16px !important; }
+  body.theme-win8 .metro-start-header { flex-direction: column; margin-bottom: 22px; }
+  body.theme-win8 .metro-account { align-self: stretch; }
+  body.theme-win8 .metro-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 118px; }
+  body.theme-win8 .tile-messenger { grid-column: span 2; grid-row: span 1; }
+  body.theme-win8 .tile-messenger .metro-tile-icon { top: 14px; left: 15px; font-size: 34px; }
+  body.theme-win8 .metro-start-footer { margin-top: 24px; }
+  body.theme-win8 .messenger-window { left: 5px !important; top: 5px !important; transform: none !important; width: calc(100vw - 10px) !important; height: calc(100vh - 58px) !important; }
+  body.theme-win8 .sidebar { width: 40% !important; min-width: 118px !important; }
+  body.theme-win8 .sidebar-bottom { flex-wrap: wrap; }
+  body.theme-win8 .sidebar-bottom button { font-size: 10px; }
+  body.theme-win8 .taskbar { height: 44px; }
+  body.theme-win8 .chat-window { left: 5px !important; top: 5px !important; width: calc(100vw - 10px) !important; height: calc(100vh - 58px) !important; }
+}
+@media (max-width: 420px) {
+  body.theme-win8 .metro-tiles { grid-auto-rows: 105px; gap: 6px; }
+  body.theme-win8 .metro-tile { padding: 10px; }
+  body.theme-win8 .metro-tile strong { font-size: 14px; }
+  body.theme-win8 .metro-tile small { font-size: 10px; }
+  body.theme-win8 .metro-account { font-size: 11px; }
+  body.theme-win8 .sidebar { width: 43% !important; min-width: 108px !important; }
+  body.theme-win8 .user-card { padding: 9px 7px !important; gap: 7px; }
+  body.theme-win8 .avatar { width: 34px; height: 34px; min-width: 34px; }
+}
