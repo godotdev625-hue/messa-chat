@@ -20,6 +20,19 @@ const firebaseConfig = {
   const auth = firebase.auth();
   const db = firebase.firestore();
   const $ = id => document.getElementById(id);
+
+  /* Automatic desktop / tablet / mobile layout detection. */
+  function detectMessaLayout() {
+    const width = window.innerWidth || document.documentElement.clientWidth;
+    const mobile = width <= 760;
+    const tablet = width > 760 && width <= 1024;
+    document.body.classList.toggle("mobile-mode", mobile);
+    document.body.classList.toggle("tablet-mode", tablet);
+    if (!mobile) document.body.classList.remove("mobile-chat-open");
+  }
+  detectMessaLayout();
+  window.addEventListener("resize", detectMessaLayout, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(detectMessaLayout, 120), { passive: true });
   
   const STORAGE = { settings: "messa_settings" };
 
@@ -1491,7 +1504,22 @@ const firebaseConfig = {
     zIndex++;
     win.style.zIndex = zIndex;
     activeWindow = id;
-  
+
+    if (document.body.classList.contains("mobile-mode") &&
+        (id.startsWith("chat_") || id === "publicRoomWindow")) {
+      document.body.classList.add("mobile-chat-open");
+      const header = win.querySelector(".chat-header");
+      if (header && !header.querySelector(".mobile-chat-back")) {
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "mobile-chat-back";
+        back.setAttribute("aria-label", "Kembali ke daftar chat");
+        back.textContent = "‹";
+        back.addEventListener("click", () => closeWindow(id));
+        header.insertBefore(back, header.firstChild);
+      }
+    }
+
     updateTaskbar();
   }
   
@@ -1518,7 +1546,13 @@ const firebaseConfig = {
     }
   
     if (activeWindow === id) activeWindow = null;
-  
+
+    if (id.startsWith("chat_") || id === "publicRoomWindow") {
+      const anotherOpenChat = Array.from(document.querySelectorAll(".chat-window"))
+        .some(chat => chat.id !== id && !chat.classList.contains("hidden"));
+      if (!anotherOpenChat) document.body.classList.remove("mobile-chat-open");
+    }
+
     updateTaskbar();
   }
   
