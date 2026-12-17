@@ -877,7 +877,11 @@ const firebaseConfig = {
 
   async function mediaWorkerRequest(path, body) {
     if (!currentUser) throw new Error("Silakan login terlebih dahulu.");
-    const token = await currentUser.getIdToken();
+
+    // Paksa Firebase menerbitkan token ID terbaru sebelum meminta URL B2.
+    // Ini mencegah token lama/kedaluwarsa dikirim ke Cloudflare Worker.
+    const token = await currentUser.getIdToken(true);
+    if (!token) throw new Error("Firebase tidak berhasil menerbitkan token login. Keluar lalu login kembali.");
 
     const response = await fetch(MEDIA_WORKER_URL + path, {
       method: "POST",
@@ -890,7 +894,11 @@ const firebaseConfig = {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(data.error || "Worker media tidak merespons dengan benar.");
+      const detail = data.error || data.message || "Worker media tidak merespons dengan benar.";
+      if (response.status === 401 || response.status === 403) {
+        throw new Error("Worker menolak token Firebase (HTTP " + response.status + "): " + detail + ". Jika baru mengganti konfigurasi Firebase, periksa FIREBASE_WEB_API_KEY di Cloudflare Worker dan pastikan project ID sama.");
+      }
+      throw new Error(detail + " (HTTP " + response.status + ")");
     }
     return data;
   }
@@ -1793,4 +1801,3 @@ const firebaseConfig = {
   
   updateClock();
   showAuth("login");
-  
