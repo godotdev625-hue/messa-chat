@@ -2690,3 +2690,177 @@ body.theme-win8 .system-tray { color: #fff; background: transparent; border: 0; 
   body.theme-win8 .user-card { padding: 9px 7px !important; gap: 7px; }
   body.theme-win8 .avatar { width: 34px; height: 34px; min-width: 34px; }
 }
+
+
+/* =========================================================
+   MESSA MOBILE EXPERIENCE — AUTOMATIC RESPONSIVE LAYOUT
+   Desktop remains Windows 8.1 Hybrid. Mobile becomes a
+   full-screen, touch-first messenger without changing Firebase.
+========================================================= */
+html { min-height:100%; -webkit-text-size-adjust:100%; }
+body.mobile-mode { overflow:hidden !important; }
+body.mobile-mode #desktop {
+  position:fixed !important; inset:0 !important; width:100vw !important;
+  height:100dvh !important; min-height:0 !important; padding:0 !important;
+  overflow:hidden !important; background:#f3f7fa !important;
+}
+body.mobile-mode .desktop-icons,
+body.mobile-mode .taskbar,
+body.mobile-mode .messenger-statusbar,
+body.mobile-mode #messengerWindow > .titlebar { display:none !important; }
+body.mobile-mode .messenger-window {
+  display:flex !important; position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important; min-width:0 !important;
+  min-height:0 !important; max-width:none !important; max-height:none !important;
+  transform:none !important; border:0 !important; border-radius:0 !important;
+  box-shadow:none !important; background:#fff !important; overflow:hidden !important;
+}
+body.mobile-mode .messenger-content {
+  display:flex !important; flex:1 1 auto !important; flex-direction:column !important;
+  min-height:0 !important; overflow:hidden !important;
+}
+body.mobile-mode .sidebar {
+  display:flex !important; flex:1 1 auto !important; flex-direction:column !important;
+  width:100% !important; min-width:0 !important; max-width:none !important;
+  min-height:0 !important; padding:0 !important; gap:0 !important;
+  overflow:hidden !important; border:0 !important; background:#fff !important;
+}
+body.mobile-mode .sidebar::before {
+  content:"Messa"; display:block; flex:0 0 auto; padding:calc(17px + env(safe-area-inset-top)) 18px 14px;
+  color:#fff; background:#0078d7; font-size:27px; line-height:1.2;
+  font-weight:300; letter-spacing:-.6px;
+}
+body.mobile-mode .user-card {
+  display:flex !important; flex:0 0 auto !important; align-items:center !important;
+  min-height:76px !important; padding:12px 16px !important; gap:12px !important;
+  background:#f1f7fb !important; border:0 !important; border-bottom:1px solid #dce8ef !important;
+}
+body.mobile-mode .avatar { width:46px !important; height:46px !important; min-width:46px !important; }
+body.mobile-mode .user-info { min-width:0; flex:1; }
+body.mobile-mode .user-info strong { font-size:16px !important; }
+body.mobile-mode #statusSelect { max-width:130px; min-height:34px; font-size:13px; }
+body.mobile-mode .sidebar-heading {
+  display:flex !important; flex:0 0 auto !important; align-items:center !important;
+  min-height:48px !important; padding:8px 16px !important; color:#0078d7 !important;
+  background:#fff !important; border:0 !important; font-size:12px !important;
+  letter-spacing:1px; font-weight:700;
+}
+body.mobile-mode .sidebar-heading button {
+  width:36px !important; height:36px !important; margin-left:auto !important;
+  color:#fff !important; background:#0078d7 !important; border:0 !important;
+  font-size:24px !important;
+}
+body.mobile-mode .search-input {
+  display:block !important; flex:0 0 auto !important; width:calc(100% - 28px) !important;
+  min-height:44px !important; margin:0 14px 10px !important; padding:0 13px !important;
+  border:1px solid #d6e1e8 !important; border-radius:0 !important;
+  background:#f6f9fb !important; font-size:15px !important;
+}
+body.mobile-mode .contact-list {
+  display:block !important; flex:1 1 auto !important; min-height:0 !important;
+  overflow-y:auto !important; overscroll-behavior:contain; padding:0 10px 12px !important;
+  background:#fff !important;
+}
+body.mobile-mode .contact-item {
+  display:flex !important; align-items:center !important; gap:12px !important;
+  min-height:72px !important; margin:0 !important; padding:10px 8px !important;
+  border:0 !important; border-bottom:1px solid #edf1f4 !important;
+  background:#fff !important; text-align:left !important;
+}
+body.mobile-mode .contact-item:active,
+body.mobile-mode .contact-item:hover,
+body.mobile-mode .contact-item.active,
+body.mobile-mode .contact-item.selected { background:#e8f5fc !important; }
+body.mobile-mode .contact-avatar { width:48px !important; height:48px !important; min-width:48px !important; }
+body.mobile-mode .contact-details { min-width:0; flex:1; }
+body.mobile-mode .contact-details strong { font-size:15px !important; }
+body.mobile-mode .contact-details small { font-size:12px !important; }
+body.mobile-mode .sidebar-bottom {
+  display:flex !important; flex:0 0 auto !important; flex-wrap:nowrap !important;
+  gap:0 !important; padding:7px 4px calc(7px + env(safe-area-inset-bottom)) !important;
+  background:#f3f7fa !important; border-top:1px solid #dce5eb !important;
+}
+body.mobile-mode .sidebar-bottom button {
+  flex:1 1 0 !important; min-width:0 !important; min-height:44px !important;
+  padding:5px 2px !important; color:#176b9c !important; background:transparent !important;
+  border:0 !important; font-size:11px !important; white-space:nowrap;
+}
+body.mobile-mode .welcome-panel { display:none !important; }
+body.mobile-mode .chat-window {
+  display:flex !important; position:fixed !important; inset:0 !important;
+  z-index:5000 !important; width:100vw !important; height:100dvh !important;
+  min-width:0 !important; min-height:0 !important; max-width:none !important;
+  max-height:none !important; transform:none !important; margin:0 !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:#fff !important; overflow:hidden !important;
+}
+body.mobile-mode .chat-window.hidden { display:none !important; }
+body.mobile-mode.mobile-chat-open #messengerWindow { visibility:hidden !important; pointer-events:none !important; }
+body.mobile-mode .chat-window > .titlebar { display:none !important; }
+body.mobile-mode .chat-header {
+  display:flex !important; flex:0 0 auto !important; min-height:64px !important;
+  padding:calc(9px + env(safe-area-inset-top)) 12px 9px !important;
+  gap:10px !important; background:#0078d7 !important; color:#fff !important;
+  border:0 !important; box-shadow:0 1px 4px rgba(0,0,0,.12);
+}
+body.mobile-mode .mobile-chat-back {
+  display:inline-flex !important; flex:0 0 42px !important; align-items:center !important;
+  justify-content:center !important; width:42px !important; height:42px !important;
+  padding:0 !important; color:#fff !important; background:rgba(255,255,255,.15) !important;
+  border:0 !important; font-size:25px !important; line-height:1 !important;
+}
+body.mobile-mode .chat-header img { width:38px !important; height:38px !important; border-radius:50% !important; }
+body.mobile-mode .chat-header strong { color:#fff !important; }
+body.mobile-mode .chat-messages {
+  flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important;
+  padding:16px 13px !important; gap:10px !important; background:#f5f8fa !important;
+  overscroll-behavior:contain;
+}
+body.mobile-mode .message { max-width:86% !important; padding:10px 12px !important; font-size:15px !important; }
+body.mobile-mode .chat-compose {
+  display:flex !important; flex:0 0 auto !important; align-items:center !important;
+  flex-wrap:wrap !important; gap:7px !important; padding:9px 9px calc(9px + env(safe-area-inset-bottom)) !important;
+  background:#fff !important; border-top:1px solid #dce5eb !important;
+}
+body.mobile-mode .chat-compose input,
+body.mobile-mode .chat-compose textarea {
+  flex:1 1 100px !important; min-width:0 !important; min-height:44px !important;
+  padding:10px 12px !important; border:1px solid #ccd9e1 !important;
+  border-radius:0 !important; font-size:16px !important; background:#f8fafb !important;
+}
+body.mobile-mode .chat-compose button {
+  min-width:42px !important; min-height:44px !important; padding:0 12px !important;
+  font-size:14px !important; touch-action:manipulation;
+}
+body.mobile-mode .small-window {
+  display:flex !important; position:fixed !important; inset:0 !important;
+  z-index:6000 !important; width:100vw !important; height:100dvh !important;
+  min-width:0 !important; min-height:0 !important; max-width:none !important;
+  max-height:none !important; transform:none !important; border:0 !important;
+  border-radius:0 !important; box-shadow:none !important; flex-direction:column !important;
+}
+body.mobile-mode .small-window.hidden { display:none !important; }
+body.mobile-mode .small-window > .titlebar { display:flex !important; min-height:58px !important; }
+body.mobile-mode .small-window .window-body { flex:1 1 auto !important; overflow:auto !important; padding:20px 16px calc(20px + env(safe-area-inset-bottom)) !important; }
+body.mobile-mode input, body.mobile-mode select, body.mobile-mode textarea { font-size:16px; }
+body.mobile-mode button { touch-action:manipulation; }
+body.mobile-mode .metro-start-screen { display:none !important; }
+body.mobile-mode .login-screen { min-height:100dvh !important; padding:24px 14px calc(24px + env(safe-area-inset-bottom)) !important; }
+body.mobile-mode .login-box { width:min(100%,420px) !important; margin:auto !important; }
+
+/* Tablet: preserve a side-by-side layout, but remove desktop chrome. */
+@media (min-width:761px) and (max-width:1024px) {
+  body.tablet-mode .messenger-window { width:calc(100vw - 24px) !important; height:calc(100dvh - 70px) !important; }
+  body.tablet-mode .sidebar { width:34% !important; min-width:220px !important; }
+  body.tablet-mode .chat-window { width:min(620px,calc(100vw - 50px)) !important; height:calc(100dvh - 90px) !important; }
+  body.tablet-mode .chat-compose button { min-height:42px; }
+}
+@media (max-width:380px) {
+  body.mobile-mode .sidebar-bottom button { font-size:10px !important; }
+  body.mobile-mode .chat-compose { gap:5px !important; padding-left:6px !important; padding-right:6px !important; }
+  body.mobile-mode .chat-compose button { padding:0 9px !important; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.mobile-mode .chat-window { animation:messaMobileIn .16s ease-out; }
+  @keyframes messaMobileIn { from { transform:translateX(18px); opacity:.7; } to { transform:translateX(0); opacity:1; } }
+}
