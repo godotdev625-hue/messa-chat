@@ -51,6 +51,7 @@ const firebaseConfig = {
   let selectedContact = null;
   let minimizedWindows = new Set();
   let audioContext = null;
+  let startupSoundPlayed = false;
   
   let contactsUnsubscribe = null;
   let profileUnsubscribe = null;
@@ -78,6 +79,7 @@ const firebaseConfig = {
   
   function showError(message) {
     $("authError").textContent = message;
+    playSound("error");
   }
   
   function setConnection(message) {
@@ -349,6 +351,7 @@ const firebaseConfig = {
       $("desktop").classList.remove("hidden");
   
       applySettings();
+      armWindowsStartupSound();
       installProfilePhotoControls();
       refreshDesktop();
       startContactsListener();
@@ -1112,12 +1115,20 @@ const firebaseConfig = {
   
     const chatId = chatIdFor(uid);
   
+    let firstSnapshot = true;
     const unsubscribe = db.collection("chats")
       .doc(chatId)
       .collection("messages")
       .orderBy("createdAt", "asc")
       .limit(200)
       .onSnapshot(snapshot => {
+        if (!firstSnapshot) {
+          const incoming = snapshot.docChanges().some(change =>
+            change.type === "added" && change.doc.data().senderId !== currentUser?.uid
+          );
+          if (incoming) playSound("incoming");
+        }
+        firstSnapshot = false;
         renderChat(uid, snapshot.docs);
       }, error => {
         console.error("Message listener error:", error);
@@ -1403,12 +1414,20 @@ const firebaseConfig = {
   function listenToPublicRoom() {
     if (!currentUser || publicRoomUnsubscribe) return;
   
+    let firstSnapshot = true;
     publicRoomUnsubscribe = db.collection("rooms")
       .doc("public")
       .collection("messages")
       .orderBy("createdAt", "asc")
       .limit(200)
       .onSnapshot(snapshot => {
+        if (!firstSnapshot) {
+          const incoming = snapshot.docChanges().some(change =>
+            change.type === "added" && change.doc.data().senderId !== currentUser?.uid
+          );
+          if (incoming) playSound("incoming");
+        }
+        firstSnapshot = false;
         renderPublicMessages(snapshot.docs);
       }, error => {
         console.error("Public room listener error:", error);
@@ -1514,6 +1533,7 @@ const firebaseConfig = {
   
     } catch (error) {
       console.error(error);
+      playSound("error");
       alert("Public message could not be sent: " + error.message);
       return false;
     }
@@ -1727,13 +1747,44 @@ const firebaseConfig = {
      SOUND
   ========================================= */
   
+  let startupAudio = null;
+
+  function armWindowsStartupSound() {
+    if (startupSoundPlayed || settings.sound === false) return;
+
+    const playOnce = async () => {
+      if (startupSoundPlayed || settings.sound === false) return;
+      if (!startupAudio) {
+        startupAudio = new Audio("sounds/windows-8.1.mp3");
+        startupAudio.preload = "auto";
+        startupAudio.volume = 0.8;
+      }
+      try {
+        startupAudio.currentTime = 0;
+        await startupAudio.play();
+        startupSoundPlayed = true;
+        document.removeEventListener("pointerdown", playOnce);
+        document.removeEventListener("keydown", playOnce);
+      } catch (error) {
+        // Browser autoplay policies require a fresh user gesture; retry on the next one.
+        console.info("Startup sound is waiting for a user gesture.", error);
+      }
+    };
+
+    document.addEventListener("pointerdown", playOnce);
+    document.addEventListener("keydown", playOnce);
+  }
+
   function toggleSound(enabled) {
     settings.sound = enabled;
     saveSettings();
-  
-    if (enabled) playSound("message");
+
+    if (enabled) {
+      playSound("message");
+      armWindowsStartupSound();
+    }
   }
-  
+
   function playSound(type = "message") {
     if (settings.sound === false) return;
 
@@ -1742,14 +1793,13 @@ const firebaseConfig = {
       if (!AudioClass) return;
 
       audioContext ||= new AudioClass();
-      if (audioContext.state === "suspended") audioContext.resume();
+      if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
 
-      // Original synthesized interface tones inspired by classic Windows UI sounds.
-      // No copyrighted Windows sound recordings are embedded.
       const patterns = {
         startOpen:  [{ f: 523, d: 0.07, t: 0 }, { f: 784, d: 0.10, t: 0.065 }],
         startClose: [{ f: 784, d: 0.06, t: 0 }, { f: 523, d: 0.09, t: 0.055 }],
-        message:    [{ f: 660, d: 0.09, t: 0 }, { f: 880, d: 0.12, t: 0.10 }],
+        message:    [{ f: 660, d: 0.07, t: 0 }, { f: 880, d: 0.10, t: 0.08 }],
+        incoming:   [{ f: 880, d: 0.08, t: 0 }, { f: 1175, d: 0.13, t: 0.10 }],
         status:     [{ f: 740, d: 0.10, t: 0 }],
         error:      [{ f: 240, d: 0.16, t: 0 }],
         startup:    [{ f: 392, d: 0.10, t: 0 }, { f: 523, d: 0.10, t: 0.11 }, { f: 659, d: 0.16, t: 0.22 }]
@@ -1763,7 +1813,7 @@ const firebaseConfig = {
         oscillator.type = "sine";
         oscillator.frequency.setValueAtTime(note.f, at);
         gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.exponentialRampToValueAtTime(0.075, at + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.065, at + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, at + note.d);
         oscillator.connect(gain);
         gain.connect(audioContext.destination);
@@ -1801,3 +1851,4 @@ const firebaseConfig = {
   
   updateClock();
   showAuth("login");
+  
