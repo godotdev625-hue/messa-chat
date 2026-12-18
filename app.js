@@ -1748,31 +1748,50 @@ const firebaseConfig = {
   ========================================= */
   
   let startupAudio = null;
+  let startupSoundArmed = false;
+
+  function getWindowsStartupAudio() {
+    if (!startupAudio) {
+      startupAudio = new Audio("./sounds/windows-8.1.mp3?v=20261218");
+      startupAudio.preload = "auto";
+      startupAudio.volume = 0.8;
+      startupAudio.setAttribute("playsinline", "");
+    }
+    return startupAudio;
+  }
+
+  async function playWindowsSound() {
+    if (settings.sound === false) return false;
+
+    try {
+      const audio = getWindowsStartupAudio();
+      audio.pause();
+      audio.currentTime = 0;
+      await audio.play();
+      startupSoundPlayed = true;
+      document.removeEventListener("pointerdown", playStartupAfterGesture);
+      document.removeEventListener("keydown", playStartupAfterGesture);
+      startupSoundArmed = false;
+      return true;
+    } catch (error) {
+      console.warn("Windows 8.1 MP3 could not play. Check sounds/windows-8.1.mp3:", error);
+      return false;
+    }
+  }
+
+  function playStartupAfterGesture() {
+    if (settings.sound !== false && !startupSoundPlayed) {
+      playWindowsSound();
+    }
+  }
 
   function armWindowsStartupSound() {
-    if (startupSoundPlayed || settings.sound === false) return;
+    if (startupSoundPlayed || settings.sound === false || startupSoundArmed) return;
 
-    const playOnce = async () => {
-      if (startupSoundPlayed || settings.sound === false) return;
-      if (!startupAudio) {
-        startupAudio = new Audio("sounds/windows-8.1.mp3");
-        startupAudio.preload = "auto";
-        startupAudio.volume = 0.8;
-      }
-      try {
-        startupAudio.currentTime = 0;
-        await startupAudio.play();
-        startupSoundPlayed = true;
-        document.removeEventListener("pointerdown", playOnce);
-        document.removeEventListener("keydown", playOnce);
-      } catch (error) {
-        // Browser autoplay policies require a fresh user gesture; retry on the next one.
-        console.info("Startup sound is waiting for a user gesture.", error);
-      }
-    };
-
-    document.addEventListener("pointerdown", playOnce);
-    document.addEventListener("keydown", playOnce);
+    // Browsers block autoplay. Wait for the next real user interaction.
+    startupSoundArmed = true;
+    document.addEventListener("pointerdown", playStartupAfterGesture);
+    document.addEventListener("keydown", playStartupAfterGesture);
   }
 
   function toggleSound(enabled) {
@@ -1780,8 +1799,12 @@ const firebaseConfig = {
     saveSettings();
 
     if (enabled) {
-      playSound("message");
+      // The checkbox change is a user gesture, so the MP3 can play here.
+      playWindowsSound();
       armWindowsStartupSound();
+    } else if (startupAudio) {
+      startupAudio.pause();
+      startupAudio.currentTime = 0;
     }
   }
 
@@ -1851,4 +1874,3 @@ const firebaseConfig = {
   
   updateClock();
   showAuth("login");
-  
