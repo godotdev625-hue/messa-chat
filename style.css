@@ -2924,3 +2924,29 @@ body.theme-win8 .start-button:focus-visible { outline: 3px solid #fff; outline-o
 .messa-test-sound:hover { background:#00649a !important; }
 .messa-sound-status { min-height:16px; margin:10px 0 0; color:#607887; font-size:11px; line-height:1.45; }
 @media (max-width:760px) { .messa-sound-panel { padding:14px; } .messa-sound-heading h2 { font-size:23px; } }
+
+
+/* MESSA — bundled Windows 8.1 wallpaper */
+body.theme-win8 .desktop {
+  background-image: linear-gradient(90deg, rgba(3,20,48,.20), rgba(3,20,48,.02)), url("wallpaper.png");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #075da8;
+}
+body.theme-win8 .desktop.wallpaper-off {
+  background-image: radial-gradient(ellipse at 82% 18%, rgba(76,190,255,.72), transparent 34%),
+    radial-gradient(ellipse at 12% 90%, rgba(0,54,135,.42), transparent 40%),
+    linear-gradient(135deg, #0878c9 0%, #0063b5 48%, #004e9a 100%);
+}
+.messa-wallpaper-panel { margin: 18px 0; padding: 18px; color: #263746; background: #f1f6f9; border: 1px solid #d7e2e9; }
+.messa-wallpaper-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.messa-wallpaper-heading h2 { margin:2px 0 0; font-size:23px; font-weight:300; }
+.messa-wallpaper-icon { display:grid; place-items:center; width:44px; height:44px; color:#fff; background:#0078b8; font-size:25px; }
+.messa-wallpaper-preview { width:100%; height:112px; margin:10px 0; background:url("wallpaper.png") center/cover no-repeat; border:1px solid #c8d7e1; }
+.messa-wallpaper-toggle { display:flex; align-items:center; gap:11px; padding:12px 8px; cursor:pointer; background:#e5f1f7; }
+.messa-wallpaper-toggle input { width:18px; height:18px; accent-color:#0078b8; }
+.messa-wallpaper-toggle span { display:flex; flex-direction:column; gap:3px; }
+.messa-wallpaper-toggle small,.messa-wallpaper-note { color:#687d8b; font-size:11px; line-height:1.5; }
+.messa-wallpaper-note { margin:10px 0 0; }
+@media (max-width:760px) { .messa-wallpaper-panel { padding:14px; } }
