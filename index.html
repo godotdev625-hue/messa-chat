@@ -1,10 +1,2939 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Messa - Instant Messaging Since 2000</title>
-  <link rel="stylesheet" href="style.css?v=messa-wallpaper-2">
+<style>
+
+/* =========================================
+   MESSA - RETRO WINDOWS XP STYLE
+   Complete stylesheet
+========================================= */
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #245edb;
+    --blue-dark: #123b9c;
+    --blue-light: #77aaff;
+    --window-bg: #ece9d8;
+    --border: #7f9db9;
+    --text: #222;
+    --muted: #777;
+    --green: #36b34a;
+    --red: #e04444;
+    --shadow: 3px 3px 10px rgba(0, 0, 0, .35);
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    color: var(--text);
+}
+
+body {
+    background: #3a6ea5;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------- LOGIN SCREEN ---------- */
+
+.login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at center, #4d8fd2 0%, #2456a0 65%, #153c7c 100%);
+}
+
+.login-box {
+    width: 360px;
+    max-width: calc(100% - 30px);
+    padding: 25px;
+    background: #f2f2f2;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .4);
+}
+
+.login-box h1 {
+    margin-bottom: 8px;
+    color: #164b9b;
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 15px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.login-box p {
+    margin-bottom: 12px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.login-box input {
+    width: 100%;
+    height: 36px;
+    margin: 7px 0;
+    padding: 8px 10px;
+    background: white;
+    border: 1px solid #999;
+    border-radius: 3px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #2672ec;
+    box-shadow: 0 0 3px #2672ec;
+}
+
+.login-box button {
+    width: 100%;
+    min-height: 35px;
+    margin-top: 9px;
+    padding: 8px;
+    color: white;
+    background: linear-gradient(#5a9cf5, #1456bb);
+    border: 1px solid #174c9d;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.login-box button:hover {
+    background: linear-gradient(#76b0ff, #246bd3);
+}
+
+.login-box button:active {
+    background: #174b9b;
+}
+
+.login-box .guest-button {
+    color: #333;
+    background: linear-gradient(#fff, #ddd);
+    border-color: #999;
+}
+
+.login-box .guest-button:hover {
+    background: #eee;
+}
+
+/* ---------- DESKTOP ---------- */
+
+.desktop {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    padding: 15px;
+    padding-bottom: 55px;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.08), transparent 45%),
+        linear-gradient(160deg, #3985c7, #1761a5 55%, #0c4380);
+    background-size: cover;
+}
+
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 18px;
+    width: 85px;
+    height: 100%;
+}
+
+.desktop-icon {
+    width: 75px;
+    min-height: 75px;
+    padding: 5px;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    user-select: none;
+}
+
+.desktop-icon:hover {
+    background: rgba(150, 200, 255, .25);
+    border: 1px solid rgba(255,255,255,.35);
+}
+
+.desktop-icon:active {
+    background: rgba(100, 160, 255, .35);
+}
+
+.desktop-icon .icon,
+.desktop-icon .desktop-icon-image {
+    display: block;
+    margin: 0 auto 5px;
+    font-size: 32px;
+}
+
+.desktop-icon span {
+    display: block;
+    color: white;
+    font-size: 11px;
+    text-shadow: 1px 1px 2px #000;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- WINDOWS ---------- */
+
+.window {
+    position: absolute;
+    top: 70px;
+    left: 120px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+    min-height: 180px;
+    overflow: hidden;
+    background: var(--window-bg);
+    border: 1px solid #0831a0;
+    border-radius: 7px 7px 2px 2px;
+    box-shadow: var(--shadow);
+}
+
+.window.active {
+    z-index: 100;
+}
+
+.window.maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100% - 40px) !important;
+    border-radius: 0;
+}
+
+.titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 4px 6px 4px 10px;
+    color: white;
+    background: linear-gradient(
+        180deg,
+        #3c8cf4 0%,
+        #1764d5 45%,
+        #0b4bc1 100%
+    );
+    font-weight: bold;
+    user-select: none;
+    cursor: move;
+}
+
+.titlebar-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.titlebar-controls {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.titlebar button,
+.window-controls button {
+    width: 21px;
+    height: 20px;
+    padding: 0;
+    color: white;
+    background: linear-gradient(#8fc1ff, #2264c9);
+    border: 1px solid white;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 16px;
+}
+
+.titlebar button:hover,
+.window-controls button:hover {
+    background: #ffcc55;
+    color: #222;
+}
+
+.titlebar button.close,
+.window-controls button.close {
+    background: linear-gradient(#ff9a83, #d52d1c);
+}
+
+.window-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 10px;
+    background: var(--window-bg);
+}
+
+.window.minimized {
+    display: none !important;
+}
+
+/* ---------- MESSENGER WINDOW ---------- */
+
+.messenger-window {
+    width: 720px;
+    height: 490px;
+    max-width: calc(100vw - 30px);
+    max-height: calc(100vh - 65px);
+}
+
+.messenger-content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.messenger-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 220px;
+    min-height: 0;
+    padding: 10px;
+    background: linear-gradient(180deg, #e9f2fc, #c9dafa);
+    border-right: 1px solid #9ab5d5;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px;
+    background: rgba(255,255,255,.65);
+    border: 1px solid #b4cce8;
+    border-radius: 4px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #8ba7c7;
+    border-radius: 5px;
+    font-size: 28px;
+}
+
+.profile-avatar img,
+.avatar img,
+.contact-avatar img,
+.message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.sidebar-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-profile-info strong {
+    display: block;
+    overflow: hidden;
+    color: #174b91;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-profile-info small {
+    display: block;
+    margin-top: 5px;
+    color: #47874b;
+}
+
+.sidebar h3 {
+    margin: 9px 0 7px;
+    color: #24569a;
+    font-size: 12px;
+}
+
+.sidebar-section {
+    margin-bottom: 10px;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-bottom: 5px;
+    padding: 7px;
+    text-align: left;
+    background: linear-gradient(#fff, #e4e4e4);
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
+.sidebar button:hover {
+    background: #d9eaff;
+    border-color: #6398d0;
+}
+
+/* ---------- CONTACT LIST ---------- */
+
+.contact-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 3px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    margin-bottom: 4px;
+    padding: 5px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.contact-item:hover {
+    background: #e1efff;
+    border-color: #91b9e8;
+}
+
+.contact-item.active {
+    background: #c6e0ff;
+    border-color: #5b94d1;
+}
+
+.contact-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #a0b5ca;
+    border-radius: 4px;
+    font-size: 22px;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-info strong {
+    display: block;
+    overflow: hidden;
+    color: #222;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.contact-info small {
+    display: block;
+    margin-top: 4px;
+    color: #777;
+}
+
+.online,
+.status-online {
+    color: #219b3b !important;
+}
+
+.offline,
+.status-offline {
+    color: #888 !important;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #999;
+}
+
+.status-dot.online {
+    background: #35b64a;
+}
+
+/* ---------- CHAT AREA ---------- */
+
+.chat-window {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    background: linear-gradient(#f8fbff, #dceafa);
+    border-bottom: 1px solid #b5cce5;
+}
+
+.chat-header strong {
+    color: #174b91;
+    font-size: 13px;
+}
+
+.chat-header small {
+    display: block;
+    margin-top: 3px;
+    color: #777;
+}
+
+.chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    background:
+        linear-gradient(rgba(255,255,255,.94), rgba(255,255,255,.94)),
+        repeating-linear-gradient(
+            0deg,
+            #eee 0,
+            #eee 1px,
+            #fff 1px,
+            #fff 25px
+        );
+}
+
+.message {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    max-width: 85%;
+}
+
+.message.mine {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message.theirs {
+    align-self: flex-start;
+}
+
+.message-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    overflow: hidden;
+    background: #eee;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-size: 18px;
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.message-bubble {
+    padding: 8px 10px;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 7px 7px 7px 1px;
+}
+
+.message.mine .message-bubble {
+    background: #d9edff;
+    border-color: #9fc7e8;
+    border-radius: 7px 7px 1px 7px;
+}
+
+.message-sender {
+    color: #52749a;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.message-time {
+    color: #999;
+    font-size: 10px;
+}
+
+.message.mine .message-time {
+    text-align: right;
+}
+
+/* ---------- VOICE NOTES ---------- */
+
+.voice-message,
+.message-audio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 180px;
+    max-width: 260px;
+}
+
+.voice-message audio,
+.message-audio audio {
+    width: 220px;
+    max-width: 100%;
+    height: 36px;
+}
+
+.voice-recording {
+    color: #d52d2d;
+    font-weight: bold;
+}
+
+.recording-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #d52d2d;
+    font-weight: bold;
+}
+
+.recording-indicator::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #e33;
+    border-radius: 50%;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .25;
+    }
+}
+
+/* ---------- CHAT COMPOSE ---------- */
+
+.chat-compose {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 9px;
+    background: #eee;
+    border-top: 1px solid #bbb;
+}
+
+.chat-compose textarea,
+.chat-compose input {
+    flex: 1;
+    min-width: 0;
+    min-height: 36px;
+    max-height: 100px;
+    padding: 9px;
+    resize: vertical;
+    background: white;
+    border: 1px solid #999;
+    border-radius: 3px;
+    outline: none;
+}
+
+.chat-compose textarea:focus,
+.chat-compose input:focus {
+    border-color: #4388d5;
+}
+
+.chat-compose button {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 7px 10px;
+    color: white;
+    background: linear-gradient(#68a7f5, #1760c4);
+    border: 1px solid #174b9b;
+    border-radius: 3px;
+}
+
+.chat-compose button:hover {
+    background: linear-gradient(#8bbcff, #2874db);
+}
+
+.chat-compose .record-button {
+    min-width: 38px;
+    color: #333;
+    background: linear-gradient(#fff, #ddd);
+    border-color: #999;
+    font-size: 16px;
+}
+
+.chat-compose .record-button.recording {
+    color: white;
+    background: linear-gradient(#ff7777, #c82020);
+    border-color: #a00;
+}
+
+/* ---------- WELCOME PANEL ---------- */
+
+.welcome-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 20px;
+    color: #777;
+    text-align: center;
+    background: #fff;
+}
+
+.welcome-panel h2 {
+    margin: 12px 0;
+    color: #2461a7;
+    font-size: 22px;
+}
+
+.welcome-panel p {
+    max-width: 300px;
+    line-height: 1.6;
+}
+
+/* ---------- PROFILE WINDOW ---------- */
+
+.profile-window {
+    width: 350px;
+    max-width: calc(100vw - 25px);
+}
+
+.profile-content {
+    padding: 15px;
+}
+
+.profile-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.profile-preview .profile-avatar {
+    width: 90px;
+    height: 90px;
+    font-size: 55px;
+}
+
+.profile-content label,
+.settings-content label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.profile-content input,
+.profile-content textarea,
+.settings-content input,
+.settings-content select {
+    width: 100%;
+    padding: 8px;
+    background: white;
+    border: 1px solid #999;
+    border-radius: 3px;
+}
+
+.profile-content textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+.profile-content button,
+.settings-content button {
+    margin-top: 10px;
+    padding: 8px 14px;
+    color: white;
+    background: linear-gradient(#6ba8f7, #1c60c0);
+    border: 1px solid #174b9b;
+    border-radius: 3px;
+}
+
+.profile-content button:hover,
+.settings-content button:hover {
+    background: #2878db;
+}
+
+.photo-upload-button {
+    display: inline-block;
+    padding: 7px 12px;
+    color: #222;
+    background: linear-gradient(#fff, #ddd);
+    border: 1px solid #999;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.photo-upload-button:hover {
+    background: #e7f1ff;
+}
+
+/* ---------- SETTINGS / ABOUT ---------- */
+
+.settings-window,
+.about-window {
+    width: 360px;
+    max-width: calc(100vw - 25px);
+}
+
+.settings-content,
+.about-content {
+    padding: 15px;
+    line-height: 1.6;
+}
+
+.settings-content h3,
+.about-content h2 {
+    margin-bottom: 12px;
+    color: #20579a;
+}
+
+.about-content {
+    text-align: center;
+}
+
+.about-content .logo {
+    margin: 15px;
+    color: #1763bd;
+    font-size: 48px;
+}
+
+/* ---------- TASKBAR ---------- */
+
+.taskbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 3px 5px;
+    background: linear-gradient(
+        180deg,
+        #3d91f2 0%,
+        #1764c7 45%,
+        #0b459e 100%
+    );
+    border-top: 1px solid #8dbaff;
+    box-shadow: 0 -2px 5px rgba(0,0,0,.2);
+}
+
+.start-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 15px;
+    color: white;
+    background: linear-gradient(#62bd59, #278b22);
+    border: 1px solid #b6e8a6;
+    border-radius: 5px 12px 12px 5px;
+    box-shadow: 1px 1px 3px rgba(0,0,0,.3);
+    font-size: 13px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.start-button:hover {
+    background: linear-gradient(#7bd96e, #319b29);
+}
+
+.taskbar-apps {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+    margin: 0 8px;
+    overflow: hidden;
+}
+
+.taskbar-app {
+    max-width: 180px;
+    min-width: 90px;
+    height: 29px;
+    padding: 5px 10px;
+    overflow: hidden;
+    color: white;
+    background: linear-gradient(#4389d8, #1b5db2);
+    border: 1px solid #8bb8eb;
+    border-radius: 3px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.taskbar-app.active {
+    background: linear-gradient(#174b9c, #347bc9);
+    border-color: #174080;
+}
+
+.taskbar-app:hover {
+    background: #397ec8;
+}
+
+.system-tray {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 30px;
+    padding: 0 10px;
+    color: white;
+    background: rgba(0, 50, 130, .35);
+    border-left: 1px solid rgba(255,255,255,.3);
+    white-space: nowrap;
+}
+
+#clock {
+    font-size: 11px;
+}
+
+/* ---------- START MENU ---------- */
+
+.start-menu {
+    position: fixed;
+    bottom: 40px;
+    left: 5px;
+    z-index: 9500;
+    display: none;
+    width: 280px;
+    overflow: hidden;
+    background: #f2f2f2;
+    border: 1px solid #174b9b;
+    border-radius: 7px 7px 0 0;
+    box-shadow: 3px 0 12px rgba(0,0,0,.35);
+}
+
+.start-menu.show {
+    display: block;
+}
+
+.start-menu-header {
+    padding: 15px;
+    color: white;
+    background: linear-gradient(#3d8ee9, #1454ac);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.start-menu-items {
+    padding: 7px;
+}
+
+.start-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px;
+    color: #222;
+    cursor: pointer;
+}
+
+.start-menu-item:hover {
+    background: #dceaff;
+}
+
+.start-menu-item .icon {
+    font-size: 23px;
+}
+
+.start-menu-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px;
+    background: #d5e5f7;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.xp-button {
+    padding: 6px 13px;
+    color: #222;
+    background: linear-gradient(#fff, #ddd);
+    border: 1px solid #888;
+    border-radius: 3px;
+}
+
+.xp-button:hover {
+    background: #e4efff;
+    border-color: #4e83c3;
+}
+
+.xp-button:active {
+    background: #c9dafa;
+}
+
+/* ---------- CONNECTION STATUS ---------- */
+
+#connectionStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+}
+
+#connectionStatus.online {
+    color: #168b36;
+}
+
+#connectionStatus.offline {
+    color: #d33;
+}
+
+/* ---------- SCROLLBAR ---------- */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #9bb8d8 #e5e5e5;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e8e8e8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #c3d8ee, #8baed3);
+    border: 1px solid #7194b9;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7fa6d0;
+}
+
+/* ---------- THEMES ---------- */
+
+body.theme-dark {
+    --window-bg: #252a35;
+    --text: #eee;
+    color: #eee;
+    background: #151a24;
+}
+
+body.theme-dark .window,
+body.theme-dark .window-body {
+    color: #eee;
+    background: #252a35;
+}
+
+body.theme-dark .sidebar {
+    color: #eee;
+    background: #30394a;
+    border-color: #48566c;
+}
+
+body.theme-dark .sidebar h3,
+body.theme-dark .sidebar-profile-info strong {
+    color: #a9d0ff;
+}
+
+body.theme-dark .contact-item {
+    color: #eee;
+    background: #39465a;
+}
+
+body.theme-dark .contact-item:hover,
+body.theme-dark .contact-item.active {
+    background: #4b6385;
+}
+
+body.theme-dark .contact-info strong {
+    color: #fff;
+}
+
+body.theme-dark .chat-window,
+body.theme-dark .chat-messages,
+body.theme-dark .welcome-panel {
+    color: #eee;
+    background: #202733;
+}
+
+body.theme-dark .chat-header,
+body.theme-dark .chat-compose {
+    color: #eee;
+    background: #30394a;
+    border-color: #4a5668;
+}
+
+body.theme-dark .message-bubble {
+    color: #eee;
+    background: #3b4658;
+    border-color: #58677e;
+}
+
+body.theme-dark .message.mine .message-bubble {
+    background: #214d7c;
+    border-color: #3978b8;
+}
+
+body.theme-dark input,
+body.theme-dark textarea,
+body.theme-dark select {
+    color: #eee;
+    background: #30394a;
+    border-color: #59677c;
+}
+
+body.theme-dark .profile-content,
+body.theme-dark .settings-content,
+body.theme-dark .about-content {
+    color: #eee;
+}
+
+/* ---------- GREEN THEME ---------- */
+
+body.theme-green .titlebar {
+    background: linear-gradient(#62ba6b, #258a35);
+}
+
+body.theme-green .taskbar {
+    background: linear-gradient(#65b96d, #217d32);
+}
+
+body.theme-green .start-button {
+    background: linear-gradient(#81d96f, #278b22);
+}
+
+body.theme-green .sidebar {
+    background: linear-gradient(#e8f8e8, #c8e8c8);
+}
+
+/* ---------- PURPLE THEME ---------- */
+
+body.theme-purple .titlebar {
+    background: linear-gradient(#ad8bea, #6840b8);
+}
+
+body.theme-purple .taskbar {
+    background: linear-gradient(#a27be0, #6036a8);
+}
+
+body.theme-purple .sidebar {
+    background: linear-gradient(#f0e8ff, #d8c8f3);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 700px) {
+    .desktop {
+        padding: 8px;
+        padding-bottom: 48px;
+    }
+
+    .desktop-icons {
+        flex-direction: row;
+        align-content: flex-start;
+        width: 100%;
+        height: auto;
+        gap: 5px;
+    }
+
+    .desktop-icon {
+        width: 65px;
+        min-height: 65px;
+    }
+
+    .desktop-icon .icon,
+    .desktop-icon .desktop-icon-image {
+        font-size: 27px;
+    }
+
+    .window {
+        top: 10px;
+        left: 5px;
+        max-width: calc(100vw - 10px);
+        max-height: calc(100vh - 50px);
+    }
+
+    .messenger-window {
+        top: 5px;
+        left: 5px;
+        width: calc(100vw - 10px);
+        height: calc(100vh - 50px);
+        max-width: none;
+        max-height: none;
+    }
+
+    .sidebar {
+        width: 125px;
+        padding: 5px;
+    }
+
+    .sidebar-profile {
+        flex-direction: column;
+        gap: 5px;
+        padding: 6px 3px;
+        text-align: center;
+    }
+
+    .sidebar-profile-info strong {
+        max-width: 100px;
+        font-size: 11px;
+    }
+
+    .contact-item {
+        gap: 4px;
+        padding: 4px 2px;
+    }
+
+    .contact-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+
+    .contact-info strong {
+        font-size: 10px;
+    }
+
+    .contact-info small {
+        font-size: 9px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+
+    .chat-compose {
+        gap: 4px;
+        padding: 6px;
+    }
+
+    .chat-compose button {
+        min-width: 34px;
+        padding: 6px;
+    }
+
+    .taskbar {
+        height: 40px;
+    }
+
+    .taskbar-app {
+        min-width: 55px;
+        max-width: 100px;
+        padding: 5px;
+        font-size: 10px;
+    }
+
+    .system-tray {
+        gap: 4px;
+        padding: 0 5px;
+    }
+}
+
+@media (max-width: 420px) {
+    .sidebar {
+        width: 105px;
+    }
+
+    .sidebar h3 {
+        font-size: 10px;
+    }
+
+    .sidebar-profile .profile-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 22px;
+    }
+
+    .message-avatar {
+        width: 22px;
+        height: 22px;
+    }
+
+    .message-bubble {
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .chat-compose textarea {
+        font-size: 11px;
+    }
+
+    .start-button {
+        padding: 0 9px;
+        font-size: 11px;
+    }
+
+    .taskbar-apps {
+        margin: 0 4px;
+    }
+}
+
+
+/* ---------- VIDEO MEDIA MESSAGES ---------- */
+.media-button {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 7px 10px;
+    color: #222;
+    background: linear-gradient(#fff, #ddd);
+    border: 1px solid #999;
+    border-radius: 3px;
+    font-size: 17px;
+}
+.media-button:hover { background: #e4efff; border-color: #4e83c3; }
+.media-status {
+    align-self: center;
+    max-width: 130px;
+    color: #24569a;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+.video-label {
+    display: block;
+    margin: 4px 0;
+    color: #24569a;
+    font-size: 11px;
+    font-weight: bold;
+}
+.message-video {
+    display: block;
+    width: min(320px, 100%);
+    max-height: 260px;
+    margin-top: 5px;
+    background: #111;
+    border: 1px solid #9aaec4;
+    border-radius: 4px;
+}
+.media-error {
+    display: block;
+    max-width: 280px;
+    color: #b42318;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+    .media-status { max-width: 75px; font-size: 9px; }
+    .message-video { max-width: 230px; max-height: 190px; }
+}
+
+
+/* =========================================
+   MESSA — WINDOWS 8 / METRO THEME
+   Flat surfaces, Segoe UI, vivid blue desktop
+========================================= */
+
+body.theme-win8 {
+    --blue: #0078d7;
+    --blue-dark: #005a9e;
+    --blue-light: #2aa3f4;
+    --window-bg: #f2f2f2;
+    --border: #d6d6d6;
+    --text: #222;
+    --muted: #666;
+    --shadow: 0 8px 28px rgba(0,0,0,.22);
+    font-family: "Segoe UI", "Segoe UI Light", Arial, sans-serif;
+    font-size: 13px;
+    background: #0078d7;
+}
+
+body.theme-win8 .desktop {
+    background:
+      radial-gradient(ellipse at 82% 18%, rgba(76,190,255,.72), transparent 34%),
+      radial-gradient(ellipse at 12% 90%, rgba(0,54,135,.42), transparent 40%),
+      linear-gradient(135deg, #0878c9 0%, #0063b5 48%, #004e9a 100%);
+}
+
+body.theme-win8 .desktop::before {
+    content: "MESSA";
+    position: absolute;
+    right: 5vw;
+    bottom: 8vh;
+    color: rgba(255,255,255,.075);
+    font-size: clamp(70px, 15vw, 190px);
+    font-weight: 200;
+    letter-spacing: .08em;
+    pointer-events: none;
+}
+
+body.theme-win8 .desktop-icons {
+    position: relative;
+    z-index: 1;
+    flex-direction: row;
+    align-content: flex-start;
+    width: min(100%, 390px);
+    height: auto;
+    gap: 10px;
+}
+
+body.theme-win8 .desktop-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 112px;
+    min-height: 104px;
+    padding: 12px 8px;
+    background: rgba(0,91,166,.72);
+    border: 2px solid transparent;
+    border-radius: 0;
+    transition: background .15s ease, transform .15s ease;
+}
+
+body.theme-win8 .desktop-icon:hover {
+    background: rgba(0,145,220,.92);
+    border-color: rgba(255,255,255,.65);
+    transform: scale(1.025);
+}
+
+body.theme-win8 .desktop-icon:active { transform: scale(.97); }
+body.theme-win8 .desktop-icon .icon,
+body.theme-win8 .desktop-icon span:first-child { font-size: 34px; }
+body.theme-win8 .desktop-icon span,
+body.theme-win8 .desktop-icon small {
+    color: #fff;
+    font-size: 12px;
+    text-shadow: none;
+    text-align: center;
+}
+
+body.theme-win8 .window {
+    background: #f5f5f5;
+    border: 1px solid rgba(0,0,0,.22);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+}
+
+body.theme-win8 .titlebar {
+    min-height: 38px;
+    padding: 0 10px 0 14px;
+    color: #fff;
+    background: #0078d7;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .1px;
+}
+
+body.theme-win8 .titlebar button,
+body.theme-win8 .window-controls button {
+    width: 32px;
+    height: 28px;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+body.theme-win8 .titlebar button:hover,
+body.theme-win8 .window-controls button:hover {
+    color: #fff;
+    background: rgba(255,255,255,.2);
+}
+
+body.theme-win8 .titlebar button.close,
+body.theme-win8 .window-controls button.close,
+body.theme-win8 .window-controls .close-btn {
+    background: transparent;
+}
+
+body.theme-win8 .titlebar button.close:hover,
+body.theme-win8 .window-controls button.close:hover {
+    background: #e81123;
+}
+
+body.theme-win8 .window-body { background: #f5f5f5; }
+body.theme-win8 .sidebar {
+    color: #333;
+    background: #ededed;
+    border-right: 1px solid #d5d5d5;
+}
+body.theme-win8 .sidebar-heading {
+    color: #0078d7;
+    font-weight: 600;
+}
+body.theme-win8 .contact-item {
+    border-radius: 0;
+    border-bottom: 1px solid #ddd;
+}
+body.theme-win8 .contact-item:hover,
+body.theme-win8 .contact-item.selected,
+body.theme-win8 .contact-item.active {
+    background: #dceffc;
+    border-left: 3px solid #0078d7;
+}
+body.theme-win8 .welcome-panel {
+    background: #fafafa;
+}
+body.theme-win8 .welcome-art {
+    color: #0078d7;
+    filter: none;
+}
+body.theme-win8 .chat-header {
+    color: #333;
+    background: #ededed;
+    border-bottom: 1px solid #d6d6d6;
+}
+body.theme-win8 .chat-messages { background: #f8f8f8; }
+body.theme-win8 .message {
+    border-radius: 0;
+    box-shadow: none;
+}
+body.theme-win8 .message.mine {
+    background: #dff1fc;
+    border-left: 3px solid #0078d7;
+}
+body.theme-win8 .message.theirs {
+    background: #ededed;
+    border-left: 3px solid #aaa;
+}
+body.theme-win8 .chat-compose {
+    background: #eee;
+    border-top: 1px solid #d5d5d5;
+}
+body.theme-win8 input,
+body.theme-win8 textarea,
+body.theme-win8 select {
+    border-radius: 0;
+    border: 1px solid #aaa;
+    background: #fff;
+}
+body.theme-win8 input:focus,
+body.theme-win8 textarea:focus,
+body.theme-win8 select:focus {
+    outline: 2px solid #0078d7;
+    outline-offset: -1px;
+    box-shadow: none;
+}
+body.theme-win8 button.primary-btn,
+body.theme-win8 .login-box button,
+body.theme-win8 .chat-compose button,
+body.theme-win8 .sidebar-bottom button,
+body.theme-win8 .xp-button {
+    color: #fff;
+    background: #0078d7;
+    border: 1px solid #0078d7;
+    border-radius: 0;
+    box-shadow: none;
+}
+body.theme-win8 button.primary-btn:hover,
+body.theme-win8 .login-box button:hover,
+body.theme-win8 .chat-compose button:hover,
+body.theme-win8 .sidebar-bottom button:hover,
+body.theme-win8 .xp-button:hover {
+    background: #006cbe;
+    border-color: #006cbe;
+}
+body.theme-win8 .login-screen {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(83,190,255,.7), transparent 35%),
+      linear-gradient(135deg, #0078d7, #004e9a);
+}
+body.theme-win8 .login-box {
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 14px 45px rgba(0,0,0,.25);
+}
+body.theme-win8 .login-box h1 {
+    color: #0078d7;
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+body.theme-win8 .login-box button {
+    min-height: 39px;
+    font-weight: 400;
+}
+body.theme-win8 .login-box .guest-button {
+    color: #0078d7;
+    background: #fff;
+    border-color: #0078d7;
+}
+body.theme-win8 .messenger-statusbar {
+    color: #555;
+    background: #e9e9e9;
+    border-top: 1px solid #d0d0d0;
+}
+body.theme-win8 .taskbar {
+    height: 44px;
+    background: #151515;
+    border-top: 0;
+    box-shadow: none;
+}
+body.theme-win8 .start-button {
+    height: 36px;
+    padding: 0 18px;
+    color: #fff;
+    background: #0078d7;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+}
+body.theme-win8 .start-button:hover { background: #1689e8; }
+body.theme-win8 .taskbar-app {
+    height: 32px;
+    color: #eee;
+    background: #303030;
+    border: 0;
+    border-radius: 0;
+}
+body.theme-win8 .taskbar-app.active,
+body.theme-win8 .taskbar-app:hover {
+    background: #0078d7;
+}
+body.theme-win8 .system-tray {
+    color: #fff;
+    background: transparent;
+    border: 0;
+}
+body.theme-win8 .start-menu {
+    bottom: 44px;
+    left: 0;
+    width: 260px;
+    padding: 10px;
+    color: #fff;
+    background: #0078d7;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+body.theme-win8 .start-menu button {
+    width: 100%;
+    padding: 12px;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    text-align: left;
+}
+body.theme-win8 .start-menu button:hover { background: rgba(255,255,255,.18); }
+body.theme-win8 .start-header { padding: 12px; font-size: 18px; font-weight: 300; }
+body.theme-win8 .theme-grid button {
+    border-radius: 0;
+}
+body.theme-win8 .win8-preview {
+    display: inline-block;
+    width: 24px;
+    height: 18px;
+    margin-right: 6px;
+    vertical-align: middle;
+    background: linear-gradient(135deg, #1689e8, #005a9e);
+}
+
+@media (max-width: 700px) {
+    body.theme-win8 .desktop-icons { width: 100%; gap: 6px; }
+    body.theme-win8 .desktop-icon { width: 88px; min-height: 82px; }
+    body.theme-win8 .window { border-radius: 0; }
+    body.theme-win8 .taskbar { height: 42px; }
+}
+
+/* =====================================================
+   MESSA — WINDOWS 8 METRO REFRESH
+   Flat colors, square geometry, Segoe UI, Metro blue.
+   Overrides the legacy retro skin without changing app logic.
+===================================================== */
+body.theme-win8 {
+    --blue: #0078d7;
+    --blue-dark: #005a9e;
+    --blue-light: #00a4ef;
+    --window-bg: #ffffff;
+    --border: #d6d6d6;
+    --text: #222;
+    --muted: #666;
+    font-family: "Segoe UI", "Segoe UI Web", Arial, sans-serif;
+    font-size: 14px;
+    background: #0078d7;
+}
+
+body.theme-win8 button,
+body.theme-win8 input,
+body.theme-win8 textarea,
+body.theme-win8 select {
+    font-family: "Segoe UI", "Segoe UI Web", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Windows 8 desktop wallpaper */
+body.theme-win8 .desktop {
+    padding: 24px 24px 58px;
+    background:
+      radial-gradient(ellipse at 78% 24%, rgba(91,190,239,.8), transparent 34%),
+      linear-gradient(125deg, #087ac2 0%, #0066ad 48%, #004b87 100%);
+}
+
+body.theme-win8 .desktop-icons {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+body.theme-win8 .desktop-icon {
+    width: 112px;
+    min-height: 112px;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #fff;
+    background: #0078d7;
+    border: 0;
+    border-radius: 0;
+    transition: background .15s ease, transform .15s ease;
+}
+body.theme-win8 .desktop-icon:nth-child(2) { background: #00a4a6; }
+body.theme-win8 .desktop-icon:nth-child(3) { background: #68217a; }
+body.theme-win8 .desktop-icon:nth-child(4) { background: #e3a21a; }
+body.theme-win8 .desktop-icon:hover { background: #1689e8; border: 0; transform: scale(1.025); }
+body.theme-win8 .desktop-icon span { font-size: 34px; text-shadow: none; }
+body.theme-win8 .desktop-icon small,
+body.theme-win8 .desktop-icon span + small {
+    color: #fff;
+    font-size: 13px;
+    text-shadow: none;
+}
+
+/* Metro app windows */
+body.theme-win8 .window,
+body.theme-win8 .window.maximized {
+    border: 1px solid rgba(0,0,0,.22);
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0,0,0,.28);
+}
+body.theme-win8 .window.maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100% - 46px) !important;
+}
+body.theme-win8 .titlebar {
+    min-height: 42px;
+    padding: 0 0 0 16px;
+    color: #fff;
+    background: #0078d7;
+    border: 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: move;
+}
+body.theme-win8 .titlebar button,
+body.theme-win8 .window-controls button {
+    width: 44px;
+    height: 42px;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 400;
+}
+body.theme-win8 .titlebar button:hover,
+body.theme-win8 .window-controls button:hover { color: #fff; background: rgba(255,255,255,.18); }
+body.theme-win8 .titlebar button.close,
+body.theme-win8 .window-controls button.close,
+body.theme-win8 .window-controls .close-btn { background: transparent; }
+body.theme-win8 .titlebar button.close:hover,
+body.theme-win8 .window-controls .close-btn:hover { background: #e81123; }
+body.theme-win8 .window-body { padding: 22px; background: #fff; }
+
+/* Main messenger layout */
+body.theme-win8 .messenger-window {
+    width: min(1040px, calc(100vw - 80px));
+    height: min(680px, calc(100vh - 110px));
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 58px);
+}
+body.theme-win8 .messenger-content { background: #fff; }
+body.theme-win8 .sidebar {
+    width: 270px;
+    padding: 18px 14px;
+    background: #f2f2f2;
+    border-right: 1px solid #ddd;
+}
+body.theme-win8 .user-card,
+body.theme-win8 .sidebar-profile {
+    padding: 12px;
+    margin-bottom: 18px;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+}
+body.theme-win8 .user-info strong,
+body.theme-win8 .sidebar-profile-info strong { color: #0078d7; font-size: 16px; }
+body.theme-win8 .sidebar-heading,
+body.theme-win8 .sidebar h3 {
+    color: #0078d7;
+    font-size: 14px;
+    font-weight: 600;
+}
+body.theme-win8 .sidebar button,
+body.theme-win8 .sidebar-bottom button {
+    min-height: 40px;
+    padding: 9px 12px;
+    color: #333;
+    background: #fff;
+    border: 1px solid #d5d5d5;
+    border-radius: 0;
+    text-align: left;
+}
+body.theme-win8 .sidebar button:hover,
+body.theme-win8 .sidebar-bottom button:hover { color: #0067b8; background: #eaf5fc; border-color: #0078d7; }
+body.theme-win8 .search-input,
+body.theme-win8 .sidebar input,
+body.theme-win8 .sidebar select {
+    min-height: 36px;
+    padding: 7px 10px;
+    color: #333;
+    background: #fff;
+    border: 1px solid #aaa;
+    border-radius: 0;
+}
+body.theme-win8 .contact-item {
+    min-height: 58px;
+    margin: 0;
+    padding: 8px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #e5e5e5;
+    border-radius: 0;
+}
+body.theme-win8 .contact-item:hover,
+body.theme-win8 .contact-item.active { background: #dff1fb; border: 0; }
+body.theme-win8 .contact-info strong { color: #222; font-size: 14px; }
+body.theme-win8 .contact-avatar,
+body.theme-win8 .avatar,
+body.theme-win8 .profile-avatar { border: 0; border-radius: 0; }
+body.theme-win8 .welcome-panel { background: #fff; }
+body.theme-win8 .welcome-panel h2 { color: #0078d7; font-size: 28px; font-weight: 300; }
+body.theme-win8 .welcome-panel p,
+body.theme-win8 .welcome-tip { color: #666; font-size: 14px; }
+body.theme-win8 .messenger-statusbar {
+    min-height: 27px;
+    padding: 5px 10px;
+    color: #555;
+    background: #eee;
+    border-top: 1px solid #ddd;
+    font-size: 12px;
+}
+
+/* Chat panel and message bubbles */
+body.theme-win8 .chat-window { background: #fff; }
+body.theme-win8 .chat-header {
+    min-height: 58px;
+    padding: 10px 16px;
+    background: #f4f4f4;
+    border-bottom: 1px solid #ddd;
+}
+body.theme-win8 .chat-header strong { color: #0078d7; font-size: 17px; font-weight: 600; }
+body.theme-win8 .chat-messages { padding: 18px; background: #fff; }
+body.theme-win8 .message-bubble,
+body.theme-win8 .message-content {
+    border-radius: 0;
+    box-shadow: none;
+}
+body.theme-win8 .message.own .message-bubble,
+body.theme-win8 .message.own .message-content { background: #dff1fb; }
+body.theme-win8 .message:not(.own) .message-bubble,
+body.theme-win8 .message:not(.own) .message-content { background: #f1f1f1; }
+body.theme-win8 .chat-input-area,
+body.theme-win8 .message-input-area { background: #f4f4f4; border-top: 1px solid #ddd; }
+body.theme-win8 textarea,
+body.theme-win8 .chat-input-area input,
+body.theme-win8 .chat-input-area textarea {
+    border: 1px solid #aaa;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Buttons and forms */
+body.theme-win8 .primary-btn,
+body.theme-win8 .login-box button.primary-btn,
+body.theme-win8 .chat-window button.primary-btn {
+    min-height: 40px;
+    padding: 9px 18px;
+    color: #fff;
+    background: #0078d7;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-weight: 600;
+}
+body.theme-win8 .primary-btn:hover { background: #1689e8; }
+body.theme-win8 .secondary-btn {
+    min-height: 38px;
+    color: #0078d7;
+    background: #fff;
+    border: 1px solid #0078d7;
+    border-radius: 0;
+}
+body.theme-win8 input,
+body.theme-win8 select,
+body.theme-win8 textarea {
+    border-radius: 0;
+    box-shadow: none;
+}
+body.theme-win8 input:focus,
+body.theme-win8 textarea:focus,
+body.theme-win8 select:focus { outline: 2px solid #0078d7; outline-offset: -1px; }
+
+/* Login: Windows 8 clean Metro panel */
+body.theme-win8 .login-screen {
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(255,255,255,.16), transparent 28%),
+      linear-gradient(135deg, #0078d7, #005a9e 72%, #004578);
+}
+body.theme-win8 .login-box {
+    width: 390px;
+    padding: 34px;
+    color: #333;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 16px 42px rgba(0,0,0,.2);
+}
+body.theme-win8 .login-box h1 { color: #0078d7; font-size: 42px; font-weight: 300; letter-spacing: 0; }
+body.theme-win8 .login-box h2 { color: #555; font-size: 18px; font-weight: 300; }
+body.theme-win8 .login-box input { height: 42px; padding: 10px 12px; border: 1px solid #aaa; border-radius: 0; }
+body.theme-win8 .login-tabs { display: flex; gap: 4px; }
+body.theme-win8 .login-tabs button { flex: 1; border-radius: 0; }
+body.theme-win8 .login-footer { color: rgba(255,255,255,.8); }
+
+/* Taskbar and start panel */
+body.theme-win8 .taskbar {
+    height: 46px;
+    padding: 4px 8px;
+    background: #1f1f1f;
+    border: 0;
+    box-shadow: none;
+}
+body.theme-win8 .start-button {
+    height: 38px;
+    padding: 0 18px;
+    color: #fff;
+    background: #0078d7;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 14px;
+}
+body.theme-win8 .start-button:hover { background: #1689e8; }
+body.theme-win8 .taskbar-app {
+    height: 36px;
+    color: #eee;
+    background: #333;
+    border: 0;
+    border-radius: 0;
+}
+body.theme-win8 .taskbar-app.active,
+body.theme-win8 .taskbar-app:hover { background: #0078d7; }
+body.theme-win8 .system-tray { color: #fff; background: transparent; border: 0; }
+body.theme-win8 .start-menu {
+    bottom: 46px;
+    left: 0;
+    width: 290px;
+    padding: 12px;
+    color: #fff;
+    background: #0078d7;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+body.theme-win8 .start-menu button { width: 100%; padding: 13px; color: #fff; background: transparent; border: 0; border-radius: 0; text-align: left; }
+body.theme-win8 .start-menu button:hover { background: rgba(255,255,255,.2); }
+body.theme-win8 .start-header { padding: 12px; font-size: 20px; font-weight: 300; }
+
+/* Settings and utility windows */
+body.theme-win8 .theme-grid button,
+body.theme-win8 .window-body button { border-radius: 0; }
+body.theme-win8 .theme-grid button { background: #f4f4f4; border: 1px solid #ddd; }
+body.theme-win8 .theme-grid button:hover { background: #e5f4fc; border-color: #0078d7; }
+body.theme-win8 hr { border: 0; border-top: 1px solid #ddd; }
+body.theme-win8 .media-button { border-radius: 0; }
+body.theme-win8 .message-video { border-radius: 0; }
+
+@media (max-width: 700px) {
+    body.theme-win8 .desktop { padding: 10px 10px 52px; }
+    body.theme-win8 .desktop-icons { gap: 8px; }
+    body.theme-win8 .desktop-icon { width: 82px; min-height: 82px; padding: 8px 4px; }
+    body.theme-win8 .desktop-icon span { font-size: 26px; }
+    body.theme-win8 .desktop-icon small { font-size: 11px; }
+    body.theme-win8 .window,
+    body.theme-win8 .messenger-window { top: 8px; left: 8px; width: calc(100vw - 16px); height: calc(100vh - 62px); max-width: none; max-height: none; }
+    body.theme-win8 .sidebar { width: 38%; min-width: 125px; padding: 10px 7px; }
+    body.theme-win8 .titlebar { min-height: 40px; }
+    body.theme-win8 .titlebar button,
+    body.theme-win8 .window-controls button { width: 34px; height: 40px; }
+    body.theme-win8 .taskbar { height: 42px; }
+    body.theme-win8 .start-menu { bottom: 42px; }
+}
+
+/* =========================================================
+   MESSA 2014 EDITION — Windows 8.1 / classic Skype inspired
+   Visual-only overrides. Existing app behavior is unchanged.
+========================================================= */
+body.theme-win8 {
+  --messa-blue: #0078d7;
+  --messa-blue-dark: #005a9e;
+  --messa-cyan: #00a6d6;
+  --messa-ink: #263746;
+  --messa-muted: #718096;
+  --messa-line: #d9e3eb;
+  --messa-panel: #ffffff;
+  font-family: "Segoe UI", "Segoe UI Light", Tahoma, Arial, sans-serif;
+  color: var(--messa-ink);
+  background: #0879bd;
+}
+
+body.theme-win8 .desktop {
+  background:
+    radial-gradient(ellipse at 76% 18%, rgba(255,255,255,.19), transparent 30%),
+    radial-gradient(ellipse at 18% 85%, rgba(0,35,90,.20), transparent 38%),
+    linear-gradient(135deg, #087fc2 0%, #0871ad 48%, #07558e 100%);
+}
+
+body.theme-win8 .desktop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  background-image: linear-gradient(120deg, transparent 48%, rgba(255,255,255,.12) 49%, transparent 50%);
+  background-size: 190px 190px;
+}
+
+body.theme-win8 .desktop-icons { gap: 12px; padding: 18px; }
+body.theme-win8 .desktop-icon {
+  width: 92px; min-height: 92px; padding: 10px 7px;
+  color: #fff; background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.17); border-radius: 3px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.28);
+  transition: background .16s ease, transform .16s ease;
+}
+body.theme-win8 .desktop-icon:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+body.theme-win8 .desktop-icon span { font-size: 32px; }
+body.theme-win8 .desktop-icon small { font-size: 11px; font-weight: 500; }
+
+body.theme-win8 .window,
+body.theme-win8 .messenger-window {
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 4px;
+  background: #f7f9fb;
+  box-shadow: 0 16px 42px rgba(0,25,55,.30), 0 2px 7px rgba(0,0,0,.13);
+  overflow: hidden;
+}
+body.theme-win8 .titlebar {
+  min-height: 42px; padding: 0 9px 0 15px;
+  color: #fff;
+  background: linear-gradient(180deg, #168bd2 0%, #0874bd 100%);
+  border: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 13px; font-weight: 600;
+  text-shadow: 0 1px 1px rgba(0,0,0,.2);
+}
+body.theme-win8 .titlebar button,
+body.theme-win8 .window-controls button {
+  width: 38px; height: 32px; margin: 0 1px;
+  color: white; background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.12); border-radius: 2px;
+}
+body.theme-win8 .titlebar button:hover,
+body.theme-win8 .window-controls button:hover { background: rgba(255,255,255,.25); }
+body.theme-win8 .window-controls .close-btn { background: #d9534f; border-color: #d9534f; }
+body.theme-win8 .window-controls .close-btn:hover { background: #c9302c; }
+
+body.theme-win8 .messenger-content { background: #f5f8fa; }
+body.theme-win8 .sidebar {
+  background: linear-gradient(180deg, #f2f7fa, #eaf1f6);
+  border-right: 1px solid #cbd9e3;
+}
+body.theme-win8 .user-card,
+body.theme-win8 .sidebar-profile {
+  margin: 0 0 12px; padding: 14px 12px;
+  background: linear-gradient(135deg, #e2f4fc, #f8fcff);
+  border: 1px solid #c9e4f1; border-radius: 3px;
+}
+body.theme-win8 .avatar,
+body.theme-win8 .contact-avatar,
+body.theme-win8 .profile-avatar {
+  border: 2px solid #fff; border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(27,68,96,.18);
+}
+body.theme-win8 .sidebar-heading,
+body.theme-win8 .sidebar h3 {
+  color: #527083; font-size: 11px; font-weight: 700;
+  letter-spacing: .7px; text-transform: uppercase;
+}
+body.theme-win8 .contact-item {
+  min-height: 62px; margin: 2px 5px; padding: 9px;
+  border: 1px solid transparent; border-radius: 3px;
+  transition: background .12s ease, border-color .12s ease;
+}
+body.theme-win8 .contact-item:hover { background: #e4f3fa; border-color: #c7e5f3; }
+body.theme-win8 .contact-item.active { background: #d8effb; border-color: #9fd4ed; }
+body.theme-win8 .contact-info strong { color: #263746; font-size: 13px; font-weight: 600; }
+body.theme-win8 .contact-info small { color: #8293a0; font-size: 11px; }
+body.theme-win8 .search-input,
+body.theme-win8 .sidebar input,
+body.theme-win8 .sidebar select {
+  min-height: 34px; padding: 7px 10px;
+  color: #314657; background: #fff;
+  border: 1px solid #c7d5df; border-radius: 3px;
+}
+body.theme-win8 .search-input:focus,
+body.theme-win8 .sidebar input:focus { border-color: #1597d0; outline: 2px solid rgba(21,151,208,.13); }
+
+body.theme-win8 .welcome-panel { background: #fff; }
+body.theme-win8 .welcome-panel h2 { color: #087fbd; font-size: 30px; font-weight: 300; letter-spacing: -.5px; }
+body.theme-win8 .welcome-panel p,
+body.theme-win8 .welcome-tip { color: #718494; font-size: 13px; }
+body.theme-win8 .welcome-art { filter: saturate(.9); }
+body.theme-win8 .messenger-statusbar {
+  min-height: 27px; color: #718494;
+  background: #edf3f7; border-top: 1px solid #d8e2e9;
+  font-size: 11px;
+}
+
+body.theme-win8 .chat-window { background: #fff; }
+body.theme-win8 .chat-header {
+  min-height: 58px; padding: 10px 16px;
+  background: linear-gradient(180deg, #fff, #f4f8fb);
+  border-bottom: 1px solid #dce6ed;
+}
+body.theme-win8 .chat-header strong { color: #087fbd; font-size: 16px; font-weight: 600; }
+body.theme-win8 .chat-messages { padding: 18px; background: #fbfdfe; }
+body.theme-win8 .message-bubble,
+body.theme-win8 .message-content {
+  border: 1px solid #e0e8ee; border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(27,61,82,.05);
+}
+body.theme-win8 .message.own .message-bubble,
+body.theme-win8 .message.own .message-content { background: #e4f5fc; border-color: #c9e8f5; }
+body.theme-win8 .message:not(.own) .message-bubble,
+body.theme-win8 .message:not(.own) .message-content { background: #fff; }
+body.theme-win8 .message-sender { color: #087fbd; font-weight: 600; }
+body.theme-win8 .message-time { color: #93a2ad; font-size: 10px; }
+body.theme-win8 .chat-compose,
+body.theme-win8 .chat-input-area,
+body.theme-win8 .message-input-area {
+  background: #f1f6f9; border-top: 1px solid #dbe5eb;
+}
+body.theme-win8 textarea,
+body.theme-win8 .chat-input-area input,
+body.theme-win8 .chat-input-area textarea {
+  color: #263746; background: #fff;
+  border: 1px solid #c7d5df; border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.035);
+}
+
+body.theme-win8 button { transition: background-color .14s ease, border-color .14s ease, color .14s ease; }
+body.theme-win8 .primary-btn,
+body.theme-win8 .login-box button.primary-btn,
+body.theme-win8 .chat-window button.primary-btn {
+  min-height: 38px; padding: 8px 17px;
+  color: #fff; background: linear-gradient(180deg, #1599d5, #0878bd);
+  border: 1px solid #0870ad; border-radius: 3px;
+  box-shadow: 0 1px 1px rgba(0,0,0,.08);
+  font-weight: 600;
+}
+body.theme-win8 .primary-btn:hover { background: linear-gradient(180deg, #27a9e3, #0a85c9); }
+body.theme-win8 .secondary-btn {
+  min-height: 36px; color: #0878bd; background: #fff;
+  border: 1px solid #b8d4e3; border-radius: 3px;
+}
+body.theme-win8 .secondary-btn:hover { background: #eaf6fc; border-color: #79bfdf; }
+body.theme-win8 input,
+body.theme-win8 select,
+body.theme-win8 textarea { border-radius: 3px; }
+body.theme-win8 input:focus,
+body.theme-win8 textarea:focus,
+body.theme-win8 select:focus { outline: 2px solid rgba(0,120,215,.18); border-color: #168dcc; }
+
+body.theme-win8 .login-screen {
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255,255,255,.22), transparent 25%),
+    radial-gradient(circle at 15% 85%, rgba(0,38,83,.22), transparent 32%),
+    linear-gradient(135deg, #087fc2 0%, #086ba8 55%, #064c80 100%);
+}
+body.theme-win8 .login-box {
+  width: 390px; padding: 34px 36px;
+  color: #263746; background: rgba(255,255,255,.97);
+  border: 1px solid rgba(255,255,255,.9); border-radius: 4px;
+  box-shadow: 0 18px 50px rgba(0,27,57,.30);
+}
+body.theme-win8 .login-logo { margin-bottom: 24px; }
+body.theme-win8 .login-logo .logo-icon { font-size: 36px; }
+body.theme-win8 .login-box h1 { color: #087fbd; font-size: 39px; font-weight: 300; letter-spacing: -1px; }
+body.theme-win8 .login-box small { color: #7d929f; font-size: 11px; }
+body.theme-win8 .login-box label { color: #526b7b; font-size: 12px; font-weight: 600; }
+body.theme-win8 .login-box input { height: 40px; padding: 9px 11px; border: 1px solid #c7d5df; border-radius: 3px; }
+body.theme-win8 .login-tabs { gap: 5px; }
+body.theme-win8 .login-tabs button { border-radius: 3px; }
+body.theme-win8 .login-footer { color: rgba(255,255,255,.82); font-size: 11px; }
+body.theme-win8 .login-hint { color: #7c8f9b; font-size: 12px; }
+
+body.theme-win8 .taskbar {
+  height: 46px; padding: 4px 8px;
+  background: rgba(20,31,42,.96); border: 0;
+  box-shadow: 0 -1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+}
+body.theme-win8 .start-button {
+  height: 38px; padding: 0 17px;
+  color: #fff; background: #087fbd;
+  border: 0; border-radius: 2px; box-shadow: none;
+  font-size: 13px; font-weight: 600;
+}
+body.theme-win8 .start-button:hover { background: #1598d2; }
+body.theme-win8 .taskbar-app {
+  height: 36px; color: #eaf3f8;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 2px;
+}
+body.theme-win8 .taskbar-app.active,
+body.theme-win8 .taskbar-app:hover { background: #087fbd; border-color: #1598d2; }
+body.theme-win8 .system-tray { color: #eaf3f8; background: transparent; border: 0; font-size: 12px; }
+body.theme-win8 .start-menu {
+  bottom: 46px; left: 0; width: 292px; padding: 12px;
+  color: #fff; background: rgba(7,111,171,.98);
+  border: 1px solid rgba(255,255,255,.22); border-radius: 3px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.28);
+}
+body.theme-win8 .start-menu button {
+  width: 100%; padding: 12px; color: #fff;
+  background: transparent; border: 1px solid transparent;
+  border-radius: 2px; text-align: left;
+}
+body.theme-win8 .start-menu button:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.13); }
+body.theme-win8 .start-header { padding: 12px; font-size: 19px; font-weight: 300; }
+
+body.theme-win8 .small-window .window-body { background: #f8fafb; }
+body.theme-win8 .theme-grid button,
+body.theme-win8 .window-body button { border-radius: 3px; }
+body.theme-win8 .theme-grid button { background: #fff; border: 1px solid #d5e0e7; }
+body.theme-win8 .theme-grid button:hover { background: #eaf6fc; border-color: #8ac9e3; }
+body.theme-win8 hr { border: 0; border-top: 1px solid #dce5eb; }
+body.theme-win8 .media-button { border-radius: 3px; }
+body.theme-win8 .message-video { border-radius: 4px; }
+body.theme-win8 .status-dot { box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+
+@media (max-width: 700px) {
+  body.theme-win8 .desktop { padding: 8px 8px 50px; }
+  body.theme-win8 .desktop-icons { gap: 6px; padding: 8px; }
+  body.theme-win8 .desktop-icon { width: 76px; min-height: 78px; padding: 7px 4px; }
+  body.theme-win8 .desktop-icon span { font-size: 25px; }
+  body.theme-win8 .desktop-icon small { font-size: 10px; }
+  body.theme-win8 .window,
+  body.theme-win8 .messenger-window { top: 6px; left: 6px; width: calc(100vw - 12px); height: calc(100vh - 58px); max-width: none; max-height: none; }
+  body.theme-win8 .sidebar { width: 38%; min-width: 118px; padding: 8px 6px; }
+  body.theme-win8 .titlebar { min-height: 40px; }
+  body.theme-win8 .titlebar button,
+  body.theme-win8 .window-controls button { width: 32px; height: 34px; }
+  body.theme-win8 .login-box { width: min(390px, calc(100vw - 28px)); padding: 26px 22px; }
+  body.theme-win8 .taskbar { height: 42px; }
+  body.theme-win8 .start-menu { bottom: 42px; }
+}
+
+
+/* =====================================================
+   MESSA — WINDOWS 8.1 DESKTOP / METRO UI
+   Visual override for the existing MESSA markup.
+   Keeps all existing IDs, classes and JavaScript hooks.
+===================================================== */
+:root{
+  --w81-blue:#0078d7;--w81-blue2:#0063b1;--w81-cyan:#00a4ef;
+  --w81-ink:#202020;--w81-muted:#737373;--w81-line:#d9d9d9;
+  --w81-paper:#fff;--w81-panel:#f2f2f2;--w81-shadow:0 12px 34px rgba(0,0,0,.22)
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;font-family:"Segoe UI",SegoeUI,Arial,sans-serif;font-size:14px;color:var(--w81-ink)}
+body.theme-win8{background:#087dbb}
+button,input,select,textarea{font-family:"Segoe UI",SegoeUI,Arial,sans-serif}
+button{font-weight:400;transition:background .12s ease,border-color .12s ease}
+.hidden{display:none!important}
+
+/* Desktop: Windows 8.1 blue geometric wallpaper */
+body.theme-win8 .desktop{
+ position:fixed;inset:0;padding:24px 18px 58px;overflow:hidden;
+ background-color:#087dbb;
+ background-image:linear-gradient(135deg,transparent 0 47%,rgba(0,37,80,.13) 47% 53%,transparent 53%),linear-gradient(45deg,transparent 0 67%,rgba(255,255,255,.07) 67% 73%,transparent 73%),linear-gradient(120deg,#087dbb 0%,#006eaa 52%,#07558e 100%);
+}
+body.theme-win8 .desktop:before{content:"Messa";position:absolute;right:5vw;top:5vh;color:rgba(255,255,255,.10);font-size:clamp(70px,15vw,190px);font-weight:200;letter-spacing:-9px;pointer-events:none}
+body.theme-win8 .desktop-icons{position:absolute;z-index:1;top:18px;left:18px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,86px);gap:8px;padding:0}
+body.theme-win8 .desktop-icon{width:82px;min-height:78px;padding:8px 5px;color:#fff;background:transparent;border:1px solid transparent;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-shadow:0 1px 2px #16435d}
+body.theme-win8 .desktop-icon:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.22)}
+body.theme-win8 .desktop-icon:focus{outline:1px dotted #fff}
+body.theme-win8 .desktop-icon span{font-size:31px;line-height:1.1}
+body.theme-win8 .desktop-icon small{font-size:12px;color:#fff}
+
+/* Window frame — clean Windows 8.1 app chrome */
+body.theme-win8 .window{
+ position:absolute;z-index:3;display:flex;flex-direction:column;overflow:hidden;
+ background:#fff;border:1px solid rgba(0,0,0,.25);border-radius:0;
+ box-shadow:var(--w81-shadow);color:#222
+}
+body.theme-win8 .messenger-window{left:50%;top:50%;width:min(1000px,calc(100vw - 100px));height:min(650px,calc(100vh - 112px));transform:translate(-50%,-50%);max-width:none;max-height:none}
+body.theme-win8 .titlebar{height:38px;min-height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 14px;background:#fff;color:#333;border-bottom:1px solid #e5e5e5;font-size:13px;font-weight:600;cursor:move}
+body.theme-win8 .window-controls{height:100%;display:flex;align-items:stretch;gap:0}
+body.theme-win8 .window-controls button{width:44px;height:37px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#444;font-size:15px}
+body.theme-win8 .window-controls button:hover{background:#e5e5e5}
+body.theme-win8 .window-controls .close-btn:hover{background:#e81123;color:#fff}
+body.theme-win8 .messenger-content{display:flex;flex:1;min-height:0;background:#fff;overflow:hidden}
+
+/* Contact pane */
+body.theme-win8 .sidebar{width:280px;min-width:250px;display:flex;flex-direction:column;padding:0;background:#f3f3f3;border-right:1px solid #ddd;overflow:hidden}
+body.theme-win8 .user-card{display:flex;align-items:center;gap:12px;padding:18px 16px;background:#0078d7;color:#fff;min-height:86px}
+body.theme-win8 .avatar{width:48px;height:48px;min-width:48px;display:grid;place-items:center;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.65);border-radius:50%;font-size:25px;overflow:hidden}
+body.theme-win8 .user-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+body.theme-win8 .user-info strong{font-size:16px;font-weight:400;color:#fff;overflow:hidden;text-overflow:ellipsis}
+body.theme-win8 #statusSelect{max-width:135px;padding:3px 5px;color:#fff;background:rgba(0,0,0,.13);border:1px solid rgba(255,255,255,.35);border-radius:0;font-size:11px}
+body.theme-win8 #statusSelect option{color:#222;background:#fff}
+body.theme-win8 .sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:17px 16px 9px;color:#555;font-size:12px;font-weight:600;letter-spacing:1px}
+body.theme-win8 .sidebar-heading button{width:28px;height:28px;padding:0;background:#0078d7;color:#fff;border:0;border-radius:0;font-size:21px;line-height:1}
+body.theme-win8 .sidebar-heading button:hover{background:#005a9e}
+body.theme-win8 .search-input{height:36px;margin:0 12px 10px;padding:7px 10px;background:#fff;border:1px solid #c8c8c8;border-radius:0;font-size:13px}
+body.theme-win8 .contact-list{flex:1;min-height:0;overflow:auto;padding:0 7px 8px}
+body.theme-win8 .contact-item{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 9px;margin:2px 0;background:transparent;border:1px solid transparent;border-radius:0;cursor:pointer}
+body.theme-win8 .contact-item:hover{background:#e5f3fb;border-color:#d1eafa}
+body.theme-win8 .contact-item.selected{background:#d9effb;border-left:3px solid #0078d7;padding-left:7px}
+body.theme-win8 .contact-avatar{width:40px;height:40px;min-width:40px;display:grid;place-items:center;background:#d7eaf5;border-radius:50%;font-size:21px;overflow:hidden}
+body.theme-win8 .contact-details{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+body.theme-win8 .contact-details strong{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.theme-win8 .contact-details small{font-size:11px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.theme-win8 .online-dot{font-size:11px}
+body.theme-win8 .sidebar-bottom{display:flex;gap:0;padding:7px;background:#e7e7e7;border-top:1px solid #d5d5d5}
+body.theme-win8 .sidebar-bottom button{flex:1;min-width:0;padding:8px 3px;background:transparent;color:#444;border:0;border-radius:0;font-size:11px}
+body.theme-win8 .sidebar-bottom button:hover{background:#d4eaf7;color:#005a9e}
+
+/* Empty / welcome state */
+body.theme-win8 .welcome-panel{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px;text-align:center;background:#fff}
+body.theme-win8 .welcome-art{width:94px;height:94px;display:grid;place-items:center;margin-bottom:22px;background:#0078d7;color:#fff;font-size:48px;border-radius:0;box-shadow:10px 10px 0 #d8edf8}
+body.theme-win8 .welcome-panel h2{margin:0 0 9px;color:#333;font-size:29px;font-weight:300}
+body.theme-win8 .welcome-panel p{margin:0;color:#777;font-size:14px}
+body.theme-win8 .welcome-tip{margin-top:24px;padding:10px 16px;background:#f2f8fb;color:#39718e;border-left:3px solid #00a4ef;font-size:12px}
+body.theme-win8 .messenger-statusbar{height:28px;min-height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#f4f4f4;border-top:1px solid #ddd;color:#777;font-size:11px}
+
+/* Chat windows */
+body.theme-win8 .chat-window{width:min(560px,calc(100vw - 30px));height:min(570px,calc(100vh - 90px));min-width:280px;min-height:280px;display:flex;flex-direction:column}
+body.theme-win8 .chat-header{min-height:54px;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0078d7;color:#fff;font-size:14px;font-weight:400;border:0}
+body.theme-win8 .chat-header img{border-radius:50%!important;border:2px solid rgba(255,255,255,.7)}
+body.theme-win8 .chat-messages{flex:1;min-height:0;overflow:auto;padding:18px;background:#fff;background-image:linear-gradient(#fff,#fff)}
+body.theme-win8 .chat-compose{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px;background:#f2f2f2;border-top:1px solid #ddd}
+body.theme-win8 .chat-compose input{flex:1;min-width:100px;height:38px;padding:8px 11px;background:#fff;border:1px solid #c8c8c8;border-radius:0;font-size:13px}
+body.theme-win8 .chat-compose button{min-height:36px;padding:0 16px;background:#0078d7;color:#fff;border:1px solid #0078d7;border-radius:0;font-size:13px}
+body.theme-win8 .chat-compose button:hover{background:#005a9e;border-color:#005a9e}
+body.theme-win8 .chat-compose button:disabled{opacity:.5}
+
+/* Message bubbles, media */
+body.theme-win8 .message{max-width:78%;margin:8px 0;padding:9px 12px;border-radius:0;line-height:1.45;overflow-wrap:anywhere}
+body.theme-win8 .message-video{max-width:100%;border-radius:0}
+body.theme-win8 .media-button{border-radius:0}
+
+/* Login — Windows 8.1 account panel */
+body.theme-win8 .login-screen{background:linear-gradient(135deg,#0078d7 0%,#0063a9 55%,#004b87 100%);}
+body.theme-win8 .login-box{width:390px;max-width:calc(100vw - 30px);padding:34px 38px;background:#fff;border:0;border-radius:0;box-shadow:0 18px 48px rgba(0,0,0,.25)}
+body.theme-win8 .login-logo{display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:24px}
+body.theme-win8 .login-logo .logo-icon{font-size:42px}
+body.theme-win8 .login-box h1{margin:0;color:#0078d7;font-size:38px;font-weight:300;letter-spacing:-1.5px;text-align:left}
+body.theme-win8 .login-box small{color:#777;font-size:11px}
+body.theme-win8 .login-box label{display:block;margin:12px 0 5px;color:#555;font-size:12px;font-weight:600}
+body.theme-win8 .login-box input{width:100%;height:40px;margin:0 0 8px;padding:9px 11px;border:1px solid #c8c8c8;border-radius:0;background:#fff}
+body.theme-win8 .login-box input:focus,body.theme-win8 input:focus,body.theme-win8 textarea:focus,body.theme-win8 select:focus{outline:1px solid #0078d7;border-color:#0078d7;box-shadow:none}
+body.theme-win8 .login-tabs{display:flex;gap:0;margin-bottom:18px;border-bottom:2px solid #e5e5e5}
+body.theme-win8 .login-tabs button{flex:1;margin:0;padding:10px;background:transparent;color:#555;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:13px}
+body.theme-win8 .login-tabs button.active{color:#0078d7;border-bottom-color:#0078d7}
+body.theme-win8 .login-box .primary-btn{width:100%;min-height:40px;margin-top:12px;padding:9px 14px;background:#0078d7;color:#fff;border:0;border-radius:0;font-size:14px}
+body.theme-win8 .login-box .primary-btn:hover{background:#005a9e}
+body.theme-win8 .login-box .secondary-btn{width:100%;min-height:38px;margin-top:9px;background:#fff;color:#0078d7;border:1px solid #0078d7;border-radius:0}
+body.theme-win8 .login-box .secondary-btn:hover{background:#eaf6fd}
+body.theme-win8 .login-hint{margin:18px 0 0;color:#888;text-align:center;font-size:12px}
+body.theme-win8 .login-footer{position:absolute;bottom:18px;left:0;right:0;color:rgba(255,255,255,.85);text-align:center;font-size:11px}
+
+/* Secondary windows */
+body.theme-win8 .small-window{width:min(430px,calc(100vw - 24px));max-height:calc(100vh - 80px)}
+body.theme-win8 .window-body{flex:1;overflow:auto;padding:22px;background:#fff}
+body.theme-win8 .window-body h2{margin:0 0 16px;color:#333;font-size:22px;font-weight:300}
+body.theme-win8 .window-body label{display:block;margin:12px 0 5px;color:#555;font-size:12px}
+body.theme-win8 .window-body input:not([type=checkbox]){width:100%;height:38px;padding:8px 10px;border:1px solid #c8c8c8;border-radius:0}
+body.theme-win8 .window-body button,.theme-win8 .theme-grid button{border-radius:0}
+body.theme-win8 .primary-btn{padding:9px 16px;background:#0078d7;color:#fff;border:0;border-radius:0}
+body.theme-win8 .secondary-btn{padding:8px 14px;background:#fff;color:#0078d7;border:1px solid #0078d7;border-radius:0}
+body.theme-win8 .theme-grid button{padding:10px;background:#f7f7f7;color:#333;border:1px solid #ddd}
+body.theme-win8 .theme-grid button:hover{background:#e5f4fc;border-color:#0078d7}
+body.theme-win8 .profile-avatar{width:76px;height:76px;display:grid;place-items:center;margin:8px auto 18px;background:#e5f4fc;font-size:38px}
+body.theme-win8 .about-body{text-align:center}
+body.theme-win8 .about-logo{font-size:54px}
+
+/* Start menu and taskbar */
+body.theme-win8 .taskbar{position:absolute;z-index:1000;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;gap:8px;padding:4px 8px;background:rgba(24,34,43,.97);border:0;border-top:1px solid rgba(255,255,255,.2);box-shadow:0 -2px 10px rgba(0,0,0,.18)}
+body.theme-win8 .start-button{height:38px;min-width:82px;padding:0 14px;background:#0078d7;color:#fff;border:0;border-radius:0;font-size:13px}
+body.theme-win8 .start-button:hover{background:#1595e5}
+body.theme-win8 .taskbar-apps{display:flex;flex:1;gap:4px;min-width:0}
+body.theme-win8 .taskbar-app{height:36px;max-width:180px;padding:0 13px;background:rgba(255,255,255,.09);color:#fff;border:0;border-bottom:2px solid transparent;border-radius:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.theme-win8 .taskbar-app.active,body.theme-win8 .taskbar-app:hover{background:rgba(0,120,215,.9);border-bottom-color:#51c5ff}
+body.theme-win8 .system-tray{display:flex;align-items:center;gap:12px;padding:0 12px;color:#fff;background:transparent;border:0;font-size:12px}
+body.theme-win8 .start-menu{position:absolute;z-index:1100;left:8px;bottom:54px;width:310px;padding:12px;background:#0878bd;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+body.theme-win8 .start-header{padding:12px;font-size:21px;font-weight:300}
+body.theme-win8 .start-menu button{display:block;width:100%;padding:12px;background:transparent;color:#fff;border:0;border-radius:0;text-align:left;font-size:14px}
+body.theme-win8 .start-menu button:hover{background:rgba(255,255,255,.17)}
+body.theme-win8 .start-menu hr{border:0;border-top:1px solid rgba(255,255,255,.3)}
+
+/* Scrollbars and focus */
+body.theme-win8 ::-webkit-scrollbar{width:10px;height:10px}
+body.theme-win8 ::-webkit-scrollbar-track{background:#f2f2f2}
+body.theme-win8 ::-webkit-scrollbar-thumb{background:#c7c7c7;border:2px solid #f2f2f2}
+body.theme-win8 ::-webkit-scrollbar-thumb:hover{background:#999}
+body.theme-win8 button:focus-visible{outline:2px solid #0078d7;outline-offset:1px}
+
+@media(max-width:760px){
+ body.theme-win8 .desktop{padding:8px 8px 54px}
+ body.theme-win8 .desktop-icons{top:8px;left:8px;grid-template-rows:repeat(2,76px);grid-auto-flow:column}
+ body.theme-win8 .desktop-icon{width:68px;min-height:70px}
+ body.theme-win8 .desktop-icon span{font-size:26px}
+ body.theme-win8 .messenger-window{left:5px;top:5px;transform:none;width:calc(100vw - 10px);height:calc(100vh - 62px)}
+ body.theme-win8 .sidebar{width:39%;min-width:120px}
+ body.theme-win8 .sidebar-bottom{flex-wrap:wrap}
+ body.theme-win8 .sidebar-bottom button{font-size:10px}
+ body.theme-win8 .welcome-panel{padding:15px}
+ body.theme-win8 .welcome-panel h2{font-size:22px}
+ body.theme-win8 .chat-window{left:5px!important;top:5px!important;width:calc(100vw - 10px);height:calc(100vh - 62px)}
+ body.theme-win8 .taskbar{height:44px}
+ body.theme-win8 .start-menu{bottom:50px}
+}
+@media(max-width:420px){body.theme-win8 .sidebar{width:42%;min-width:112px}body.theme-win8 .user-card{padding:10px 8px;gap:7px}body.theme-win8 .avatar{width:36px;height:36px;min-width:36px;font-size:19px}body.theme-win8 .user-info strong{font-size:13px}body.theme-win8 .contact-item{gap:6px;padding:7px 4px}body.theme-win8 .contact-avatar{width:32px;height:32px;min-width:32px}body.theme-win8 .welcome-art{width:66px;height:66px;font-size:34px}body.theme-win8 .welcome-panel h2{font-size:18px}}
+
+
+/* =========================================================
+   MESSA WINDOWS 8.1 HYBRID — FINAL DESIGN LAYER
+   Flat Metro desktop + full Start Screen + modern messenger.
+   Existing Firebase/chat/media hooks and element IDs retained.
+========================================================= */
+:root {
+  --metro-blue: #0078d7;
+  --metro-cyan: #00a4ef;
+  --metro-dark: #005a9e;
+  --metro-ink: #202020;
+  --metro-muted: #666;
+  --metro-line: #dedede;
+  --metro-panel: #f2f2f2;
+}
+html, body { font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif !important; }
+body.theme-win8 { background: #0878b9 !important; color: var(--metro-ink); }
+button, input, select, textarea { font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif !important; }
+button { border-radius: 0 !important; box-shadow: none !important; }
+
+/* Desktop wallpaper: clean Windows 8.1 blue, not XP gradients. */
+body.theme-win8 .desktop {
+  inset: 0; padding: 0 0 48px !important; overflow: hidden;
+  background: #0878b9 !important;
+  background-image:
+    linear-gradient(135deg, transparent 0 58%, rgba(0,35,78,.10) 58% 72%, transparent 72%),
+    linear-gradient(45deg, transparent 0 68%, rgba(255,255,255,.055) 68% 82%, transparent 82%),
+    linear-gradient(120deg, #0878b9 0%, #006eaa 55%, #07558e 100%) !important;
+}
+body.theme-win8 .desktop:before {
+  content: "Messa"; position: absolute; right: 5vw; bottom: 8vh;
+  color: rgba(255,255,255,.10); font-size: clamp(76px, 15vw, 190px);
+  font-weight: 200; letter-spacing: -8px; pointer-events: none;
+}
+/* Metro Start screen replaces the old small XP-style popup. */
+body.theme-win8 .desktop-icons { display: none !important; }
+body.theme-win8 .metro-start-screen {
+  position: absolute !important; z-index: 900 !important; inset: 0 0 48px 0 !important;
+  display: flex; flex-direction: column; overflow: auto;
+  padding: clamp(24px, 5vw, 64px) clamp(22px, 7vw, 96px) 24px !important;
+  color: #fff; background: #0878b9 !important; border: 0 !important;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+body.theme-win8 .metro-start-screen.hidden { display: none !important; }
+body.theme-win8 .metro-start-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+  width: min(1120px, 100%); margin: 0 auto 34px;
+}
+body.theme-win8 .metro-eyebrow { margin-bottom: 4px; font-size: 13px; letter-spacing: 2px; opacity: .8; }
+body.theme-win8 .metro-start-header h1 { margin: 0; font-size: clamp(36px, 5vw, 54px); line-height: 1.05; font-weight: 200; letter-spacing: -1.5px; }
+body.theme-win8 .metro-start-header p { margin: 8px 0 0; color: rgba(255,255,255,.82); font-size: 14px; }
+body.theme-win8 .metro-account { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(0,0,0,.12); font-size: 13px; }
+body.theme-win8 .metro-account-icon { display: grid; place-items: center; width: 32px; height: 32px; background: rgba(255,255,255,.2); font-size: 20px; }
+body.theme-win8 .metro-account button { width: 34px; height: 32px; margin-left: 8px; color: #fff; background: transparent; border: 0; font-size: 20px; }
+body.theme-win8 .metro-account button:hover { background: rgba(255,255,255,.16); }
+body.theme-win8 .metro-section-title { width: min(1120px, 100%); margin: 0 auto 12px; color: rgba(255,255,255,.78); font-size: 12px; letter-spacing: 1.8px; }
+body.theme-win8 .metro-tiles {
+  display: grid; grid-template-columns: repeat(4, minmax(135px, 190px));
+  grid-auto-rows: 142px; gap: 8px; width: min(1120px, 100%); margin: 0 auto;
+}
+body.theme-win8 .metro-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  min-width: 0; padding: 14px; color: #fff; text-align: left; border: 0 !important;
+  transition: filter .12s ease, transform .12s ease; overflow: hidden;
+}
+body.theme-win8 .metro-tile:hover { filter: brightness(1.12); }
+body.theme-win8 .metro-tile:active { transform: scale(.985); }
+body.theme-win8 .metro-tile-icon { position: absolute; top: 13px; left: 14px; font-size: 31px; line-height: 1; }
+body.theme-win8 .metro-tile strong { font-size: 17px; font-weight: 400; }
+body.theme-win8 .metro-tile small { margin-top: 4px; color: rgba(255,255,255,.82); font-size: 11px; }
+body.theme-win8 .tile-messenger { grid-column: span 2; grid-row: span 2; background: #0078d7; }
+body.theme-win8 .tile-messenger .metro-tile-icon { top: 24px; left: 24px; font-size: 58px; }
+body.theme-win8 .tile-messenger strong { font-size: 25px; }
+body.theme-win8 .tile-profile { background: #00a4ef; }
+body.theme-win8 .tile-settings { background: #647d8c; }
+body.theme-win8 .tile-about { background: #008a9b; }
+body.theme-win8 .tile-public { background: #68217a; }
+body.theme-win8 .tile-signout { background: #525252; }
+body.theme-win8 .metro-start-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  width: min(1120px, 100%); margin: auto auto 0; padding-top: 26px;
+  color: rgba(255,255,255,.65); font-size: 11px;
+}
+body.theme-win8 .metro-start-footer button { padding: 8px 12px; color: #fff; background: rgba(0,0,0,.16); border: 0; }
+body.theme-win8 .metro-start-footer button:hover { background: rgba(0,0,0,.28); }
+
+/* Modern Windows 8.1 application frame. */
+body.theme-win8 .window {
+  border: 1px solid rgba(0,0,0,.20) !important; border-radius: 0 !important;
+  background: #fff !important; box-shadow: 0 12px 32px rgba(0,0,0,.24) !important;
+}
+body.theme-win8 .messenger-window {
+  left: 50% !important; top: 50% !important; transform: translate(-50%, -50%);
+  width: min(1040px, calc(100vw - 80px)) !important;
+  height: min(680px, calc(100vh - 92px)) !important;
+  max-width: none !important; max-height: none !important;
+}
+body.theme-win8 .titlebar {
+  min-height: 42px !important; height: 42px !important; padding: 0 0 0 16px !important;
+  color: #333 !important; background: #fff !important; border: 0 !important;
+  border-bottom: 1px solid #e5e5e5 !important; font-size: 14px; font-weight: 600;
+}
+body.theme-win8 .window-controls { height: 42px; gap: 0 !important; }
+body.theme-win8 .window-controls button {
+  width: 44px !important; height: 42px !important; padding: 0 !important;
+  color: #444 !important; background: #fff !important; border: 0 !important;
+  border-radius: 0 !important; font-size: 15px !important; font-weight: 400 !important;
+}
+body.theme-win8 .window-controls button:hover { background: #e5e5e5 !important; }
+body.theme-win8 .window-controls button.close-btn:hover { color: #fff !important; background: #e81123 !important; }
+body.theme-win8 .messenger-content { flex: 1; min-height: 0; background: #fff; }
+body.theme-win8 .sidebar {
+  width: 290px !important; min-width: 250px !important; padding: 0 !important;
+  background: #f2f2f2 !important; border-right: 1px solid #ddd !important;
+}
+body.theme-win8 .user-card { min-height: 94px; padding: 16px !important; background: #0078d7 !important; color: #fff; }
+body.theme-win8 .avatar { width: 48px; height: 48px; min-width: 48px; border: 2px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(255,255,255,.18); }
+body.theme-win8 .user-info strong { color: #fff; font-size: 16px; font-weight: 400; }
+body.theme-win8 #statusSelect { max-width: 135px; padding: 4px 6px; color: #fff; background: rgba(0,0,0,.15); border: 1px solid rgba(255,255,255,.35); border-radius: 0; }
+body.theme-win8 #statusSelect option { color: #222; background: #fff; }
+body.theme-win8 .sidebar-heading { padding: 16px 14px 9px; color: #555; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+body.theme-win8 .sidebar-heading button { width: 30px; height: 30px; color: #fff; background: #0078d7; border: 0; font-size: 21px; }
+body.theme-win8 .search-input { height: 38px; margin: 0 12px 10px; padding: 8px 10px; border: 1px solid #c8c8c8; border-radius: 0; background: #fff; }
+body.theme-win8 .contact-list { flex: 1; min-height: 0; padding: 0 7px 8px; overflow: auto; }
+body.theme-win8 .contact-item { min-height: 62px; margin: 2px 0; padding: 8px; background: transparent; border: 1px solid transparent; border-radius: 0; }
+body.theme-win8 .contact-item:hover { background: #e5f3fb; border-color: #d1eafa; }
+body.theme-win8 .contact-item.selected { padding-left: 6px; background: #d9effb; border-left: 3px solid #0078d7; }
+body.theme-win8 .contact-avatar { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; background: #dceef7; }
+body.theme-win8 .contact-details strong { font-size: 14px; font-weight: 600; }
+body.theme-win8 .contact-details small { color: #777; font-size: 11px; }
+body.theme-win8 .sidebar-bottom { gap: 0; padding: 6px; background: #e8e8e8; border-top: 1px solid #d6d6d6; }
+body.theme-win8 .sidebar-bottom button { flex: 1; min-width: 0; padding: 9px 3px; color: #444; background: transparent; border: 0; font-size: 11px; }
+body.theme-win8 .sidebar-bottom button:hover { color: #005a9e; background: #d5edf9; }
+body.theme-win8 .welcome-panel { background: #fff !important; }
+body.theme-win8 .welcome-art { width: 88px; height: 88px; margin-bottom: 22px; color: #fff; background: #0078d7; border-radius: 0; box-shadow: 9px 9px 0 #d9effb; }
+body.theme-win8 .welcome-panel h2 { color: #333; font-size: 30px; font-weight: 300; }
+body.theme-win8 .welcome-panel p { color: #777; }
+body.theme-win8 .welcome-tip { padding: 10px 14px; color: #39718e; background: #f0f8fc; border-left: 3px solid #00a4ef; }
+body.theme-win8 .messenger-statusbar { height: 28px; background: #f3f3f3; border-top: 1px solid #ddd; color: #777; }
+
+/* Chat layout and actual message classes generated by app.js. */
+body.theme-win8 .chat-window { width: min(590px, calc(100vw - 32px)); height: min(620px, calc(100vh - 90px)); background: #fff; }
+body.theme-win8 .chat-header { min-height: 56px; padding: 10px 16px; color: #fff; background: #0078d7; border: 0; }
+body.theme-win8 .chat-messages { display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #fff; }
+body.theme-win8 .message { max-width: 78%; padding: 10px 13px; border-radius: 0 !important; line-height: 1.45; overflow-wrap: anywhere; }
+body.theme-win8 .message.mine { align-self: flex-end; color: #17384a; background: #dff3fb; border-left: 3px solid #00a4ef; }
+body.theme-win8 .message.theirs { align-self: flex-start; color: #333; background: #f1f1f1; border-left: 3px solid #c8c8c8; }
+body.theme-win8 .message strong { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; opacity: .7; }
+body.theme-win8 .message small { display: block; margin-top: 5px; color: #777; font-size: 10px; text-align: right; }
+body.theme-win8 .chat-compose { gap: 7px; padding: 10px; background: #f2f2f2; border-top: 1px solid #ddd; }
+body.theme-win8 .chat-compose input, body.theme-win8 .chat-compose textarea { min-height: 38px; padding: 8px 10px; border: 1px solid #c8c8c8; border-radius: 0; background: #fff; }
+body.theme-win8 .chat-compose button { min-height: 38px; padding: 0 14px; color: #fff; background: #0078d7; border: 0; border-radius: 0; }
+body.theme-win8 .chat-compose button:hover { background: #005a9e; }
+body.theme-win8 .message-video { max-width: 100%; }
+
+/* Login, profile, settings and taskbar use the same flat Metro language. */
+body.theme-win8 .login-screen { background: linear-gradient(135deg,#0878b9,#005a9e) !important; }
+body.theme-win8 .login-box { border: 0; border-radius: 0 !important; box-shadow: 0 16px 42px rgba(0,0,0,.24); }
+body.theme-win8 .login-box button { border-radius: 0 !important; box-shadow: none; }
+body.theme-win8 .window-body { background: #fff !important; }
+body.theme-win8 .window-body input:not([type=checkbox]) { border-radius: 0; }
+body.theme-win8 .primary-btn { color: #fff; background: #0078d7; border: 0; border-radius: 0; }
+body.theme-win8 .secondary-btn { color: #0078d7; background: #fff; border: 1px solid #0078d7; border-radius: 0; }
+body.theme-win8 .taskbar {
+  position: absolute; z-index: 1200; left: 0; right: 0; bottom: 0; height: 48px;
+  display: flex; align-items: center; gap: 7px; padding: 4px 8px;
+  background: #202a33 !important; border: 0 !important; border-top: 1px solid rgba(255,255,255,.18);
+  box-shadow: none !important;
+}
+body.theme-win8 .start-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 88px; height: 38px; padding: 0 14px; color: #fff !important;
+  background: #0078d7 !important; border: 0 !important; border-radius: 0 !important;
+  font-size: 13px; font-weight: 600;
+}
+body.theme-win8 .start-button:hover { background: #1598e5 !important; }
+body.theme-win8 .start-mark { font-size: 18px; line-height: 1; }
+body.theme-win8 .taskbar-app { height: 36px; color: #fff; background: rgba(255,255,255,.08); border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+body.theme-win8 .taskbar-app.active, body.theme-win8 .taskbar-app:hover { background: #075f99; border-bottom-color: #00a4ef; }
+body.theme-win8 .system-tray { color: #fff; background: transparent; border: 0; }
+
+@media (max-width: 760px) {
+  body.theme-win8 .metro-start-screen { inset: 0 0 44px 0 !important; padding: 22px 16px 16px !important; }
+  body.theme-win8 .metro-start-header { flex-direction: column; margin-bottom: 22px; }
+  body.theme-win8 .metro-account { align-self: stretch; }
+  body.theme-win8 .metro-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 118px; }
+  body.theme-win8 .tile-messenger { grid-column: span 2; grid-row: span 1; }
+  body.theme-win8 .tile-messenger .metro-tile-icon { top: 14px; left: 15px; font-size: 34px; }
+  body.theme-win8 .metro-start-footer { margin-top: 24px; }
+  body.theme-win8 .messenger-window { left: 5px !important; top: 5px !important; transform: none !important; width: calc(100vw - 10px) !important; height: calc(100vh - 58px) !important; }
+  body.theme-win8 .sidebar { width: 40% !important; min-width: 118px !important; }
+  body.theme-win8 .sidebar-bottom { flex-wrap: wrap; }
+  body.theme-win8 .sidebar-bottom button { font-size: 10px; }
+  body.theme-win8 .taskbar { height: 44px; }
+  body.theme-win8 .chat-window { left: 5px !important; top: 5px !important; width: calc(100vw - 10px) !important; height: calc(100vh - 58px) !important; }
+}
+@media (max-width: 420px) {
+  body.theme-win8 .metro-tiles { grid-auto-rows: 105px; gap: 6px; }
+  body.theme-win8 .metro-tile { padding: 10px; }
+  body.theme-win8 .metro-tile strong { font-size: 14px; }
+  body.theme-win8 .metro-tile small { font-size: 10px; }
+  body.theme-win8 .metro-account { font-size: 11px; }
+  body.theme-win8 .sidebar { width: 43% !important; min-width: 108px !important; }
+  body.theme-win8 .user-card { padding: 9px 7px !important; gap: 7px; }
+  body.theme-win8 .avatar { width: 34px; height: 34px; min-width: 34px; }
+}
+
+
+/* =========================================================
+   MESSA MOBILE EXPERIENCE — AUTOMATIC RESPONSIVE LAYOUT
+   Desktop remains Windows 8.1 Hybrid. Mobile becomes a
+   full-screen, touch-first messenger without changing Firebase.
+========================================================= */
+html { min-height:100%; -webkit-text-size-adjust:100%; }
+body.mobile-mode { overflow:hidden !important; }
+body.mobile-mode #desktop {
+  position:fixed !important; inset:0 !important; width:100vw !important;
+  height:100dvh !important; min-height:0 !important; padding:0 !important;
+  overflow:hidden !important; background:#f3f7fa !important;
+}
+body.mobile-mode .desktop-icons,
+body.mobile-mode .taskbar,
+body.mobile-mode .messenger-statusbar,
+body.mobile-mode #messengerWindow > .titlebar { display:none !important; }
+body.mobile-mode .messenger-window {
+  display:flex !important; position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important; min-width:0 !important;
+  min-height:0 !important; max-width:none !important; max-height:none !important;
+  transform:none !important; border:0 !important; border-radius:0 !important;
+  box-shadow:none !important; background:#fff !important; overflow:hidden !important;
+}
+body.mobile-mode .messenger-content {
+  display:flex !important; flex:1 1 auto !important; flex-direction:column !important;
+  min-height:0 !important; overflow:hidden !important;
+}
+body.mobile-mode .sidebar {
+  display:flex !important; flex:1 1 auto !important; flex-direction:column !important;
+  width:100% !important; min-width:0 !important; max-width:none !important;
+  min-height:0 !important; padding:0 !important; gap:0 !important;
+  overflow:hidden !important; border:0 !important; background:#fff !important;
+}
+body.mobile-mode .sidebar::before {
+  content:"Messa"; display:block; flex:0 0 auto; padding:calc(17px + env(safe-area-inset-top)) 18px 14px;
+  color:#fff; background:#0078d7; font-size:27px; line-height:1.2;
+  font-weight:300; letter-spacing:-.6px;
+}
+body.mobile-mode .user-card {
+  display:flex !important; flex:0 0 auto !important; align-items:center !important;
+  min-height:76px !important; padding:12px 16px !important; gap:12px !important;
+  background:#f1f7fb !important; border:0 !important; border-bottom:1px solid #dce8ef !important;
+}
+body.mobile-mode .avatar { width:46px !important; height:46px !important; min-width:46px !important; }
+body.mobile-mode .user-info { min-width:0; flex:1; }
+body.mobile-mode .user-info strong { font-size:16px !important; }
+body.mobile-mode #statusSelect { max-width:130px; min-height:34px; font-size:13px; }
+body.mobile-mode .sidebar-heading {
+  display:flex !important; flex:0 0 auto !important; align-items:center !important;
+  min-height:48px !important; padding:8px 16px !important; color:#0078d7 !important;
+  background:#fff !important; border:0 !important; font-size:12px !important;
+  letter-spacing:1px; font-weight:700;
+}
+body.mobile-mode .sidebar-heading button {
+  width:36px !important; height:36px !important; margin-left:auto !important;
+  color:#fff !important; background:#0078d7 !important; border:0 !important;
+  font-size:24px !important;
+}
+body.mobile-mode .search-input {
+  display:block !important; flex:0 0 auto !important; width:calc(100% - 28px) !important;
+  min-height:44px !important; margin:0 14px 10px !important; padding:0 13px !important;
+  border:1px solid #d6e1e8 !important; border-radius:0 !important;
+  background:#f6f9fb !important; font-size:15px !important;
+}
+body.mobile-mode .contact-list {
+  display:block !important; flex:1 1 auto !important; min-height:0 !important;
+  overflow-y:auto !important; overscroll-behavior:contain; padding:0 10px 12px !important;
+  background:#fff !important;
+}
+body.mobile-mode .contact-item {
+  display:flex !important; align-items:center !important; gap:12px !important;
+  min-height:72px !important; margin:0 !important; padding:10px 8px !important;
+  border:0 !important; border-bottom:1px solid #edf1f4 !important;
+  background:#fff !important; text-align:left !important;
+}
+body.mobile-mode .contact-item:active,
+body.mobile-mode .contact-item:hover,
+body.mobile-mode .contact-item.active,
+body.mobile-mode .contact-item.selected { background:#e8f5fc !important; }
+body.mobile-mode .contact-avatar { width:48px !important; height:48px !important; min-width:48px !important; }
+body.mobile-mode .contact-details { min-width:0; flex:1; }
+body.mobile-mode .contact-details strong { font-size:15px !important; }
+body.mobile-mode .contact-details small { font-size:12px !important; }
+body.mobile-mode .sidebar-bottom {
+  display:flex !important; flex:0 0 auto !important; flex-wrap:nowrap !important;
+  gap:0 !important; padding:7px 4px calc(7px + env(safe-area-inset-bottom)) !important;
+  background:#f3f7fa !important; border-top:1px solid #dce5eb !important;
+}
+body.mobile-mode .sidebar-bottom button {
+  flex:1 1 0 !important; min-width:0 !important; min-height:44px !important;
+  padding:5px 2px !important; color:#176b9c !important; background:transparent !important;
+  border:0 !important; font-size:11px !important; white-space:nowrap;
+}
+body.mobile-mode .welcome-panel { display:none !important; }
+body.mobile-mode .chat-window {
+  display:flex !important; position:fixed !important; inset:0 !important;
+  z-index:5000 !important; width:100vw !important; height:100dvh !important;
+  min-width:0 !important; min-height:0 !important; max-width:none !important;
+  max-height:none !important; transform:none !important; margin:0 !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:#fff !important; overflow:hidden !important;
+}
+body.mobile-mode .chat-window.hidden { display:none !important; }
+body.mobile-mode.mobile-chat-open #messengerWindow { visibility:hidden !important; pointer-events:none !important; }
+body.mobile-mode .chat-window > .titlebar { display:none !important; }
+body.mobile-mode .chat-header {
+  display:flex !important; flex:0 0 auto !important; min-height:64px !important;
+  padding:calc(9px + env(safe-area-inset-top)) 12px 9px !important;
+  gap:10px !important; background:#0078d7 !important; color:#fff !important;
+  border:0 !important; box-shadow:0 1px 4px rgba(0,0,0,.12);
+}
+body.mobile-mode .mobile-chat-back {
+  display:inline-flex !important; flex:0 0 42px !important; align-items:center !important;
+  justify-content:center !important; width:42px !important; height:42px !important;
+  padding:0 !important; color:#fff !important; background:rgba(255,255,255,.15) !important;
+  border:0 !important; font-size:25px !important; line-height:1 !important;
+}
+body.mobile-mode .chat-header img { width:38px !important; height:38px !important; border-radius:50% !important; }
+body.mobile-mode .chat-header strong { color:#fff !important; }
+body.mobile-mode .chat-messages {
+  flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important;
+  padding:16px 13px !important; gap:10px !important; background:#f5f8fa !important;
+  overscroll-behavior:contain;
+}
+body.mobile-mode .message { max-width:86% !important; padding:10px 12px !important; font-size:15px !important; }
+body.mobile-mode .chat-compose {
+  display:flex !important; flex:0 0 auto !important; align-items:center !important;
+  flex-wrap:wrap !important; gap:7px !important; padding:9px 9px calc(9px + env(safe-area-inset-bottom)) !important;
+  background:#fff !important; border-top:1px solid #dce5eb !important;
+}
+body.mobile-mode .chat-compose input,
+body.mobile-mode .chat-compose textarea {
+  flex:1 1 100px !important; min-width:0 !important; min-height:44px !important;
+  padding:10px 12px !important; border:1px solid #ccd9e1 !important;
+  border-radius:0 !important; font-size:16px !important; background:#f8fafb !important;
+}
+body.mobile-mode .chat-compose button {
+  min-width:42px !important; min-height:44px !important; padding:0 12px !important;
+  font-size:14px !important; touch-action:manipulation;
+}
+body.mobile-mode .small-window {
+  display:flex !important; position:fixed !important; inset:0 !important;
+  z-index:6000 !important; width:100vw !important; height:100dvh !important;
+  min-width:0 !important; min-height:0 !important; max-width:none !important;
+  max-height:none !important; transform:none !important; border:0 !important;
+  border-radius:0 !important; box-shadow:none !important; flex-direction:column !important;
+}
+body.mobile-mode .small-window.hidden { display:none !important; }
+body.mobile-mode .small-window > .titlebar { display:flex !important; min-height:58px !important; }
+body.mobile-mode .small-window .window-body { flex:1 1 auto !important; overflow:auto !important; padding:20px 16px calc(20px + env(safe-area-inset-bottom)) !important; }
+body.mobile-mode input, body.mobile-mode select, body.mobile-mode textarea { font-size:16px; }
+body.mobile-mode button { touch-action:manipulation; }
+body.mobile-mode .metro-start-screen { display:none !important; }
+body.mobile-mode .login-screen { min-height:100dvh !important; padding:24px 14px calc(24px + env(safe-area-inset-bottom)) !important; }
+body.mobile-mode .login-box { width:min(100%,420px) !important; margin:auto !important; }
+
+/* Tablet: preserve a side-by-side layout, but remove desktop chrome. */
+@media (min-width:761px) and (max-width:1024px) {
+  body.tablet-mode .messenger-window { width:calc(100vw - 24px) !important; height:calc(100dvh - 70px) !important; }
+  body.tablet-mode .sidebar { width:34% !important; min-width:220px !important; }
+  body.tablet-mode .chat-window { width:min(620px,calc(100vw - 50px)) !important; height:calc(100dvh - 90px) !important; }
+  body.tablet-mode .chat-compose button { min-height:42px; }
+}
+@media (max-width:380px) {
+  body.mobile-mode .sidebar-bottom button { font-size:10px !important; }
+  body.mobile-mode .chat-compose { gap:5px !important; padding-left:6px !important; padding-right:6px !important; }
+  body.mobile-mode .chat-compose button { padding:0 9px !important; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.mobile-mode .chat-window { animation:messaMobileIn .16s ease-out; }
+  @keyframes messaMobileIn { from { transform:translateX(18px); opacity:.7; } to { transform:translateX(0); opacity:1; } }
+}
+
+
+/* =========================================================
+   MESSA — FULL-SCREEN WINDOWS 8.1 START + UI SOUNDS
+   Start opens edge-to-edge; explicit exit returns to desktop.
+========================================================= */
+body.theme-win8 .metro-start-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  z-index: 5000 !important;
+  box-sizing: border-box !important;
+  padding: clamp(24px, 5vh, 58px) clamp(18px, 6vw, 88px) 28px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+body.theme-win8 .metro-start-screen.hidden { display: none !important; }
+body.theme-win8.start-screen-open .taskbar {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.theme-win8 .metro-start-footer button {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  min-height: 46px !important; padding: 0 20px !important;
+  color: #fff !important; background: #005a9e !important;
+  border: 2px solid rgba(255,255,255,.8) !important;
+  font-size: 14px !important; font-weight: 600 !important; cursor: pointer;
+}
+body.theme-win8 .metro-start-footer button:hover { background: #004578 !important; }
+body.theme-win8 .metro-start-footer button:focus-visible,
+body.theme-win8 .start-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  body.theme-win8 .metro-start-screen { inset: 0 !important; height: 100dvh !important; padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) !important; }
+  body.theme-win8 .metro-start-footer { flex-direction: column; align-items: stretch; }
+  body.theme-win8 .metro-start-footer button { width: 100% !important; min-height: 48px !important; }
+}
+
+
+/* MESSA Windows 8.1 Sound Control Panel */
+.messa-sound-panel { margin-top:18px; padding:18px; color:#263746; background:#f1f6f9; border:1px solid #d7e2e9; }
+.messa-sound-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.messa-sound-heading h2 { margin:2px 0 0; font-size:25px; font-weight:300; }
+.messa-sound-kicker { color:#1686b8; font-size:10px; font-weight:700; letter-spacing:1.8px; }
+.messa-sound-icon { display:grid; place-items:center; width:44px; height:44px; color:#fff; background:#0078b8; font-size:25px; }
+.messa-sound-panel .setting-row { display:flex; align-items:center; gap:11px; padding:11px 8px; margin:0; border-bottom:1px solid #dce6ec; cursor:pointer; }
+.messa-sound-panel .setting-row input[type=checkbox] { width:18px; height:18px; flex:0 0 18px; accent-color:#0078b8; }
+.messa-sound-panel .setting-row span { display:flex; flex-direction:column; gap:3px; }
+.messa-sound-panel .setting-row strong { font-size:13px; font-weight:600; }
+.messa-sound-panel .setting-row small { color:#687d8b; font-size:11px; }
+.messa-volume-row { padding:15px 8px 13px; }
+.messa-volume-row label { display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; font-size:13px; }
+.messa-volume-row output { color:#0078b8; font-weight:700; }
+.messa-volume-row input[type=range] { width:100%; accent-color:#0078b8; cursor:pointer; }
+.messa-sound-panel .messa-master-toggle { background:#e5f1f7; border:0; }
+.messa-test-sound { width:100%; min-height:44px; margin-top:15px; color:#fff !important; background:#0078b8 !important; border:0 !important; font-weight:600; cursor:pointer; }
+.messa-test-sound:hover { background:#00649a !important; }
+.messa-sound-status { min-height:16px; margin:10px 0 0; color:#607887; font-size:11px; line-height:1.45; }
+@media (max-width:760px) { .messa-sound-panel { padding:14px; } .messa-sound-heading h2 { font-size:23px; } }
+
+</style>
 </head>
 <body class="theme-win8">
   <section id="loginScreen" class="login-screen">
@@ -162,19 +3091,6 @@
           <button class="theme-choice-active" onclick="setTheme('win8')"><span class="theme-preview win8-preview"></span>Windows 8.1 Metro <strong>✓ Active</strong></button>
         </div>
         <hr>
-        <section class="messa-wallpaper-panel" aria-labelledby="messaWallpaperTitle">
-          <div class="messa-wallpaper-heading">
-            <div><span class="messa-sound-kicker">PERSONALIZATION</span><h2 id="messaWallpaperTitle">Desktop wallpaper</h2></div>
-            <span class="messa-wallpaper-icon" aria-hidden="true">▧</span>
-          </div>
-          <div class="messa-wallpaper-preview" role="img" aria-label="Blue Windows 8.1 inspired Messa wallpaper"></div>
-          <label class="setting-row messa-wallpaper-toggle">
-            <input type="checkbox" id="wallpaperToggle" onchange="toggleWallpaper(this.checked)">
-            <span><strong>Use new Messa wallpaper</strong><small>Show the blue Windows 8.1 background on this device.</small></span>
-          </label>
-          <p class="messa-wallpaper-note">Saved on this device. The wallpaper image is included in the update folder.</p>
-        </section>
-        <hr>
         <section class="messa-sound-panel" aria-labelledby="messaSoundTitle">
           <div class="messa-sound-heading">
             <div><span class="messa-sound-kicker">CONTROL PANEL</span><h2 id="messaSoundTitle">Sound</h2></div>
@@ -252,6 +3168,1925 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="app.js?v=messa-wallpaper-2"></script>
+  <script>
+
+/* =========================================
+   MESSA - FIREBASE MESSENGER
+   FREE PHOTO + VOICE NOTE
+   NO FIREBASE STORAGE REQUIRED
+========================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAH3xiAjtJ6XkuzEsrzqUxFO_h3Yiuv0RQ",
+    authDomain: "messa-instant-messaging-c1cc3.firebaseapp.com",
+    projectId: "messa-instant-messaging-c1cc3",
+    storageBucket: "messa-instant-messaging-c1cc3.firebasestorage.app",
+    messagingSenderId: "222618502491",
+    appId: "1:222618502491:web:5b8097d9943ad5abb2867e",
+    measurementId: "G-75J8W4QMZH"
+  };
+  
+  firebase.initializeApp(firebaseConfig);
+  
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const $ = id => document.getElementById(id);
+
+  /* Automatic desktop / tablet / mobile layout detection. */
+  function detectMessaLayout() {
+    const width = window.innerWidth || document.documentElement.clientWidth;
+    const mobile = width <= 760;
+    const tablet = width > 760 && width <= 1024;
+    document.body.classList.toggle("mobile-mode", mobile);
+    document.body.classList.toggle("tablet-mode", tablet);
+    if (!mobile) document.body.classList.remove("mobile-chat-open");
+  }
+  detectMessaLayout();
+  window.addEventListener("resize", detectMessaLayout, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(detectMessaLayout, 120), { passive: true });
+  
+  const STORAGE = { settings: "messa_settings" };
+
+  const MEDIA_WORKER_URL = "https://messa-b2-upload.godotdev625.workers.dev";
+  const MAX_VIDEO_SIZE = 400 * 1024 * 1024;
+  const ALLOWED_VIDEO_TYPES = ["video/mp4", "video/3gpp", "video/3gpp2"];
+  
+  let currentUser = null;
+  let userData = null;
+  let contacts = [];
+  let settings = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
+  
+  let authMode = "login";
+  let zIndex = 10;
+  let activeWindow = null;
+  let selectedContact = null;
+  let minimizedWindows = new Set();
+  let audioContext = null;
+  let startupSoundPlayed = false;
+  
+  let contactsUnsubscribe = null;
+  let profileUnsubscribe = null;
+  let publicRoomUnsubscribe = null;
+  
+  const messageListeners = new Map();
+  
+  const statusIcons = {
+    online: "🟢",
+    busy: "🔴",
+    away: "🟡",
+    offline: "⚫"
+  };
+  
+  const statusLabels = {
+    online: "Online",
+    busy: "Busy",
+    away: "Away",
+    offline: "Offline"
+  };
+  
+  /* =========================================
+     GENERAL
+  ========================================= */
+  
+  function showError(message) {
+    $("authError").textContent = message;
+    playSound("error");
+  }
+  
+  function setConnection(message) {
+    $("connectionStatus").textContent = message;
+  }
+  
+  function saveSettings() {
+    localStorage.setItem(STORAGE.settings, JSON.stringify(settings));
+  }
+  
+  function makeAvatar(element, photo, emoji) {
+    if (!element) return;
+  
+    element.innerHTML = "";
+  
+    if (photo) {
+      const img = document.createElement("img");
+      img.src = photo;
+      img.alt = "Profile photo";
+      element.appendChild(img);
+    } else {
+      element.textContent = emoji || "😎";
+    }
+  }
+  
+  function makePhotoData(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith("image/")) {
+        reject(new Error("Pilih file gambar."));
+        return;
+      }
+  
+      if (file.size > 8 * 1024 * 1024) {
+        reject(new Error("Ukuran foto maksimal 8 MB."));
+        return;
+      }
+  
+      const reader = new FileReader();
+  
+      reader.onerror = () => reject(new Error("Gagal membaca foto."));
+  
+      reader.onload = () => {
+        const image = new Image();
+  
+        image.onerror = () => reject(new Error("File gambar tidak valid."));
+  
+        image.onload = () => {
+          const canvas = document.createElement("canvas");
+          const max = 256;
+  
+          let width = image.width;
+          let height = image.height;
+  
+          if (width > height && width > max) {
+            height = Math.round(height * max / width);
+            width = max;
+          } else if (height > max) {
+            width = Math.round(width * max / height);
+            height = max;
+          }
+  
+          canvas.width = width;
+          canvas.height = height;
+  
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0, width, height);
+  
+          const result = canvas.toDataURL("image/jpeg", 0.72);
+  
+          if (result.length > 250000) {
+            reject(new Error("Foto terlalu besar setelah dikompres. Coba gambar lain."));
+            return;
+          }
+  
+          resolve(result);
+        };
+  
+        image.src = reader.result;
+      };
+  
+      reader.readAsDataURL(file);
+    });
+  }
+  
+  function blobToDataURL(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Gagal memproses rekaman."));
+      reader.readAsDataURL(blob);
+    });
+  }
+  
+  /* =========================================
+     AUTHENTICATION
+  ========================================= */
+  
+  function showAuth(mode) {
+    authMode = mode;
+  
+    $("loginTab").classList.toggle("active", mode === "login");
+    $("registerTab").classList.toggle("active", mode === "register");
+  
+    $("authSubmit").textContent =
+      mode === "login" ? "Sign In" : "Create Account";
+  
+    $("usernameField").classList.toggle("hidden", mode !== "register");
+    $("authUsername").required = mode === "register";
+    $("authPassword").value = "";
+  
+    showError("");
+  }
+  
+  $("authForm").addEventListener("submit", async event => {
+    event.preventDefault();
+  
+    const email = $("authEmail").value.trim().toLowerCase();
+    const password = $("authPassword").value;
+    const username = $("authUsername").value.trim().toLowerCase();
+  
+    if (password.length < 6) {
+      showError("Password minimal 6 karakter.");
+      return;
+    }
+  
+    try {
+      $("authSubmit").disabled = true;
+      showError("Please wait...");
+  
+      if (authMode === "register") {
+        if (!/^[a-z0-9_]{3,18}$/.test(username)) {
+          throw new Error("Username harus 3-18 karakter: huruf, angka, underscore.");
+        }
+  
+        const existing = await db.collection("users")
+          .where("usernameLower", "==", username)
+          .limit(1)
+          .get();
+  
+        if (!existing.empty) {
+          throw new Error("Username sudah digunakan.");
+        }
+  
+        const result = await auth.createUserWithEmailAndPassword(email, password);
+  
+        await db.collection("users").doc(result.user.uid).set({
+          uid: result.user.uid,
+          username,
+          usernameLower: username,
+          displayName: username,
+          avatar: "😎",
+          photoData: "",
+          message: "Hey there! I'm using Messa.",
+          status: "online",
+          guest: false,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        });
+  
+      } else {
+        await auth.signInWithEmailAndPassword(email, password);
+      }
+  
+    } catch (error) {
+      showError(authErrorMessage(error));
+    } finally {
+      $("authSubmit").disabled = false;
+    }
+  });
+  
+  async function guestLogin() {
+    try {
+      $("guestButton").disabled = true;
+      showError("Creating guest session...");
+  
+      const result = await auth.signInAnonymously();
+      const uid = result.user.uid;
+      const guestName = "Guest_" + uid.substring(0, 6);
+  
+      const userRef = db.collection("users").doc(uid);
+      const existing = await userRef.get();
+  
+      if (!existing.exists) {
+        await userRef.set({
+          uid,
+          username: guestName.toLowerCase(),
+          usernameLower: guestName.toLowerCase(),
+          displayName: guestName,
+          avatar: "👤",
+          photoData: "",
+          message: "I'm visiting Messa as a guest!",
+          status: "online",
+          guest: true,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+  
+    } catch (error) {
+      showError(authErrorMessage(error));
+    } finally {
+      $("guestButton").disabled = false;
+    }
+  }
+  
+  function authErrorMessage(error) {
+    const messages = {
+      "auth/email-already-in-use": "Email sudah terdaftar.",
+      "auth/invalid-email": "Email tidak valid.",
+      "auth/weak-password": "Password terlalu lemah.",
+      "auth/user-not-found": "Akun tidak ditemukan.",
+      "auth/wrong-password": "Password salah.",
+      "auth/invalid-credential": "Email atau password salah.",
+      "auth/network-request-failed": "Periksa koneksi internet.",
+      "auth/operation-not-allowed": "Metode login belum diaktifkan di Firebase.",
+      "auth/too-many-requests": "Terlalu banyak percobaan."
+    };
+  
+    return messages[error.code] || error.message || "Terjadi kesalahan.";
+  }
+  
+  /* =========================================
+     AUTH STATE
+  ========================================= */
+  
+  auth.onAuthStateChanged(async user => {
+    cleanupListeners();
+  
+    if (!user) {
+      currentUser = null;
+      userData = null;
+  
+      $("desktop").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      return;
+    }
+  
+    try {
+      currentUser = user;
+  
+      const userRef = db.collection("users").doc(user.uid);
+      let snapshot = await userRef.get();
+  
+      if (!snapshot.exists) {
+        const guestName = "Guest_" + user.uid.substring(0, 6);
+  
+        await userRef.set({
+          uid: user.uid,
+          username: guestName.toLowerCase(),
+          usernameLower: guestName.toLowerCase(),
+          displayName: guestName,
+          avatar: "👤",
+          photoData: "",
+          message: "Hello from Messa!",
+          status: "online",
+          guest: user.isAnonymous,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        });
+  
+        snapshot = await userRef.get();
+      }
+  
+      userData = snapshot.data();
+  
+      await updatePresence("online");
+  
+      $("loginScreen").classList.add("hidden");
+      $("desktop").classList.remove("hidden");
+  
+      applySettings();
+      armWindowsStartupSound();
+      installProfilePhotoControls();
+      refreshDesktop();
+      startContactsListener();
+      installPublicRoomButton();
+  
+      openWindow("messengerWindow");
+      setConnection("● Connected to Messa");
+  
+      profileUnsubscribe = userRef.onSnapshot(doc => {
+        if (!doc.exists) return;
+        userData = doc.data();
+        refreshDesktop();
+      });
+  
+    } catch (error) {
+      console.error(error);
+      setConnection("● Connection error");
+      alert("Could not load your Messa profile: " + error.message);
+    }
+  });
+  
+  async function updatePresence(status) {
+    if (!currentUser) return;
+  
+    try {
+      await db.collection("users").doc(currentUser.uid).update({
+        status,
+        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } catch (error) {
+      console.warn("Presence update failed:", error);
+    }
+  }
+  
+  /* =========================================
+     CLEANUP
+  ========================================= */
+  
+  function stopMessageListener(uid) {
+    const unsubscribe = messageListeners.get(uid);
+  
+    if (unsubscribe) {
+      unsubscribe();
+      messageListeners.delete(uid);
+    }
+  }
+  
+  function cleanupListeners() {
+    if (contactsUnsubscribe) {
+      contactsUnsubscribe();
+      contactsUnsubscribe = null;
+    }
+  
+    if (profileUnsubscribe) {
+      profileUnsubscribe();
+      profileUnsubscribe = null;
+    }
+  
+    if (publicRoomUnsubscribe) {
+      publicRoomUnsubscribe();
+      publicRoomUnsubscribe = null;
+    }
+  
+    messageListeners.forEach(unsubscribe => unsubscribe());
+    messageListeners.clear();
+  }
+  
+  async function logout() {
+    try {
+      await updatePresence("offline");
+      cleanupListeners();
+      await auth.signOut();
+    } catch (error) {
+      alert(error.message);
+    }
+  
+    currentUser = null;
+    userData = null;
+    contacts = [];
+    selectedContact = null;
+  
+    minimizedWindows.clear();
+  
+    $("chatWindows").innerHTML = "";
+    $("taskbarApps").innerHTML = "";
+    $("startMenu").classList.add("hidden");
+  }
+  
+  /* =========================================
+     PROFILE PHOTO
+  ========================================= */
+  
+  function installProfilePhotoControls() {
+    if ($("profilePhotoInput")) return;
+  
+    const emojiInput = $("profileEmoji");
+  
+    const wrapper = document.createElement("div");
+    wrapper.className = "photo-upload";
+  
+    const label = document.createElement("label");
+    label.textContent = "Profile Photo";
+  
+    const input = document.createElement("input");
+    input.id = "profilePhotoInput";
+    input.type = "file";
+    input.accept = "image/*";
+  
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "📷 Upload Profile Photo";
+  
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove Photo";
+    remove.style.color = "#333";
+    remove.style.background = "linear-gradient(white,#ddd)";
+    remove.style.borderColor = "#999";
+  
+    button.addEventListener("click", () => input.click());
+  
+    input.addEventListener("change", async () => {
+      const file = input.files[0];
+      if (!file) return;
+  
+      try {
+        const data = await makePhotoData(file);
+  
+        makeAvatar($("profileAvatar"), data, userData?.avatar);
+        input.dataset.photo = data;
+  
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+  
+    remove.addEventListener("click", () => {
+      input.dataset.photo = "";
+      input.value = "";
+      makeAvatar($("profileAvatar"), "", $("profileEmoji").value || "😎");
+    });
+  
+    wrapper.append(label, input, button, remove);
+    emojiInput.parentNode.insertBefore(wrapper, emojiInput.nextSibling);
+  }
+  
+  function refreshDesktop() {
+    if (!userData) return;
+  
+    $("sidebarUsername").textContent =
+      userData.displayName || userData.username;
+    const startUser = $("startScreenUser");
+    if (startUser) startUser.textContent = userData.displayName || userData.username || "Your account";
+  
+    makeAvatar($("sidebarAvatar"), userData.photoData, userData.avatar);
+    $("statusSelect").value = userData.status || "online";
+  
+    $("profileUsername").value = userData.username || "";
+    $("profileName").value = userData.displayName || "";
+    $("profileEmoji").value = userData.avatar || "😎";
+    $("profileMessage").value = userData.message || "";
+  
+    makeAvatar($("profileAvatar"), userData.photoData, userData.avatar);
+  
+    const photoInput = $("profilePhotoInput");
+    if (photoInput) photoInput.dataset.photo = userData.photoData || "";
+  
+    renderContacts();
+  }
+  
+  async function saveProfile() {
+    if (!currentUser || !userData) return;
+  
+    const name = $("profileName").value.trim();
+    const avatar = $("profileEmoji").value.trim();
+    const message = $("profileMessage").value.trim();
+    const photoInput = $("profilePhotoInput");
+  
+    if (!name || !avatar) {
+      alert("Isi display name dan avatar.");
+      return;
+    }
+  
+    try {
+      await db.collection("users").doc(currentUser.uid).update({
+        displayName: name,
+        avatar,
+        message,
+        photoData: photoInput?.dataset.photo || ""
+      });
+  
+      alert("Profile updated!");
+  
+    } catch (error) {
+      alert("Could not update profile: " + error.message);
+    }
+  }
+  
+  async function changeStatus(status) {
+    if (!currentUser) return;
+  
+    await updatePresence(status);
+    playSound("status");
+  }
+  
+  /* =========================================
+     CONTACTS
+  ========================================= */
+  
+  function startContactsListener() {
+    if (!currentUser) return;
+  
+    contactsUnsubscribe = db.collection("users")
+      .doc(currentUser.uid)
+      .collection("contacts")
+      .onSnapshot(async snapshot => {
+        const ids = snapshot.docs.map(doc => doc.id);
+        const updated = [];
+  
+        for (const uid of ids) {
+          try {
+            const userDoc = await db.collection("users").doc(uid).get();
+  
+            if (userDoc.exists) updated.push(userDoc.data());
+          } catch (error) {
+            console.warn(error);
+          }
+        }
+  
+        contacts = updated;
+        renderContacts();
+  
+      }, error => {
+        console.error(error);
+        setConnection("● Contacts unavailable");
+      });
+  }
+  
+  function renderContacts() {
+    if (!currentUser || !$("contactList")) return;
+  
+    const list = $("contactList");
+    const query = $("contactSearch").value.toLowerCase();
+  
+    list.innerHTML = "";
+  
+    const filtered = contacts.filter(contact =>
+      (contact.displayName || contact.username || "")
+        .toLowerCase().includes(query)
+    );
+  
+    filtered.forEach(contact => {
+      const item = document.createElement("div");
+      item.className = "contact-item";
+  
+      if (selectedContact === contact.uid) {
+        item.classList.add("selected");
+      }
+  
+      const avatar = document.createElement("div");
+      avatar.className = "contact-avatar";
+      makeAvatar(avatar, contact.photoData, contact.avatar || "🙂");
+  
+      const details = document.createElement("div");
+      details.className = "contact-details";
+  
+      const name = document.createElement("strong");
+      name.textContent = contact.displayName || contact.username;
+  
+      const status = document.createElement("small");
+      status.textContent =
+        contact.message || statusLabels[contact.status] || "Offline";
+  
+      details.append(name, status);
+  
+      const dot = document.createElement("span");
+      dot.className = "online-dot";
+      dot.textContent = statusIcons[contact.status] || "⚫";
+  
+      item.append(avatar, details, dot);
+      item.addEventListener("click", () => openChat(contact.uid));
+  
+      list.appendChild(item);
+    });
+  
+    $("friendCount").textContent = `${contacts.length} Contacts`;
+  }
+  
+  async function addContact() {
+    if (!currentUser) return;
+  
+    const username = prompt("Enter your friend's username:");
+    if (!username) return;
+  
+    const clean = username.trim().toLowerCase();
+  
+    if (!/^[a-z0-9_]{3,18}$/.test(clean)) {
+      alert("Enter a valid username.");
+      return;
+    }
+  
+    if (clean === userData.usernameLower) {
+      alert("You cannot add yourself.");
+      return;
+    }
+  
+    try {
+      const result = await db.collection("users")
+        .where("usernameLower", "==", clean)
+        .limit(1)
+        .get();
+  
+      if (result.empty) {
+        alert("User not found.");
+        return;
+      }
+  
+      const friend = result.docs[0].data();
+  
+      const ownContact = db.collection("users")
+        .doc(currentUser.uid)
+        .collection("contacts")
+        .doc(friend.uid);
+  
+      const friendContact = db.collection("users")
+        .doc(friend.uid)
+        .collection("contacts")
+        .doc(currentUser.uid);
+  
+      const batch = db.batch();
+  
+      batch.set(ownContact, {
+        uid: friend.uid,
+        addedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+  
+      batch.set(friendContact, {
+        uid: currentUser.uid,
+        addedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+  
+      await batch.commit();
+  
+      alert(`${friend.displayName} added to contacts!`);
+  
+    } catch (error) {
+      alert("Could not add friend: " + error.message);
+    }
+  }
+  
+  /* =========================================
+     VOICE RECORDER
+  ========================================= */
+  
+  async function recordVoice(onComplete, button, status) {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      alert("Browser ini tidak mendukung perekaman suara. Coba Chrome melalui HTTPS.");
+      return;
+    }
+  
+    let stream;
+  
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  
+      const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : "audio/webm";
+  
+      const recorder = new MediaRecorder(stream, { mimeType: mime });
+      const chunks = [];
+  
+      let stopped = false;
+      let timer;
+  
+      recorder.ondataavailable = event => {
+        if (event.data.size) chunks.push(event.data);
+      };
+  
+      recorder.onstop = async () => {
+        clearTimeout(timer);
+        stream.getTracks().forEach(track => track.stop());
+  
+        button.classList.remove("recording");
+        button.textContent = "🎙️";
+        status.textContent = "";
+  
+        if (stopped) return;
+        stopped = true;
+  
+        const blob = new Blob(chunks, { type: recorder.mimeType });
+  
+        if (blob.size > 500000) {
+          alert("Voice note terlalu besar. Coba rekam lebih singkat.");
+          return;
+        }
+  
+        try {
+          const data = await blobToDataURL(blob);
+          await onComplete(data);
+        } catch (error) {
+          alert(error.message);
+        }
+      };
+  
+      recorder.start();
+  
+      button.classList.add("recording");
+      button.textContent = "⏹";
+      status.textContent = "Recording... max 15s";
+  
+      const stopRecording = () => {
+        if (recorder.state === "recording") recorder.stop();
+      };
+  
+      button.onclick = stopRecording;
+      timer = setTimeout(stopRecording, 15000);
+  
+    } catch (error) {
+      if (stream) stream.getTracks().forEach(track => track.stop());
+      alert("Tidak bisa mengakses mikrofon: " + error.message);
+    }
+  }
+  
+  function addVoiceControls(compose, sendVoice) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "record-button";
+    button.textContent = "🎙️";
+    button.title = "Record voice note";
+  
+    const status = document.createElement("span");
+    status.className = "record-status";
+  
+    button.addEventListener("click", () => {
+      if (button.classList.contains("recording")) return;
+      recordVoice(sendVoice, button, status);
+    });
+  
+    compose.append(button, status);
+  }
+  
+
+  function getSupportedVideoType(file) {
+    const name = (file?.name || "").toLowerCase();
+    const extension = name.includes(".") ? name.split(".").pop() : "";
+    const mime = (file?.type || "").toLowerCase();
+    const byExtension = {
+      mp4: "video/mp4",
+      "3gp": "video/3gpp",
+      "3g2": "video/3gpp2"
+    };
+
+    // Some browsers report an empty or generic MIME type for 3GP files.
+    if (byExtension[extension]) return byExtension[extension];
+    if (ALLOWED_VIDEO_TYPES.includes(mime)) return mime;
+    return "";
+  }
+
+  function addMediaControls(compose, sendVideo) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".mp4,.3gp,.3g2,video/mp4,video/3gpp,video/3gpp2";
+    input.hidden = true;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "media-button";
+    button.textContent = "📎";
+    button.title = "Kirim video MP4 / 3GP (maksimal 400 MB)";
+
+    const status = document.createElement("span");
+    status.className = "media-status";
+    status.setAttribute("aria-live", "polite");
+
+    button.addEventListener("click", () => input.click());
+
+    input.addEventListener("change", async () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const videoType = getSupportedVideoType(file);
+      if (!videoType) {
+        alert("Format tidak didukung. Pilih video MP4, 3GP, atau 3G2.");
+        input.value = "";
+        return;
+      }
+      if (file.size <= 0 || file.size > MAX_VIDEO_SIZE) {
+        alert("Ukuran video maksimal 400 MB.");
+        input.value = "";
+        return;
+      }
+
+      button.disabled = true;
+      input.disabled = true;
+      status.textContent = "Mengunggah video...";
+
+      try {
+        const uploaded = await uploadVideoToB2(file, videoType);
+        const sent = await sendVideo({
+          videoObjectKey: uploaded.objectKey,
+          videoName: file.name.slice(0, 180),
+          videoType,
+          videoSize: file.size
+        });
+        if (sent === false) {
+          throw new Error("Video terunggah, tetapi pesan gagal disimpan ke Firestore.");
+        }
+        status.textContent = "Video terkirim";
+      } catch (error) {
+        console.error("Video upload failed:", error);
+        alert("Video gagal dikirim: " + error.message);
+        status.textContent = "Gagal";
+      } finally {
+        button.disabled = false;
+        input.disabled = false;
+        input.value = "";
+        setTimeout(() => {
+          if (status.isConnected) status.textContent = "";
+        }, 4000);
+      }
+    });
+
+    compose.append(button, input, status);
+  }
+
+  async function mediaWorkerRequest(path, body) {
+    if (!currentUser) throw new Error("Silakan login terlebih dahulu.");
+
+    // Paksa Firebase menerbitkan token ID terbaru sebelum meminta URL B2.
+    // Ini mencegah token lama/kedaluwarsa dikirim ke Cloudflare Worker.
+    const token = await currentUser.getIdToken(true);
+    if (!token) throw new Error("Firebase tidak berhasil menerbitkan token login. Keluar lalu login kembali.");
+
+    const response = await fetch(MEDIA_WORKER_URL + path, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify(body)
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const detail = data.error || data.message || "Worker media tidak merespons dengan benar.";
+      if (response.status === 401 || response.status === 403) {
+        throw new Error("Worker menolak token Firebase (HTTP " + response.status + "): " + detail + ". Jika baru mengganti konfigurasi Firebase, periksa FIREBASE_WEB_API_KEY di Cloudflare Worker dan pastikan project ID sama.");
+      }
+      throw new Error(detail + " (HTTP " + response.status + ")");
+    }
+    return data;
+  }
+
+  async function uploadVideoToB2(file, contentType = getSupportedVideoType(file)) {
+    if (!contentType || !ALLOWED_VIDEO_TYPES.includes(contentType)) {
+      throw new Error("Tipe video tidak didukung.");
+    }
+
+    const signed = await mediaWorkerRequest("/create-upload", {
+      size: file.size,
+      contentType
+    });
+    if (!signed.uploadUrl || !signed.objectKey) {
+      throw new Error("Worker tidak memberikan alamat upload.");
+    }
+
+    const response = await fetch(signed.uploadUrl, {
+      method: "PUT",
+      headers: { "Content-Type": contentType },
+      body: file
+    });
+    if (!response.ok) {
+      throw new Error("Upload ke Backblaze gagal (HTTP " + response.status + "). Periksa CORS bucket B2.");
+    }
+    return signed;
+  }
+
+  async function loadVideoPlayer(video, objectKey) {
+    try {
+      const result = await mediaWorkerRequest("/create-download", { objectKey });
+      if (!result.downloadUrl) throw new Error("Worker tidak memberikan alamat download.");
+      video.src = result.downloadUrl;
+      video.load();
+    } catch (error) {
+      console.error("Video download failed:", error);
+      const notice = document.createElement("span");
+      notice.className = "media-error";
+      notice.textContent = "Video tidak dapat dimuat: " + error.message;
+      video.replaceWith(notice);
+    }
+  }
+
+  /* =========================================
+     PRIVATE CHAT
+  ========================================= */
+  
+  function chatIdFor(uid) {
+    return [currentUser.uid, uid].sort().join("_");
+  }
+  
+  async function openChat(uid) {
+    if (!currentUser) return;
+  
+    const contact = contacts.find(item => item.uid === uid);
+    if (!contact) return;
+
+    if (uid === currentUser.uid) return;
+
+    selectedContact = uid;
+
+    const windowId = "chat_" + uid;
+    let chatWindow = $(windowId);
+
+    if (!chatWindow) {
+      createChatWindow(contact);
+      chatWindow = $(windowId);
+    }
+
+    minimizedWindows.delete(windowId);
+    chatWindow.classList.remove("hidden");
+    renderContacts();
+    openWindow(windowId);
+
+    // Create the parent chat document before subscribing to its messages.
+    // Firestore Rules use chats/{chatId}.members to authorize message reads.
+    try {
+      const chatRef = db.collection("chats").doc(chatIdFor(uid));
+      await chatRef.set({
+        members: [currentUser.uid, uid].sort(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+
+      listenToMessages(uid);
+    } catch (error) {
+      console.error("Could not initialize private chat:", error);
+      const container = $("messages_" + uid);
+      if (container) {
+        container.innerHTML = "";
+        const notice = document.createElement("p");
+        notice.textContent = "Chat gagal dibuka: " + error.message;
+        container.appendChild(notice);
+      }
+    }
+  }
+  
+  function createChatWindow(contact) {
+    const windowId = "chat_" + contact.uid;
+  
+    const win = document.createElement("section");
+    win.id = windowId;
+    win.className = "window chat-window";
+  
+    const offset = document.querySelectorAll(".chat-window").length * 22;
+  
+    win.style.left = `${Math.max(10, 180 + offset)}px`;
+    win.style.top = `${Math.max(40, 70 + offset)}px`;
+  
+    const titlebar = document.createElement("header");
+    titlebar.className = "titlebar";
+  
+    const title = document.createElement("span");
+    title.textContent = `💬 Chat with ${contact.displayName || contact.username}`;
+  
+    const controls = document.createElement("div");
+    controls.className = "window-controls";
+  
+    const minimize = document.createElement("button");
+    minimize.textContent = "_";
+    minimize.addEventListener("click", () => minimizeWindow(windowId));
+  
+    const maximize = document.createElement("button");
+    maximize.textContent = "□";
+    maximize.addEventListener("click", () => toggleMaximize(windowId));
+  
+    const close = document.createElement("button");
+    close.className = "close-btn";
+    close.textContent = "×";
+    close.addEventListener("click", () => closeWindow(windowId));
+  
+    controls.append(minimize, maximize, close);
+    titlebar.append(title, controls);
+  
+    titlebar.addEventListener("mousedown", event => startDrag(event, windowId));
+  
+    const header = document.createElement("div");
+    header.className = "chat-header";
+  
+    const headerAvatar = document.createElement("span");
+    if (contact.photoData) {
+      const img = document.createElement("img");
+      img.src = contact.photoData;
+      img.style.width = "30px";
+      img.style.height = "30px";
+      img.style.objectFit = "cover";
+      img.style.borderRadius = "5px";
+      headerAvatar.appendChild(img);
+    } else {
+      headerAvatar.textContent = contact.avatar || "🙂";
+    }
+  
+    const headerText = document.createElement("span");
+    headerText.textContent =
+      ` ${contact.displayName || contact.username} — ${statusLabels[contact.status] || "Offline"}`;
+  
+    header.append(headerAvatar, headerText);
+  
+    const chatMessages = document.createElement("div");
+    chatMessages.className = "chat-messages";
+    chatMessages.id = "messages_" + contact.uid;
+  
+    const compose = document.createElement("form");
+    compose.className = "chat-compose";
+  
+    const input = document.createElement("input");
+    input.placeholder = "Type a message...";
+    input.maxLength = 1000;
+    input.autocomplete = "off";
+  
+    const send = document.createElement("button");
+    send.type = "submit";
+    send.textContent = "Send";
+  
+    compose.append(input, send);
+  
+    addVoiceControls(compose, async audioData => {
+      await sendMessage(contact.uid, "", audioData);
+    });
+
+    addMediaControls(compose, async media => {
+      return await sendMessage(contact.uid, "", "", media);
+    });
+  
+    compose.addEventListener("submit", async event => {
+      event.preventDefault();
+  
+      const value = input.value.trim();
+      if (!value) return;
+  
+      input.value = "";
+      send.disabled = true;
+  
+      try {
+        await sendMessage(contact.uid, value);
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  
+    win.append(titlebar, header, chatMessages, compose);
+    $("chatWindows").appendChild(win);
+  }
+  
+  /* =========================================
+     PRIVATE MESSAGE LISTENERS
+  ========================================= */
+  
+  function listenToMessages(uid) {
+    if (!currentUser || messageListeners.has(uid)) return;
+  
+    const chatId = chatIdFor(uid);
+  
+    let firstSnapshot = true;
+    const unsubscribe = db.collection("chats")
+      .doc(chatId)
+      .collection("messages")
+      .orderBy("createdAt", "asc")
+      .limit(200)
+      .onSnapshot(snapshot => {
+        if (!firstSnapshot) {
+          const incoming = snapshot.docChanges().some(change =>
+            change.type === "added" && change.doc.data().senderId !== currentUser?.uid
+          );
+          if (incoming) playSound("incoming");
+        }
+        firstSnapshot = false;
+        renderChat(uid, snapshot.docs);
+      }, error => {
+        console.error("Message listener error:", error);
+  
+        const container = $("messages_" + uid);
+  
+        if (container) {
+          container.innerHTML = "";
+          const notice = document.createElement("p");
+          notice.textContent = "Unable to load messages. Check Firestore Rules.";
+          container.appendChild(notice);
+        }
+  
+        stopMessageListener(uid);
+      });
+  
+    messageListeners.set(uid, unsubscribe);
+  }
+  
+  function addMessageContent(container, msg) {
+    if (msg.text) {
+      const content = document.createElement("div");
+      content.className = "message-text";
+      content.textContent = msg.text;
+      container.appendChild(content);
+    }
+
+    if (msg.videoObjectKey) {
+      const label = document.createElement("span");
+      label.className = "video-label";
+      label.textContent = "🎬 " + (msg.videoName || "Video");
+
+      const player = document.createElement("video");
+      player.className = "message-video";
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = "metadata";
+      player.setAttribute("aria-label", msg.videoName || "Video message");
+      container.append(label, player);
+      loadVideoPlayer(player, msg.videoObjectKey);
+      return;
+    }
+
+    if (msg.audioData) {
+      const label = document.createElement("span");
+      label.className = "voice-label";
+      label.textContent = "🎙️ Voice note";
+
+      const player = document.createElement("audio");
+      player.className = "voice-player";
+      player.controls = true;
+      player.src = msg.audioData;
+      player.preload = "none";
+      container.append(label, player);
+    }
+  }
+
+  function renderChat(uid, docs) {
+    const container = $("messages_" + uid);
+    if (!container) return;
+  
+    container.innerHTML = "";
+  
+    docs.forEach(doc => {
+      const msg = doc.data();
+  
+      const bubble = document.createElement("div");
+      bubble.className = "message " +
+        (msg.senderId === currentUser.uid ? "mine" : "theirs");
+  
+      const author = document.createElement("strong");
+      author.textContent =
+        msg.senderId === currentUser.uid ? "You" : (msg.senderName || "Friend");
+  
+      addMessageContent(bubble, msg);
+  
+      const time = document.createElement("small");
+  
+      if (msg.createdAt?.toDate) {
+        time.textContent = msg.createdAt.toDate().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } else {
+        time.textContent = "Sending...";
+      }
+  
+      bubble.prepend(author);
+      bubble.appendChild(time);
+      container.appendChild(bubble);
+    });
+  
+    container.scrollTop = container.scrollHeight;
+  }
+  
+  /* =========================================
+     SEND PRIVATE MESSAGE
+  ========================================= */
+  
+  async function sendMessage(uid, text, audioData = "", media = null) {
+    if (!currentUser || !userData) return;
+  
+    if (!text && !audioData && !media) return;
+  
+    const chatId = chatIdFor(uid);
+    const chatRef = db.collection("chats").doc(chatId);
+  
+    try {
+      await chatRef.set({
+        members: [currentUser.uid, uid].sort(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+  
+      const message = {
+        senderId: currentUser.uid,
+        senderName: userData.displayName || userData.username,
+        senderAvatar: userData.avatar || "👤",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+  
+      if (media) {
+        Object.assign(message, media);
+      } else if (audioData) {
+        message.audioData = audioData;
+      } else {
+        message.text = text;
+      }
+  
+      await chatRef.collection("messages").add(message);
+      playSound("message");
+      return true;
+  
+    } catch (error) {
+      alert("Message could not be sent: " + error.message);
+      return false;
+    }
+  }
+  
+  /* =========================================
+     PUBLIC ROOM BUTTON
+  ========================================= */
+  
+  function installPublicRoomButton() {
+    if (!currentUser) return;
+  
+    const contactList = $("contactList");
+  
+    if (!contactList || $("publicRoomButton")) return;
+  
+    const button = document.createElement("button");
+    button.id = "publicRoomButton";
+    button.type = "button";
+    button.textContent = "🌐 Public Chat Room";
+  
+    button.style.width = "calc(100% - 12px)";
+    button.style.margin = "6px";
+    button.style.padding = "10px";
+    button.style.cursor = "pointer";
+    button.style.fontWeight = "bold";
+    button.style.border = "1px solid #777";
+    button.style.borderRadius = "4px";
+  
+    button.addEventListener("click", openPublicRoom);
+  
+    contactList.parentNode.insertBefore(button, contactList);
+  }
+  
+  /* =========================================
+     PUBLIC CHAT ROOM
+  ========================================= */
+  
+  function openPublicRoom() {
+    if (!currentUser || !userData) return;
+  
+    const windowId = "publicRoomWindow";
+    let win = $(windowId);
+  
+    if (!win) {
+      createPublicRoomWindow();
+      win = $(windowId);
+    }
+  
+    minimizedWindows.delete(windowId);
+    win.classList.remove("hidden");
+  
+    openWindow(windowId);
+    listenToPublicRoom();
+  }
+  
+  function createPublicRoomWindow() {
+    const windowId = "publicRoomWindow";
+  
+    const win = document.createElement("section");
+    win.id = windowId;
+    win.className = "window chat-window";
+    win.style.left = "180px";
+    win.style.top = "65px";
+    win.style.width = "440px";
+    win.style.height = "430px";
+  
+    const titlebar = document.createElement("header");
+    titlebar.className = "titlebar";
+  
+    const title = document.createElement("span");
+    title.textContent = "🌐 Messa Public Chat Room";
+  
+    const controls = document.createElement("div");
+    controls.className = "window-controls";
+  
+    const minimize = document.createElement("button");
+    minimize.textContent = "_";
+    minimize.addEventListener("click", () => minimizeWindow(windowId));
+  
+    const maximize = document.createElement("button");
+    maximize.textContent = "□";
+    maximize.addEventListener("click", () => toggleMaximize(windowId));
+  
+    const close = document.createElement("button");
+    close.className = "close-btn";
+    close.textContent = "×";
+    close.addEventListener("click", () => closeWindow(windowId));
+  
+    controls.append(minimize, maximize, close);
+    titlebar.append(title, controls);
+  
+    titlebar.addEventListener("mousedown", event => startDrag(event, windowId));
+  
+    const header = document.createElement("div");
+    header.className = "chat-header";
+    header.textContent = "🌍 Everyone can chat here!";
+  
+    const messages = document.createElement("div");
+    messages.className = "chat-messages";
+    messages.id = "publicRoomMessages";
+  
+    const compose = document.createElement("form");
+    compose.className = "chat-compose";
+  
+    const input = document.createElement("input");
+    input.placeholder = "Message everyone...";
+    input.maxLength = 1000;
+    input.autocomplete = "off";
+  
+    const send = document.createElement("button");
+    send.type = "submit";
+    send.textContent = "Send";
+  
+    compose.append(input, send);
+  
+    addVoiceControls(compose, async audioData => {
+      await sendPublicMessage("", audioData);
+    });
+
+    addMediaControls(compose, async media => {
+      return await sendPublicMessage("", "", media);
+    });
+  
+    compose.addEventListener("submit", async event => {
+      event.preventDefault();
+  
+      const value = input.value.trim();
+      if (!value) return;
+  
+      input.value = "";
+      send.disabled = true;
+  
+      try {
+        await sendPublicMessage(value);
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  
+    win.append(titlebar, header, messages, compose);
+    $("chatWindows").appendChild(win);
+  }
+  
+  /* =========================================
+     PUBLIC ROOM REALTIME
+  ========================================= */
+  
+  function listenToPublicRoom() {
+    if (!currentUser || publicRoomUnsubscribe) return;
+  
+    let firstSnapshot = true;
+    publicRoomUnsubscribe = db.collection("rooms")
+      .doc("public")
+      .collection("messages")
+      .orderBy("createdAt", "asc")
+      .limit(200)
+      .onSnapshot(snapshot => {
+        if (!firstSnapshot) {
+          const incoming = snapshot.docChanges().some(change =>
+            change.type === "added" && change.doc.data().senderId !== currentUser?.uid
+          );
+          if (incoming) playSound("incoming");
+        }
+        firstSnapshot = false;
+        renderPublicMessages(snapshot.docs);
+      }, error => {
+        console.error("Public room listener error:", error);
+  
+        const container = $("publicRoomMessages");
+  
+        if (container) {
+          container.innerHTML = "";
+          const notice = document.createElement("p");
+          notice.textContent = "Could not load Public Room. Check Firestore Rules.";
+          container.appendChild(notice);
+        }
+  
+        if (publicRoomUnsubscribe) {
+          publicRoomUnsubscribe();
+          publicRoomUnsubscribe = null;
+        }
+      });
+  }
+  
+  function renderPublicMessages(docs) {
+    const container = $("publicRoomMessages");
+    if (!container) return;
+  
+    container.innerHTML = "";
+  
+    if (docs.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "Welcome to Messa Public Room! Start the conversation.";
+      empty.style.textAlign = "center";
+      empty.style.padding = "20px";
+      container.appendChild(empty);
+      return;
+    }
+  
+    docs.forEach(doc => {
+      const msg = doc.data();
+  
+      const bubble = document.createElement("div");
+      bubble.className = "message " +
+        (msg.senderId === currentUser.uid ? "mine" : "theirs");
+  
+      const author = document.createElement("strong");
+  
+      if (msg.senderId === currentUser.uid) {
+        author.textContent = "You";
+      } else {
+        author.textContent = `${msg.senderAvatar || "👤"} ${msg.senderName || "Guest"}`;
+      }
+  
+      addMessageContent(bubble, msg);
+  
+      const time = document.createElement("small");
+  
+      if (msg.createdAt?.toDate) {
+        time.textContent = msg.createdAt.toDate().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } else {
+        time.textContent = "Sending...";
+      }
+  
+      bubble.prepend(author);
+      bubble.appendChild(time);
+      container.appendChild(bubble);
+    });
+  
+    container.scrollTop = container.scrollHeight;
+  }
+  
+  /* =========================================
+     SEND PUBLIC MESSAGE
+  ========================================= */
+  
+  async function sendPublicMessage(text, audioData = "", media = null) {
+    if (!currentUser || !userData) return;
+    if (!text && !audioData && !media) return;
+  
+    try {
+      const message = {
+        senderId: currentUser.uid,
+        senderName: userData.displayName || userData.username,
+        senderAvatar: userData.avatar || "👤",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+  
+      if (media) {
+        Object.assign(message, media);
+      } else if (audioData) {
+        message.audioData = audioData;
+      } else {
+        message.text = text;
+      }
+  
+      await db.collection("rooms")
+        .doc("public")
+        .collection("messages")
+        .add(message);
+  
+      playSound("message");
+      return true;
+  
+    } catch (error) {
+      console.error(error);
+      playSound("error");
+      alert("Public message could not be sent: " + error.message);
+      return false;
+    }
+  }
+  
+  /* =========================================
+     WINDOWS
+  ========================================= */
+  
+  function openWindow(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    minimizedWindows.delete(id);
+    win.classList.remove("hidden");
+  
+    zIndex++;
+    win.style.zIndex = zIndex;
+    activeWindow = id;
+
+    if (document.body.classList.contains("mobile-mode") &&
+        (id.startsWith("chat_") || id === "publicRoomWindow")) {
+      document.body.classList.add("mobile-chat-open");
+      const header = win.querySelector(".chat-header");
+      if (header && !header.querySelector(".mobile-chat-back")) {
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "mobile-chat-back";
+        back.setAttribute("aria-label", "Kembali ke daftar chat");
+        back.textContent = "‹";
+        back.addEventListener("click", () => closeWindow(id));
+        header.insertBefore(back, header.firstChild);
+      }
+    }
+
+    updateTaskbar();
+  }
+  
+  function closeWindow(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    win.classList.add("hidden");
+    minimizedWindows.delete(id);
+  
+    if (id.startsWith("chat_")) {
+      const uid = id.substring(5);
+      stopMessageListener(uid);
+  
+      if (selectedContact === uid) {
+        selectedContact = null;
+        renderContacts();
+      }
+    }
+  
+    if (id === "publicRoomWindow" && publicRoomUnsubscribe) {
+      publicRoomUnsubscribe();
+      publicRoomUnsubscribe = null;
+    }
+  
+    if (activeWindow === id) activeWindow = null;
+
+    if (id.startsWith("chat_") || id === "publicRoomWindow") {
+      const anotherOpenChat = Array.from(document.querySelectorAll(".chat-window"))
+        .some(chat => chat.id !== id && !chat.classList.contains("hidden"));
+      if (!anotherOpenChat) document.body.classList.remove("mobile-chat-open");
+    }
+
+    updateTaskbar();
+  }
+  
+  function minimizeWindow(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    win.classList.add("hidden");
+    minimizedWindows.add(id);
+  
+    if (activeWindow === id) activeWindow = null;
+  
+    updateTaskbar();
+  }
+  
+  function toggleMaximize(id) {
+    const win = $(id);
+    if (!win) return;
+  
+    if (win.dataset.maximized === "true") {
+      win.style.left = win.dataset.oldLeft;
+      win.style.top = win.dataset.oldTop;
+      win.style.width = win.dataset.oldWidth;
+      win.style.height = win.dataset.oldHeight;
+      win.dataset.maximized = "false";
+  
+    } else {
+      win.dataset.oldLeft = win.style.left || win.offsetLeft + "px";
+      win.dataset.oldTop = win.style.top || win.offsetTop + "px";
+      win.dataset.oldWidth = win.style.width || win.offsetWidth + "px";
+      win.dataset.oldHeight = win.style.height || win.offsetHeight + "px";
+  
+      win.style.left = "5px";
+      win.style.top = "5px";
+      win.style.width = "calc(100vw - 10px)";
+      win.style.height = "calc(100vh - 46px)";
+      win.dataset.maximized = "true";
+    }
+  
+    openWindow(id);
+  }
+  
+  function startDrag(event, id) {
+    if (event.button !== 0) return;
+  
+    const win = $(id);
+  
+    if (!win || win.dataset.maximized === "true") return;
+    if (event.target.closest(".window-controls")) return;
+  
+    event.preventDefault();
+    openWindow(id);
+  
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const initialLeft = win.offsetLeft;
+    const initialTop = win.offsetTop;
+  
+    function move(e) {
+      win.style.left = Math.max(0, initialLeft + e.clientX - startX) + "px";
+      win.style.top = Math.max(0, initialTop + e.clientY - startY) + "px";
+    }
+  
+    function stop() {
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseup", stop);
+    }
+  
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", stop);
+  }
+  
+  function updateTaskbar() {
+    const taskbar = $("taskbarApps");
+    taskbar.innerHTML = "";
+  
+    document.querySelectorAll(".window").forEach(win => {
+      const title = win.querySelector(".titlebar span")?.textContent;
+      if (!title) return;
+  
+      const button = document.createElement("button");
+      button.className = "taskbar-app";
+  
+      if (!win.classList.contains("hidden") && win.id === activeWindow) {
+        button.classList.add("active");
+      }
+  
+      button.textContent = title;
+  
+      button.addEventListener("click", () => {
+        if (win.classList.contains("hidden")) {
+          openWindow(win.id);
+        } else if (win.id === activeWindow) {
+          minimizeWindow(win.id);
+        } else {
+          openWindow(win.id);
+        }
+      });
+  
+      taskbar.appendChild(button);
+    });
+  }
+  
+  /* =========================================
+     START MENU
+  ========================================= */
+  
+  function toggleStart(force) {
+    const menu = $("startMenu");
+    if (!menu) return;
+
+    const willOpen = typeof force === "boolean"
+      ? force
+      : menu.classList.contains("hidden");
+
+    menu.classList.toggle("hidden", !willOpen);
+    menu.classList.toggle("show", willOpen);
+    document.body.classList.toggle("start-screen-open", willOpen);
+    playSound(willOpen ? "startOpen" : "startClose");
+  }
+  
+  /* =========================================
+     THEMES
+  ========================================= */
+  
+  function setTheme(theme = "win8") {
+    // Messa now uses one consistent Windows 8.1 Metro interface.
+    document.body.classList.remove("theme-yahoo", "theme-xp", "theme-silver");
+    document.body.classList.add("theme-win8");
+    settings.theme = "win8";
+    saveSettings();
+  }
+  
+  function applySettings() {
+    // Replace any previously saved XP/MSN/Yahoo theme with Windows 8.1.
+    settings.theme = "win8";
+    saveSettings();
+    setTheme("win8");
+    $("soundToggle").checked = settings.sound !== false;
+    settings.soundVolume = Number.isFinite(Number(settings.soundVolume)) ? Math.max(0, Math.min(100, Number(settings.soundVolume))) : 80;
+    settings.soundEvents = Object.assign({ startup: true, interface: true, sent: true, received: true, alerts: true }, settings.soundEvents || {});
+    $("soundVolume").value = String(settings.soundVolume);
+    $("soundVolumeValue").value = settings.soundVolume + "%";
+    $("soundVolumeValue").textContent = settings.soundVolume + "%";
+    for (const name of ["startup", "interface", "sent", "received", "alerts"]) {
+      $("sound" + name[0].toUpperCase() + name.slice(1)).checked = settings.soundEvents[name] !== false;
+    }
+    saveSettings();
+  }
+  
+  /* =========================================
+     SOUND
+  ========================================= */
+  
+  let startupAudio = null;
+  let startupSoundArmed = false;
+
+  function getWindowsStartupAudio() {
+    if (!startupAudio) {
+      startupAudio = new Audio("./sounds/windows-8.1.mp3?v=20261218");
+      startupAudio.preload = "auto";
+      startupAudio.volume = (Number(settings.soundVolume ?? 80) / 100);
+      startupAudio.setAttribute("playsinline", "");
+    }
+    return startupAudio;
+  }
+
+  async function playWindowsSound() {
+    if (settings.sound === false || (settings.soundEvents && settings.soundEvents.startup === false && !window.messaSoundTestOverride)) return false;
+
+    try {
+      const audio = getWindowsStartupAudio();
+      audio.volume = Math.max(0, Math.min(1, Number(settings.soundVolume ?? 80) / 100));
+      audio.pause();
+      audio.currentTime = 0;
+      await audio.play();
+      startupSoundPlayed = true;
+      document.removeEventListener("pointerdown", playStartupAfterGesture);
+      document.removeEventListener("keydown", playStartupAfterGesture);
+      startupSoundArmed = false;
+      return true;
+    } catch (error) {
+      console.warn("Windows 8.1 MP3 could not play. Check sounds/windows-8.1.mp3:", error);
+      return false;
+    }
+  }
+
+  function playStartupAfterGesture() {
+    if (settings.sound !== false && (!settings.soundEvents || settings.soundEvents.startup !== false) && !startupSoundPlayed) {
+      playWindowsSound();
+    }
+  }
+
+  function armWindowsStartupSound() {
+    if (startupSoundPlayed || settings.sound === false || (settings.soundEvents && settings.soundEvents.startup === false) || startupSoundArmed) return;
+
+    // Browsers block autoplay. Wait for the next real user interaction.
+    startupSoundArmed = true;
+    document.addEventListener("pointerdown", playStartupAfterGesture);
+    document.addEventListener("keydown", playStartupAfterGesture);
+  }
+
+  function toggleSound(enabled) {
+    settings.sound = enabled;
+    saveSettings();
+    const status = $("soundPanelStatus");
+    if (status) status.textContent = enabled ? "Sounds enabled. Use Test Windows 8.1 Sound to preview." : "All sound effects are muted.";
+    if (enabled) {
+      playWindowsSound();
+      armWindowsStartupSound();
+    } else if (startupAudio) {
+      startupAudio.pause();
+      startupAudio.currentTime = 0;
+    }
+  }
+
+  function setSoundVolume(value) {
+    settings.soundVolume = Math.max(0, Math.min(100, Number(value) || 0));
+    saveSettings();
+    const output = $("soundVolumeValue");
+    if (output) { output.value = settings.soundVolume + "%"; output.textContent = settings.soundVolume + "%"; }
+    if (startupAudio) startupAudio.volume = settings.soundVolume / 100;
+  }
+
+  function toggleSoundOption(name, enabled) {
+    settings.soundEvents = Object.assign({ startup: true, interface: true, sent: true, received: true, alerts: true }, settings.soundEvents || {});
+    settings.soundEvents[name] = Boolean(enabled);
+    saveSettings();
+    if (name === "startup" && enabled) armWindowsStartupSound();
+    const status = $("soundPanelStatus");
+    if (status) status.textContent = "Sound preference saved on this device.";
+  }
+
+  function testMessaSound() {
+    if (settings.sound === false) {
+      const status = $("soundPanelStatus");
+      if (status) status.textContent = "Enable sounds first to play the test.";
+      return;
+    }
+    window.messaSoundTestOverride = true;
+    playWindowsSound().finally(() => { window.messaSoundTestOverride = false; });
+    const status = $("soundPanelStatus");
+    if (status) status.textContent = "Playing Windows 8.1 MP3 preview…";
+  }
+
+  function playSound(type = "message") {
+    if (settings.sound === false) return;
+    const eventGroup = ({ startOpen: "interface", startClose: "interface", message: "sent", incoming: "received", status: "alerts", error: "alerts", startup: "startup" })[type] || "sent";
+    if (settings.soundEvents && settings.soundEvents[eventGroup] === false) return;
+
+    try {
+      const AudioClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioClass) return;
+
+      audioContext ||= new AudioClass();
+      if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+
+      const patterns = {
+        startOpen:  [{ f: 523, d: 0.07, t: 0 }, { f: 784, d: 0.10, t: 0.065 }],
+        startClose: [{ f: 784, d: 0.06, t: 0 }, { f: 523, d: 0.09, t: 0.055 }],
+        message:    [{ f: 660, d: 0.07, t: 0 }, { f: 880, d: 0.10, t: 0.08 }],
+        incoming:   [{ f: 880, d: 0.08, t: 0 }, { f: 1175, d: 0.13, t: 0.10 }],
+        status:     [{ f: 740, d: 0.10, t: 0 }],
+        error:      [{ f: 240, d: 0.16, t: 0 }],
+        startup:    [{ f: 392, d: 0.10, t: 0 }, { f: 523, d: 0.10, t: 0.11 }, { f: 659, d: 0.16, t: 0.22 }]
+      };
+      const notes = patterns[type] || patterns.message;
+
+      notes.forEach(note => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const at = audioContext.currentTime + note.t;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(note.f, at);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(0.065 * (Number(settings.soundVolume ?? 80) / 100), at + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + note.d);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(at);
+        oscillator.stop(at + note.d + 0.015);
+      });
+    } catch (error) {
+      console.warn("Sound unavailable:", error);
+    }
+  }
+
+  /* =========================================
+     CLOCK
+  ========================================= */
+  
+  function updateClock() {
+    $("clock").textContent = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+  
+  setInterval(updateClock, 1000);
+  
+  // Escape closes the full-screen Start Screen, just like leaving Windows Start.
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !$("startMenu")?.classList.contains("hidden")) {
+      toggleStart(false);
+    }
+  });
+
+  /* =========================================
+     INITIALIZATION
+  ========================================= */
+  
+  updateClock();
+  showAuth("login");
+  
+</script>
 </body>
 </html>
