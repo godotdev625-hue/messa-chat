@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Messa - Instant Messaging Since 2000</title>
-  <link rel="stylesheet" href="style.css?v=messa-win81-sound-3">
+  <link rel="stylesheet" href="style.css?v=messa-sound-control-panel-1">
 </head>
 <body class="theme-win8">
   <section id="loginScreen" class="login-screen">
@@ -162,12 +162,29 @@
           <button class="theme-choice-active" onclick="setTheme('win8')"><span class="theme-preview win8-preview"></span>Windows 8.1 Metro <strong>✓ Active</strong></button>
         </div>
         <hr>
-        <h2>Sound Settings</h2>
-        <label class="setting-row">
-          <input type="checkbox" id="soundToggle" onchange="toggleSound(this.checked)">
-          Enable notification sounds
-        </label>
-        <button class="secondary-btn" onclick="playWindowsSound()">Test Windows 8.1 Sound 🔊</button>
+        <section class="messa-sound-panel" aria-labelledby="messaSoundTitle">
+          <div class="messa-sound-heading">
+            <div><span class="messa-sound-kicker">CONTROL PANEL</span><h2 id="messaSoundTitle">Sound</h2></div>
+            <span class="messa-sound-icon" aria-hidden="true">♫</span>
+          </div>
+          <label class="setting-row messa-master-toggle">
+            <input type="checkbox" id="soundToggle" onchange="toggleSound(this.checked)">
+            <span><strong>Enable sounds</strong><small>Turn all MESSA sound effects on or off</small></span>
+          </label>
+          <div class="messa-volume-row">
+            <label for="soundVolume"><strong>Volume</strong><output id="soundVolumeValue" for="soundVolume">80%</output></label>
+            <input type="range" id="soundVolume" min="0" max="100" step="1" value="80" oninput="setSoundVolume(this.value)">
+          </div>
+          <div class="messa-sound-list">
+            <label class="setting-row"><input type="checkbox" id="soundStartup" onchange="toggleSoundOption('startup',this.checked)"><span><strong>Startup sound</strong><small>Windows 8.1 startup audio</small></span></label>
+            <label class="setting-row"><input type="checkbox" id="soundInterface" onchange="toggleSoundOption('interface',this.checked)"><span><strong>Interface sounds</strong><small>Open and close Start Screen</small></span></label>
+            <label class="setting-row"><input type="checkbox" id="soundSent" onchange="toggleSoundOption('sent',this.checked)"><span><strong>Sent message</strong><small>Confirmation when sending a message</small></span></label>
+            <label class="setting-row"><input type="checkbox" id="soundReceived" onchange="toggleSoundOption('received',this.checked)"><span><strong>Incoming messages</strong><small>Notification for new messages</small></span></label>
+            <label class="setting-row"><input type="checkbox" id="soundAlerts" onchange="toggleSoundOption('alerts',this.checked)"><span><strong>Alerts</strong><small>Status and error sounds</small></span></label>
+          </div>
+          <button class="secondary-btn messa-test-sound" type="button" onclick="testMessaSound()">▶ Test Windows 8.1 Sound</button>
+          <p id="soundPanelStatus" class="messa-sound-status" role="status" aria-live="polite">Sound settings are saved on this device.</p>
+        </section>
       </div>
     </section>
 
@@ -222,6 +239,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="app.js?v=messa-win81-sound-3"></script>
+  <script src="app.js?v=messa-sound-control-panel-1"></script>
 </body>
 </html>
