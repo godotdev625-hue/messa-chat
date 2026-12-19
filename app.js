@@ -1735,11 +1735,27 @@ const firebaseConfig = {
     saveSettings();
   }
   
+  function applyWallpaper(enabled) {
+    const desktop = $("desktop");
+    if (!desktop) return;
+    desktop.classList.toggle("wallpaper-off", !enabled);
+    const toggle = $("wallpaperToggle");
+    if (toggle) toggle.checked = enabled;
+  }
+
+  function toggleWallpaper(enabled) {
+    settings.wallpaper = Boolean(enabled);
+    applyWallpaper(settings.wallpaper);
+    saveSettings();
+  }
+
   function applySettings() {
     // Replace any previously saved XP/MSN/Yahoo theme with Windows 8.1.
     settings.theme = "win8";
     saveSettings();
     setTheme("win8");
+    if (typeof settings.wallpaper !== "boolean") settings.wallpaper = true;
+    applyWallpaper(settings.wallpaper);
     $("soundToggle").checked = settings.sound !== false;
     settings.soundVolume = Number.isFinite(Number(settings.soundVolume)) ? Math.max(0, Math.min(100, Number(settings.soundVolume))) : 80;
     settings.soundEvents = Object.assign({ startup: true, interface: true, sent: true, received: true, alerts: true }, settings.soundEvents || {});
