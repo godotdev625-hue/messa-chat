@@ -1741,6 +1741,15 @@ const firebaseConfig = {
     saveSettings();
     setTheme("win8");
     $("soundToggle").checked = settings.sound !== false;
+    settings.soundVolume = Number.isFinite(Number(settings.soundVolume)) ? Math.max(0, Math.min(100, Number(settings.soundVolume))) : 80;
+    settings.soundEvents = Object.assign({ startup: true, interface: true, sent: true, received: true, alerts: true }, settings.soundEvents || {});
+    $("soundVolume").value = String(settings.soundVolume);
+    $("soundVolumeValue").value = settings.soundVolume + "%";
+    $("soundVolumeValue").textContent = settings.soundVolume + "%";
+    for (const name of ["startup", "interface", "sent", "received", "alerts"]) {
+      $("sound" + name[0].toUpperCase() + name.slice(1)).checked = settings.soundEvents[name] !== false;
+    }
+    saveSettings();
   }
   
   /* =========================================
@@ -1754,17 +1763,18 @@ const firebaseConfig = {
     if (!startupAudio) {
       startupAudio = new Audio("./sounds/windows-8.1.mp3?v=20261218");
       startupAudio.preload = "auto";
-      startupAudio.volume = 0.8;
+      startupAudio.volume = (Number(settings.soundVolume ?? 80) / 100);
       startupAudio.setAttribute("playsinline", "");
     }
     return startupAudio;
   }
 
   async function playWindowsSound() {
-    if (settings.sound === false) return false;
+    if (settings.sound === false || (settings.soundEvents && settings.soundEvents.startup === false && !window.messaSoundTestOverride)) return false;
 
     try {
       const audio = getWindowsStartupAudio();
+      audio.volume = Math.max(0, Math.min(1, Number(settings.soundVolume ?? 80) / 100));
       audio.pause();
       audio.currentTime = 0;
       await audio.play();
@@ -1780,13 +1790,13 @@ const firebaseConfig = {
   }
 
   function playStartupAfterGesture() {
-    if (settings.sound !== false && !startupSoundPlayed) {
+    if (settings.sound !== false && (!settings.soundEvents || settings.soundEvents.startup !== false) && !startupSoundPlayed) {
       playWindowsSound();
     }
   }
 
   function armWindowsStartupSound() {
-    if (startupSoundPlayed || settings.sound === false || startupSoundArmed) return;
+    if (startupSoundPlayed || settings.sound === false || (settings.soundEvents && settings.soundEvents.startup === false) || startupSoundArmed) return;
 
     // Browsers block autoplay. Wait for the next real user interaction.
     startupSoundArmed = true;
@@ -1797,9 +1807,9 @@ const firebaseConfig = {
   function toggleSound(enabled) {
     settings.sound = enabled;
     saveSettings();
-
+    const status = $("soundPanelStatus");
+    if (status) status.textContent = enabled ? "Sounds enabled. Use Test Windows 8.1 Sound to preview." : "All sound effects are muted.";
     if (enabled) {
-      // The checkbox change is a user gesture, so the MP3 can play here.
       playWindowsSound();
       armWindowsStartupSound();
     } else if (startupAudio) {
@@ -1808,8 +1818,39 @@ const firebaseConfig = {
     }
   }
 
+  function setSoundVolume(value) {
+    settings.soundVolume = Math.max(0, Math.min(100, Number(value) || 0));
+    saveSettings();
+    const output = $("soundVolumeValue");
+    if (output) { output.value = settings.soundVolume + "%"; output.textContent = settings.soundVolume + "%"; }
+    if (startupAudio) startupAudio.volume = settings.soundVolume / 100;
+  }
+
+  function toggleSoundOption(name, enabled) {
+    settings.soundEvents = Object.assign({ startup: true, interface: true, sent: true, received: true, alerts: true }, settings.soundEvents || {});
+    settings.soundEvents[name] = Boolean(enabled);
+    saveSettings();
+    if (name === "startup" && enabled) armWindowsStartupSound();
+    const status = $("soundPanelStatus");
+    if (status) status.textContent = "Sound preference saved on this device.";
+  }
+
+  function testMessaSound() {
+    if (settings.sound === false) {
+      const status = $("soundPanelStatus");
+      if (status) status.textContent = "Enable sounds first to play the test.";
+      return;
+    }
+    window.messaSoundTestOverride = true;
+    playWindowsSound().finally(() => { window.messaSoundTestOverride = false; });
+    const status = $("soundPanelStatus");
+    if (status) status.textContent = "Playing Windows 8.1 MP3 preview…";
+  }
+
   function playSound(type = "message") {
     if (settings.sound === false) return;
+    const eventGroup = ({ startOpen: "interface", startClose: "interface", message: "sent", incoming: "received", status: "alerts", error: "alerts", startup: "startup" })[type] || "sent";
+    if (settings.soundEvents && settings.soundEvents[eventGroup] === false) return;
 
     try {
       const AudioClass = window.AudioContext || window.webkitAudioContext;
@@ -1836,7 +1877,7 @@ const firebaseConfig = {
         oscillator.type = "sine";
         oscillator.frequency.setValueAtTime(note.f, at);
         gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.exponentialRampToValueAtTime(0.065, at + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.065 * (Number(settings.soundVolume ?? 80) / 100), at + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, at + note.d);
         oscillator.connect(gain);
         gain.connect(audioContext.destination);
@@ -1874,3 +1915,4 @@ const firebaseConfig = {
   
   updateClock();
   showAuth("login");
+  
