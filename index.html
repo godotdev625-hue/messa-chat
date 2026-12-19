@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Messa - Instant Messaging Since 2000</title>
-  <link rel="stylesheet" href="style.css?v=messa-sound-control-panel-1">
+  <link rel="stylesheet" href="style.css?v=messa-wallpaper-2">
 </head>
 <body class="theme-win8">
   <section id="loginScreen" class="login-screen">
@@ -162,6 +162,19 @@
           <button class="theme-choice-active" onclick="setTheme('win8')"><span class="theme-preview win8-preview"></span>Windows 8.1 Metro <strong>✓ Active</strong></button>
         </div>
         <hr>
+        <section class="messa-wallpaper-panel" aria-labelledby="messaWallpaperTitle">
+          <div class="messa-wallpaper-heading">
+            <div><span class="messa-sound-kicker">PERSONALIZATION</span><h2 id="messaWallpaperTitle">Desktop wallpaper</h2></div>
+            <span class="messa-wallpaper-icon" aria-hidden="true">▧</span>
+          </div>
+          <div class="messa-wallpaper-preview" role="img" aria-label="Blue Windows 8.1 inspired Messa wallpaper"></div>
+          <label class="setting-row messa-wallpaper-toggle">
+            <input type="checkbox" id="wallpaperToggle" onchange="toggleWallpaper(this.checked)">
+            <span><strong>Use new Messa wallpaper</strong><small>Show the blue Windows 8.1 background on this device.</small></span>
+          </label>
+          <p class="messa-wallpaper-note">Saved on this device. The wallpaper image is included in the update folder.</p>
+        </section>
+        <hr>
         <section class="messa-sound-panel" aria-labelledby="messaSoundTitle">
           <div class="messa-sound-heading">
             <div><span class="messa-sound-kicker">CONTROL PANEL</span><h2 id="messaSoundTitle">Sound</h2></div>
@@ -239,6 +252,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="app.js?v=messa-sound-control-panel-1"></script>
+  <script src="app.js?v=messa-wallpaper-2"></script>
 </body>
 </html>
